@@ -16,6 +16,9 @@ use std::path::Path;
 /// The website and its media are embedded into the binary at compile time.
 /// Edit `index.html` or `assets/`, then rebuild with `cargo run`.
 const INDEX_HTML: &str = include_str!("../index.html");
+const HUB_CSS: &str = include_str!("../assets/hub.css");
+const PLAYGROUND_JS: &str = include_str!("../assets/playground.js");
+const PYTHON_WORKER_JS: &str = include_str!("../assets/python-worker.js");
 const CREATOR_IMAGE: &[u8] = include_bytes!("../assets/creator.jpg");
 const CREATOR_IMAGE_SM: &[u8] = include_bytes!("../assets/creator-sm.jpg");
 
@@ -32,6 +35,9 @@ async fn main() {
     let app = Router::new()
         .route("/", get(home))
         .route("/index.html", get(home))
+        .route("/assets/hub.css", get(hub_css))
+        .route("/assets/playground.js", get(playground_js))
+        .route("/assets/python-worker.js", get(python_worker_js))
         .route("/assets/creator.jpg", get(creator_image))
         .route("/assets/creator-sm.jpg", get(creator_image_sm))
         .route("/api/health", get(api::health))
@@ -63,6 +69,22 @@ async fn home() -> Response {
         .headers_mut()
         .insert("x-plh-backend", HeaderValue::from_static("sqlite"));
     response
+}
+
+async fn hub_css() -> Response {
+    ([(header::CONTENT_TYPE, "text/css; charset=utf-8")], HUB_CSS).into_response()
+}
+
+async fn playground_js() -> Response {
+    script(PLAYGROUND_JS)
+}
+
+async fn python_worker_js() -> Response {
+    script(PYTHON_WORKER_JS)
+}
+
+fn script(source: &'static str) -> Response {
+    ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8")], source).into_response()
 }
 
 async fn creator_image(headers: HeaderMap) -> Response {

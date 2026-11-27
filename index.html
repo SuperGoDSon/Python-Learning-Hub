@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="How Python helps people learn programming: why it is beginner-friendly, real code examples, a learning roadmap, project ideas, and free resources." />
+  <meta name="description" content="Learn Python with a real browser playground, interactive coding challenges, a knowledge quiz, and a step-by-step roadmap." />
   <link rel="canonical" href="https://irashmethsara61-bo.github.io/Python-Learning-Hub/" />
-  <meta name="theme-color" content="#060a15" />
+  <meta name="theme-color" content="#0d1016" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='1' stop-color='%23a78bfa'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23041120'>Py</text></svg>" />
@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Python-Learning-Hub" />
   <meta name="twitter:description" content="Real Python in your browser, interactive examples, a learning roadmap, a quiz, and verified free resources." />
   <meta name="twitter:image" content="https://irashmethsara61-bo.github.io/Python-Learning-Hub/assets/og-card.png" />
-  <title>How Python Helps People Learn Programming</title>
+  <title>Python Learning Hub · Learn by writing code</title>
   <style>
     :root {
       --bg: #060a15;
@@ -62,287 +62,10 @@
     }
     ::selection { background: rgba(56,189,248,0.35); color: #fff; }
 
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
-      -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 82%);
-      pointer-events: none;
-      z-index: -2;
-    }
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.5;
-      pointer-events: none;
-      z-index: -1;
-      animation: float 16s ease-in-out infinite;
-    }
-    .orb.a { width: 380px; height: 380px; top: -120px; left: -100px; background: rgba(56,189,248,0.35); }
-    .orb.b { width: 340px; height: 340px; top: 20%; right: -140px; background: rgba(167,139,250,0.30); animation-delay: -5s; }
-    .orb.c { width: 300px; height: 300px; bottom: -120px; left: 30%; background: rgba(34,211,238,0.22); animation-delay: -9s; }
-    @keyframes float {
-      0%, 100% { transform: translate3d(0,0,0) scale(1); }
-      50% { transform: translate3d(14px,-18px,0) scale(1.05); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .orb { animation: none; }
-      html { scroll-behavior: auto; }
-    }
-
     .container { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
     a { color: var(--accent); }
     code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    /* ---------- Loading screen ---------- */
-    body.loading { overflow: hidden; }
-    .preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      isolation: isolate;
-      background:
-        radial-gradient(circle at 18% 18%, rgba(56, 189, 248, .16), transparent 42%),
-        radial-gradient(circle at 82% 22%, rgba(167, 139, 250, .15), transparent 40%),
-        radial-gradient(circle at 50% 110%, rgba(34, 211, 238, .12), transparent 45%),
-        #04070f;
-      transition:
-        opacity .85s cubic-bezier(.4, 0, .2, 1),
-        visibility .85s,
-        transform .85s cubic-bezier(.4, 0, .2, 1),
-        filter .85s cubic-bezier(.4, 0, .2, 1);
-    }
-    .preloader.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: scale(1.04);
-      filter: blur(10px);
-    }
-    .preloader-bg {
-      position: absolute;
-      inset: -20%;
-      z-index: -3;
-      background:
-        radial-gradient(circle at 30% 35%, rgba(56, 189, 248, .22), transparent 42%),
-        radial-gradient(circle at 70% 65%, rgba(167, 139, 250, .20), transparent 44%);
-      filter: blur(50px);
-      animation: preloaderDrift 14s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes preloaderDrift {
-      from { transform: translate3d(-2%, -1%, 0) scale(1); }
-      to { transform: translate3d(2%, 2%, 0) scale(1.08); }
-    }
-    .preloader-grid {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, .05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, .05) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
-      -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
-      pointer-events: none;
-    }
-    .preloader-grain {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: .055;
-      pointer-events: none;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.65'/></svg>");
-    }
-
-    .loader-card {
-      position: relative;
-      width: min(460px, calc(100vw - 2.4rem));
-      padding: 2.15rem 1.9rem 1.8rem;
-      text-align: center;
-      border-radius: 28px;
-      border: 1px solid rgba(148, 163, 184, .22);
-      background: linear-gradient(180deg, rgba(15, 23, 42, .62), rgba(6, 10, 21, .74));
-      backdrop-filter: blur(22px) saturate(1.25);
-      -webkit-backdrop-filter: blur(22px) saturate(1.25);
-      box-shadow:
-        0 40px 100px rgba(0, 0, 0, .55),
-        inset 0 1px 0 rgba(255, 255, 255, .08);
-      animation: cardIn .95s cubic-bezier(.16, 1, .3, 1) both;
-    }
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(20px) scale(.98); }
-      to { opacity: 1; transform: none; }
-    }
-    .loader-emblem {
-      position: relative;
-      width: 106px;
-      height: 106px;
-      margin: 0 auto 1.25rem;
-      display: grid;
-      place-items: center;
-    }
-    .loader-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 31px;
-      padding: 2px;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        rgba(56, 189, 248, .25) 70deg,
-        var(--accent) 150deg,
-        var(--accent-2) 230deg,
-        transparent 320deg
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: ringSpin 2.8s linear infinite;
-      filter: drop-shadow(0 10px 26px rgba(56, 189, 248, .30));
-    }
-    @keyframes ringSpin { to { transform: rotate(360deg); } }
-    .loader-logo {
-      width: 92px;
-      height: 92px;
-      border-radius: 26px;
-      display: grid;
-      place-items: center;
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: #04111f;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow:
-        0 18px 45px rgba(56, 189, 248, .35),
-        inset 0 1px 0 rgba(255, 255, 255, .45);
-      animation: logoPulse 2.4s ease-in-out infinite;
-    }
-    @keyframes logoPulse {
-      0%, 100% { box-shadow: 0 18px 45px rgba(56, 189, 248, .32), inset 0 1px 0 rgba(255, 255, 255, .45); }
-      50% { box-shadow: 0 22px 58px rgba(167, 139, 250, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
-    }
-    .loader-eyebrow {
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: .55rem;
-    }
-    .loader-title {
-      font-size: 1.34rem;
-      font-weight: 850;
-      letter-spacing: -.01em;
-      line-height: 1.25;
-      margin-bottom: .2rem;
-    }
-    .loader-sub {
-      color: var(--muted);
-      font-size: .86rem;
-      margin-bottom: 1.55rem;
-    }
-    .loader-progress {
-      display: flex;
-      align-items: center;
-      gap: .7rem;
-      margin-bottom: .55rem;
-    }
-    .loader-bar {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .09);
-      overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5);
-    }
-    .loader-bar span {
-      position: relative;
-      display: block;
-      height: 100%;
-      width: 0%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 16px rgba(56, 189, 248, .8);
-      transition: width .25s ease;
-      overflow: hidden;
-    }
-    .loader-bar span::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
-      transform: translateX(-100%);
-      animation: shimmer 1.6s infinite;
-    }
-    @keyframes shimmer { to { transform: translateX(100%); } }
-    .loader-percent {
-      min-width: 42px;
-      text-align: right;
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .76rem;
-      color: #cfe8ff;
-    }
-    .loader-status {
-      color: var(--muted);
-      font-size: .78rem;
-      letter-spacing: .04em;
-    }
-
-    .preloader-controls {
-      position: absolute;
-      right: max(1.25rem, env(safe-area-inset-right));
-      bottom: max(1.25rem, env(safe-area-inset-bottom));
-      display: flex;
-      align-items: center;
-      z-index: 2;
-    }
-    .preloader-btn {
-      font: inherit;
-      font-size: .78rem;
-      color: #cbd9ee;
-      background: rgba(8, 14, 28, .58);
-      border: 1px solid rgba(148, 163, 184, .25);
-      border-radius: 999px;
-      padding: .48rem .9rem;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
-    }
-    .preloader-btn:hover {
-      color: #fff;
-      border-color: rgba(56, 189, 248, .5);
-      background: rgba(56, 189, 248, .12);
-      transform: translateY(-1px);
-    }
-    .preloader-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 520px) {
-      .loader-card { padding: 1.9rem 1.25rem 1.55rem; }
-      .loader-title { font-size: 1.18rem; }
-      .loader-emblem { width: 96px; height: 96px; }
-      .loader-logo { width: 84px; height: 84px; border-radius: 24px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .preloader-bg { animation: none; }
-      .loader-ring, .loader-logo, .loader-bar span::after, .loader-card { animation: none; }
-      .preloader, .loader-bar span { transition: none; }
-      .preloader.hidden { transform: none; filter: none; }
-    }
-
-    /* ---------- Nav ---------- */
     nav {
       position: sticky;
       top: 0;
@@ -445,7 +168,8 @@
     }
 
     /* ---------- Reveal ---------- */
-    .reveal {
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .reveal.is-pending {
       opacity: 0;
       transform: translateY(22px);
       transition:
@@ -453,9 +177,9 @@
         transform .7s cubic-bezier(.22, 1, .36, 1);
       transition-delay: var(--d, 0s);
     }
-    .reveal.visible { opacity: 1; transform: none; }
+    .reveal.is-pending.visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal.is-pending { opacity: 1; transform: none; transition: none; }
     }
 
     /* ---------- Hero ---------- */
@@ -493,12 +217,6 @@
       letter-spacing: -0.035em;
       margin-bottom: 1.05rem;
       font-weight: 850;
-    }
-    .gradient-text {
-      background: linear-gradient(92deg, #ffffff 6%, var(--accent) 48%, var(--accent-2) 92%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
     .lead {
       color: var(--muted);
@@ -557,13 +275,6 @@
       font-size: 0.82rem; color: var(--muted);
       padding: 0 0.2rem 0.65rem;
     }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.72rem; color: var(--success);
-      border: 1px solid rgba(52,211,153,0.3);
-      background: rgba(52,211,153,0.08);
-      padding: 0.16rem 0.5rem; border-radius: 999px;
-    }
     .mini-code {
       position: relative;
       background: #070d1b;
@@ -582,46 +293,6 @@
     .mini-code .str { color: #86efac; }
     .mini-code .fn { color: #f9a8d4; }
     .mini-code .out { color: #fcd34d; }
-    .panel-stats {
-      position: relative;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;
-      margin-top: 0.8rem;
-    }
-    .mini-stat {
-      padding: 0.75rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: rgba(255,255,255,0.03);
-    }
-    .mini-stat b { display: block; color: #fff; font-size: 1.02rem; }
-    .mini-stat span { color: var(--muted); font-size: 0.8rem; }
-
-    /* ---------- Stats band ---------- */
-    .stats-band {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin: 2.2rem 0 1rem;
-    }
-    .big-stat {
-      padding: 1.15rem 1.2rem;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .big-stat .num {
-      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
-      font-weight: 850;
-      letter-spacing: -0.02em;
-      background: linear-gradient(120deg, #fff, var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .big-stat .cap { color: var(--muted); font-size: 0.86rem; }
-
     /* ---------- Sections ---------- */
     section { padding: 2.6rem 0; }
     .section-head { margin-bottom: 1.4rem; max-width: 78ch; }
@@ -1625,10 +1296,8 @@
       .split, .demo-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 700px) {
-      .stats-band { grid-template-columns: repeat(2, 1fr); }
       .cards, .resource-list, .mini-cards { grid-template-columns: 1fr; }
       .hero { padding-top: 3.2rem; }
-      .panel-stats { grid-template-columns: 1fr 1fr; }
     }
 
     /* ---------- Motion & micro-interactions ---------- */
@@ -1649,9 +1318,7 @@
       transition: transform .1s linear;
     }
 
-    .gradient-text,
-    .creator-name,
-    .big-stat .num {
+    .creator-name {
       background-size: 220% auto;
       animation: gradientShift 9s ease-in-out infinite alternate;
     }
@@ -1679,8 +1346,6 @@
     .card:hover .icon { transform: translateY(-2px) scale(1.08); }
     .mini-card .emoji { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
     .mini-card:hover .emoji { transform: translateY(-2px) scale(1.08); }
-    .big-stat { transition: transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s ease; }
-    .big-stat:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, .3); }
 
     .tab:active { transform: scale(.95); }
     pre.code.active { animation: panelIn .32s cubic-bezier(.22, 1, .36, 1) backwards; }
@@ -1762,140 +1427,156 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .gradient-text, .creator-name, .big-stat .num, .pulse-dot { animation: none; }
+      .creator-name, .pulse-dot { animation: none; }
       .btn-primary::after { display: none; }
       pre.code.active, .quiz-option, .pg-line, .pg-err, .pg-res,
       .tl-item.done::before, details .answer { animation: none; }
       .scroll-progress span, .to-top, .icon, .mini-card .emoji, nav,
-      .big-stat, .card, .nav-links, .skip-link,
+      .card, .nav-links, .skip-link,
       .nav-links a:not(.nav-cta)::after { transition: none; }
-      .btn:hover, .card:hover, .big-stat:hover, .card:hover .icon,
+      .btn:hover, .card:hover, .card:hover .icon,
       .mini-card:hover, .mini-card:hover .emoji, .resource:hover,
       .path-step:hover, .to-top:hover, .creator-frame:hover,
       .creator-frame:hover .creator-photo img { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/hub.css" />
 </head>
-<body class="loading">
+<body>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading website">
-    <div class="preloader-bg" aria-hidden="true"></div>
-    <div class="preloader-grid" aria-hidden="true"></div>
-    <div class="preloader-grain" aria-hidden="true"></div>
-
-    <div class="loader-card">
-      <div class="loader-emblem">
-        <div class="loader-ring" aria-hidden="true"></div>
-        <div class="loader-logo">Py</div>
-      </div>
-      <div class="loader-eyebrow">Welcome</div>
-      <div class="loader-title">Python-Learning-Hub</div>
-      <div class="loader-sub">Learn to think like a programmer</div>
-      <div class="loader-progress">
-        <div class="loader-bar" aria-hidden="true"><span id="loaderProgress"></span></div>
-        <span class="loader-percent" id="loaderPercent">0%</span>
-      </div>
-      <div class="loader-status" id="loaderStatus">Preparing your learning experience…</div>
-    </div>
-
-    <div class="preloader-controls">
-      <button class="preloader-btn" id="skipIntro" type="button">Skip intro →</button>
-    </div>
-  </div>
-  <noscript>
-    <style>
-      .preloader { display: none !important; }
-      body.loading { overflow: auto !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-    </style>
-  </noscript>
-
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="orb a" aria-hidden="true"></div>
-  <div class="orb b" aria-hidden="true"></div>
-  <div class="orb c" aria-hidden="true"></div>
-
   <nav aria-label="Main navigation">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><div class="logo">Py</div> Python-Learning-Hub</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true">Py</span> Python Learning Hub</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#why">Why Python</a>
-        <a href="#about">About Python</a>
-        <a href="#example">Code</a>
-        <a href="#demo">Try It</a>
         <a href="#playground">Playground</a>
         <a href="#roadmap">Roadmap</a>
+        <a href="#example">Examples</a>
         <a href="#quiz">Quiz</a>
-        <a href="#creator">Creator</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="https://github.com/irashmethsara61-bo/Python-Learning-Hub" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#resources">Resources</a>
+        <a class="nav-cta" href="https://github.com/irashmethsara61-bo/Python-Learning-Hub" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </nav>
 
   <header class="hero" id="top">
     <div class="container hero-grid">
-      <div class="reveal">
-        <div class="eyebrow"><span class="pulse-dot"></span> Beginner-friendly • Powerful • In demand</div>
-        <h1>How <span class="gradient-text">Python</span> Helps People Learn Programming</h1>
-        <p class="lead">
-          Python is one of the most approachable programming languages in the world. Its clean,
-          readable syntax lets beginners focus on <strong>thinking like a programmer</strong>—solving problems,
-          breaking ideas into steps, and seeing results fast—instead of fighting complicated symbols.
-        </p>
+      <div>
+        <p class="eyebrow"><span aria-hidden="true">›_</span> Interactive Python course</p>
+        <h1>Learn Python.<br><span class="hero-accent">Build by doing.</span></h1>
+        <p class="lead">Write your first line, tackle real coding challenges, and build toward your own projects. All in your browser.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Try the Interactive Demo</a>
-          <a class="btn btn-secondary" href="#roadmap">View the Learning Roadmap</a>
+          <a class="btn btn-primary" href="#playground">Open playground</a>
+          <a class="btn btn-secondary" href="#roadmap">Explore roadmap</a>
         </div>
       </div>
 
-      <aside class="hero-panel reveal" aria-label="Code preview">
-        <div class="panel-label">
-          <span>hello.py</span>
-          <span class="live-pill"><span class="pulse-dot"></span> Beginner friendly</span>
-        </div>
-        <div class="mini-code">
-<span class="cm"># Your first Python program</span>
-<span class="kw">name</span> = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)
-<span class="fn">print</span>(<span class="str">f"Hello, {name}!"</span>)
-<span class="fn">print</span>(<span class="str">"Welcome to programming 🐍"</span>)
+      <figure class="hero-panel" aria-label="Example Python program and output">
+        <figcaption class="panel-label">
+          <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>first_steps.py</span>
+          <span class="hero-language">PYTHON</span>
+        </figcaption>
+        <pre class="mini-code"><code><span class="cm"># Small steps add up.</span>
+skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>, <span class="str">"functions"</span>]
 
-<span class="cm"># Output:</span>
-<span class="out">Hello, Irash!</span>
-<span class="out">Welcome to programming 🐍</span>
+<span class="kw">for</span> step, skill <span class="kw">in</span> <span class="fn">enumerate</span>(skills, start=<span class="num2">1</span>):
+    <span class="fn">print</span>(<span class="str">f"{step}. Practice {skill}"</span>)</code></pre>
+        <div class="hero-output">
+          <span class="hero-output-label">OUTPUT</span>
+          <pre>1. Practice variables
+2. Practice loops
+3. Practice functions</pre>
         </div>
-        <div class="panel-stats">
-          <div class="mini-stat"><b>Readable</b><span>Code that reads like English</span></div>
-          <div class="mini-stat"><b>Fast start</b><span>No setup ceremony to begin</span></div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="container">
-      <div class="stats-band reveal">
-        <div class="big-stat">
-          <div class="num"><span data-count="1991">0</span></div>
-          <div class="cap">Year Python was released</div>
-        </div>
-        <div class="big-stat">
-          <div class="num"><span data-count="3">0</span> lines</div>
-          <div class="cap">Enough for a first program</div>
-        </div>
-        <div class="big-stat">
-          <div class="num"><span data-count="500">0</span>K+</div>
-          <div class="cap">Packages on PyPI</div>
-        </div>
-        <div class="big-stat">
-          <div class="num"><span data-count="30">0</span>+ yrs</div>
-          <div class="cap">Of community and growth</div>
-        </div>
-      </div>
+      </figure>
     </div>
   </header>
 
   <main class="container" id="main" tabindex="-1">
+    <section class="learning-hub" aria-labelledby="learning-heading">
+      <div class="section-head">
+        <h2 id="learning-heading">Your learning space</h2>
+        <p>Review your progress and choose what to practice next.</p>
+      </div>
+      <div class="learning-grid">
+        <a class="learning-card" href="#roadmap">
+          <span class="learning-icon" aria-hidden="true">≡</span>
+          <h3>Follow the roadmap</h3>
+          <p>Build a foundation in five milestones.</p>
+          <span class="learning-meta" id="hubRoadmap">0 of 5 milestones complete</span>
+        </a>
+        <a class="learning-card" href="#challenges">
+          <span class="learning-icon" aria-hidden="true">{ }</span>
+          <h3>Solve coding challenges</h3>
+          <p>Practice with hints and test cases.</p>
+          <span class="learning-meta" id="hubChallenges">0 of 4 challenges solved</span>
+        </a>
+        <a class="learning-card" href="#quiz">
+          <span class="learning-icon" aria-hidden="true">?</span>
+          <h3>Take the Python quiz</h3>
+          <p>Check your understanding as you go.</p>
+          <span class="learning-meta">8 questions</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="section-head">
+        <h2>Python playground</h2>
+        <p>Experiment with real Python or test your solution to a challenge. The runtime downloads on your first run.</p>
+      </div>
+      <div class="pg-window">
+        <div class="pg-challenge" id="challenges">
+          <div class="pg-select">
+            <label for="pgChallenge">Workspace</label>
+            <select id="pgChallenge">
+              <option value="sandbox">Free practice</option>
+              <option value="even">Sum the even numbers</option>
+              <option value="frequency">Count word frequencies</option>
+              <option value="dedupe">Remove duplicates in order</option>
+              <option value="intervals">Merge overlapping intervals</option>
+            </select>
+          </div>
+          <div class="pg-task" id="pgTask" hidden>
+            <p><strong id="pgLevel"></strong> <span id="pgPrompt"></span></p>
+            <details id="pgHint"><summary>Show hint</summary><p id="pgHintText"></p></details>
+          </div>
+        </div>
+        <div class="pg-top">
+          <span class="filename mono">main.py</span>
+          <span class="pg-status" id="pgStatus" role="status">Python loads on Run</span>
+          <div class="pg-actions">
+            <button class="btn btn-primary" id="pgRun" type="button">Run code</button>
+            <button class="btn btn-secondary" id="pgCheck" type="button" hidden>Check solution</button>
+            <button class="btn btn-secondary" id="pgStop" type="button" hidden>Stop</button>
+            <button class="btn btn-secondary" id="pgReset" type="button">Reset code</button>
+          </div>
+        </div>
+        <div class="pg-grid">
+          <div class="pg-pane">
+            <label class="pg-pane-head" for="pgEditor">Editor</label>
+            <textarea id="pgEditor" class="pg-editor" aria-keyshortcuts="Control+Enter Meta+Enter" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="pgKeys" wrap="off"># Edit this program, then run it.
+skills = ["variables", "loops", "functions"]
+
+for step, skill in enumerate(skills, start=1):
+    print(f"{step}. Practice {skill}")</textarea>
+          </div>
+          <div class="pg-pane">
+            <div class="pg-pane-head"><span id="pgOutputLabel">Output</span><button class="pg-clear" id="pgClear" type="button">Clear output</button></div>
+            <div class="pg-out" id="pgOut" role="log" aria-labelledby="pgOutputLabel" tabindex="0"><span class="pg-line">Run your code to see the result here.</span></div>
+          </div>
+        </div>
+        <details class="pg-input">
+          <summary>Program input</summary>
+          <label for="pgStdin">Enter one line for each call to <code>input()</code>.</label>
+          <textarea id="pgStdin" rows="2" spellcheck="false"></textarea>
+        </details>
+      </div>
+      <p class="pg-note" id="pgKeys"><kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> to run · <kbd>Tab</kbd> indents · <kbd>Esc</kbd> then <kbd>Tab</kbd> moves focus · Drafts and solved challenges are saved in this browser.</p>
+      <noscript><p>Enable JavaScript to run code and check solutions.</p></noscript>
+    </section>
+
     <section id="why">
       <div class="section-head reveal">
         <span class="kicker">The beginner advantage</span>
@@ -2116,45 +1797,6 @@ tasks = [
       </div>
     </section>
 
-    <section id="playground">
-      <div class="section-head reveal">
-        <span class="kicker">Real Python</span>
-        <h2>Run real Python in your browser</h2>
-        <p>This is genuine CPython, compiled to WebAssembly via Pyodide. The runtime loads on demand (about 10&nbsp;MB, once) — then everything runs locally on your machine.</p>
-      </div>
-      <div class="pg-window reveal">
-        <div class="pg-top">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="filename">main.py</span>
-          <span class="pg-status" id="pgStatus"><span class="pulse-dot"></span> Loading Python runtime…</span>
-          <div class="pg-actions">
-            <button class="btn btn-primary" id="pgRun" type="button">▶ Run</button>
-            <button class="btn btn-secondary" id="pgClear" type="button">Clear output</button>
-            <button class="btn btn-secondary" id="pgReset" type="button">Reset code</button>
-          </div>
-        </div>
-        <div class="pg-grid">
-          <textarea id="pgEditor" class="pg-editor" spellcheck="false" aria-label="Python code editor"># Welcome! This is real Python (CPython) running in your browser.
-# Press Run - or Ctrl+Enter - then edit the code and run it again.
-
-import sys
-from datetime import datetime
-
-def greet(name: str) -> str:
-    return "Hello, " + name + "! Python " + sys.version.split()[0] + " is live."
-
-print(greet("learner"))
-print("Local time:", datetime.now().strftime("%H:%M:%S"))
-
-# Your turn: change the range below, then press Run again.
-for n in range(1, 6):
-    print(n, "squared =", n * n)</textarea>
-          <div class="pg-out" id="pgOut" aria-live="polite"><span class="pg-line">$ Output will appear here. Press ▶ Run to start Python.</span></div>
-        </div>
-      </div>
-      <p class="pg-note reveal">Tips: <b>Ctrl+Enter</b> runs the code · <b>Tab</b> indents · stdout and stderr are both captured · works offline after the first load.</p>
-    </section>
-
     <section id="quiz">
       <div class="section-head reveal">
         <span class="kicker">Test yourself</span>
@@ -2171,7 +1813,7 @@ for n in range(1, 6):
         <div class="quiz-options" id="quizOptions"></div>
         <div class="quiz-feedback" id="quizFeedback"></div>
         <div class="quiz-actions">
-          <button class="btn btn-primary" id="quizNext" type="button" disabled>Next →</button>
+          <button class="btn btn-primary" id="quizNext" type="button" disabled>Next</button>
         </div>
       </div>
       <div class="lb-card reveal" id="lbCard" hidden>
@@ -2580,75 +2222,19 @@ for n in range(1, 6):
   </button>
 
   <script>
-    // Loading screen
-    const preloader = document.getElementById('preloader');
-    const loaderProgress = document.getElementById('loaderProgress');
-    const loaderPercent = document.getElementById('loaderPercent');
-    const loaderStatus = document.getElementById('loaderStatus');
-    const skipIntro = document.getElementById('skipIntro');
-
-    if (preloader && loaderProgress) {
-      let loaderFinished = false;
-      let progress = 0;
-      let statusIndex = 0;
-      const loaderStarted = performance.now();
-      const MIN_DISPLAY = 2400;
-      const statusMessages = [
-        'Preparing your learning experience…',
-        'Warming up the Python playground…',
-        'Almost ready…'
-      ];
-
-      const setProgress = (value) => {
-        progress = Math.max(progress, Math.min(100, value));
-        loaderProgress.style.width = progress + '%';
-        if (loaderPercent) loaderPercent.textContent = Math.round(progress) + '%';
-      };
-
-      const statusTimer = setInterval(() => {
-        if (loaderFinished || !loaderStatus) return;
-        statusIndex = Math.min(statusIndex + 1, statusMessages.length - 1);
-        loaderStatus.textContent = statusMessages[statusIndex];
-      }, 950);
-
-      const progressTimer = setInterval(() => {
-        if (loaderFinished) return;
-        const remaining = 92 - progress;
-        setProgress(progress + Math.max(1, remaining * 0.08) + Math.random() * 2);
-      }, 160);
-
-      const finishLoading = () => {
-        if (loaderFinished) return;
-        loaderFinished = true;
-        clearInterval(progressTimer);
-        clearInterval(statusTimer);
-        setProgress(100);
-        if (loaderStatus) loaderStatus.textContent = 'Ready';
-        setTimeout(() => {
-          preloader.classList.add('hidden');
-          document.body.classList.remove('loading');
-          document.body.classList.add('loaded');
-          window.dispatchEvent(new Event('plh-ready'));
-          setTimeout(() => { preloader.style.display = 'none'; }, 950);
-        }, 480);
-      };
-
-      window.addEventListener('load', () => {
-        const elapsed = performance.now() - loaderStarted;
-        setTimeout(finishLoading, Math.max(0, MIN_DISPLAY - elapsed));
-      });
-      // Safety net so the page is never blocked
-      setTimeout(finishLoading, 6500);
-
-      skipIntro?.addEventListener('click', finishLoading);
-    }
-
     // Mobile navigation
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
     navToggle?.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks?.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.focus();
+      }
     });
     navLinks?.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
@@ -2657,7 +2243,7 @@ for n in range(1, 6):
       });
     });
 
-    // Scroll reveal (staggered by group, starts after the intro)
+    // Stagger scroll reveals for groups of related elements
     const revealEls = document.querySelectorAll('.reveal');
     revealEls.forEach((el) => {
       const siblings = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('reveal')) : [];
@@ -2685,16 +2271,12 @@ for n in range(1, 6):
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           el.classList.add('visible');
         } else {
+          el.classList.add('is-pending');
           io.observe(el);
         }
       });
     };
-    if (document.body.classList.contains('loading')) {
-      window.addEventListener('plh-ready', startReveal, { once: true });
-      setTimeout(startReveal, 8000);
-    } else {
-      startReveal();
-    }
+    startReveal();
 
     // Scroll progress, sticky nav state, and back-to-top
     const scrollBar = document.getElementById('scrollBar');
@@ -2749,36 +2331,6 @@ for n in range(1, 6):
           });
         });
       }
-    }
-
-    // Animated counters
-    const counters = document.querySelectorAll('[data-count]');
-    const animateCounter = (el) => {
-      const target = Number(el.dataset.count);
-      const duration = 1200;
-      const start = performance.now();
-      const format = (n) => (target >= 1000 ? Math.round(n).toLocaleString('en-US') : Math.round(n));
-      const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = format(target * eased);
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = format(target);
-      };
-      requestAnimationFrame(tick);
-    };
-    if ('IntersectionObserver' in window) {
-      const co = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            co.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.6 });
-      counters.forEach(c => co.observe(c));
-    } else {
-      counters.forEach(c => { c.textContent = c.dataset.count; });
     }
 
     // Code tabs
@@ -2870,116 +2422,6 @@ for n in range(1, 6):
       writeTerminal('$ Waiting for you to press Run…');
       nameInput.focus();
     });
-
-    // Python playground (Pyodide, lazy-loaded)
-    const pgEditor = document.getElementById('pgEditor');
-    const pgOut = document.getElementById('pgOut');
-    const pgStatus = document.getElementById('pgStatus');
-    const PG_DEFAULT = `# Welcome! This is real Python (CPython) running in your browser.
-# Press Run - or Ctrl+Enter - then edit the code and run it again.
-
-import sys
-from datetime import datetime
-
-def greet(name: str) -> str:
-    return "Hello, " + name + "! Python " + sys.version.split()[0] + " is live."
-
-print(greet("learner"))
-print("Local time:", datetime.now().strftime("%H:%M:%S"))
-
-# Your turn: change the range below, then press Run again.
-for n in range(1, 6):
-    print(n, "squared =", n * n)`;
-    let pyodide = null;
-    let pgLoading = false;
-
-    const pgWrite = (text, cls) => {
-      const line = document.createElement('span');
-      line.className = cls || 'pg-line';
-      line.textContent = text;
-      pgOut.appendChild(line);
-      pgOut.scrollTop = pgOut.scrollHeight;
-    };
-
-    const loadScript = (src) => new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = src;
-      s.onload = resolve;
-      s.onerror = () => reject(new Error('Failed to load ' + src));
-      document.head.appendChild(s);
-    });
-
-    const ensurePyodide = async () => {
-      if (pyodide) return pyodide;
-      if (pgLoading) return null;
-      pgLoading = true;
-      pgStatus.className = 'pg-status';
-      pgStatus.innerHTML = '<span class="pulse-dot"></span> Loading Python runtime…';
-      try {
-        await loadScript('https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js');
-        pyodide = await loadPyodide({
-          stdout: (msg) => pgWrite(msg),
-          stderr: (msg) => pgWrite(msg, 'pg-err')
-        });
-        const ver = pyodide.runPython('import sys; sys.version.split()[0]');
-        pgStatus.className = 'pg-status ready';
-        pgStatus.textContent = 'Python ' + ver + ' ready';
-        return pyodide;
-      } catch (err) {
-        pgStatus.className = 'pg-status error';
-        pgStatus.textContent = 'Runtime unavailable';
-        pgWrite('Could not load the Python runtime. Check your connection and press Run to retry.', 'pg-err');
-        return null;
-      } finally {
-        pgLoading = false;
-      }
-    };
-
-    const pgRun = async () => {
-      const py = await ensurePyodide();
-      if (!py) return;
-      pgOut.textContent = '';
-      pgStatus.className = 'pg-status';
-      pgStatus.textContent = 'Running…';
-      try {
-        const result = await py.runPythonAsync(pgEditor.value);
-        if (result !== undefined && result !== null) {
-          pgWrite('=> ' + String(result), 'pg-res');
-        }
-        pgStatus.className = 'pg-status ready';
-        pgStatus.textContent = 'Finished';
-      } catch (err) {
-        pgWrite(String(err.message || err), 'pg-err');
-        pgStatus.className = 'pg-status ready';
-        pgStatus.textContent = 'Error shown in output';
-      }
-    };
-
-    const pgRunBtn = document.getElementById('pgRun');
-    pgRunBtn?.addEventListener('click', pgRun);
-    document.getElementById('pgClear')?.addEventListener('click', () => { pgOut.textContent = ''; });
-    document.getElementById('pgReset')?.addEventListener('click', () => { pgEditor.value = PG_DEFAULT; });
-    pgEditor?.addEventListener('keydown', (e) => {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        const start = pgEditor.selectionStart;
-        const end = pgEditor.selectionEnd;
-        pgEditor.value = pgEditor.value.slice(0, start) + '    ' + pgEditor.value.slice(end);
-        pgEditor.selectionStart = pgEditor.selectionEnd = start + 4;
-      } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        e.preventDefault();
-        pgRun();
-      }
-    });
-    const playgroundSection = document.getElementById('playground');
-    if ('IntersectionObserver' in window && playgroundSection) {
-      const po = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) { ensurePyodide(); po.disconnect(); }
-        });
-      }, { rootMargin: '700px 0px' });
-      po.observe(playgroundSection);
-    }
 
     // Optional SQLite API, available when the site is served by the Rust server.
     const CLIENT_KEY = 'plh-client-v1';
@@ -3136,7 +2578,7 @@ for n in range(1, 6):
       quizFeedback.textContent = (correct ? 'Correct — ' : 'Not quite — ') + item.why;
       quizFeedback.className = 'quiz-feedback ' + (correct ? 'good' : 'badf');
       quizNext.disabled = false;
-      quizNext.textContent = quizIndex === QUIZ.length - 1 ? 'See results →' : 'Next →';
+      quizNext.textContent = quizIndex === QUIZ.length - 1 ? 'See results' : 'Next';
       updateDots();
       updateBar();
     };
@@ -3149,7 +2591,7 @@ for n in range(1, 6):
       quizFeedback.textContent = '';
       quizFeedback.className = 'quiz-feedback';
       quizNext.disabled = true;
-      quizNext.textContent = 'Next →';
+      quizNext.textContent = 'Next';
       item.options.forEach((opt, i) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -3171,7 +2613,7 @@ for n in range(1, 6):
         quizScore === QUIZ.length ? 'Perfect score. You know your Python.' :
         quizScore >= QUIZ.length * 0.75 ? 'Strong result — ready for real projects.' :
         quizScore >= QUIZ.length * 0.5 ? 'Solid start. Review the code tabs above and try again.' :
-        'Good start — the roadmap above will get you there. Try again soon.';
+        'Keep practicing with the roadmap, then try again.';
       const scoreView = document.createElement('div');
       scoreView.className = 'quiz-score';
       scoreView.innerHTML = '<b>' + quizScore + ' / ' + QUIZ.length + '</b><p>' + message + '</p>';
@@ -3183,26 +2625,27 @@ for n in range(1, 6):
       showScoreForm();
       updateDots();
       updateBar();
-      quizNext.onclick = () => {
-        quizNext.onclick = null;
-        quizIndex = 0;
-        quizScore = 0;
-        quizDone = [];
-        quizComplete = false;
-        if (lbForm) lbForm.hidden = true;
-        if (lbMsg) { lbMsg.textContent = ''; lbMsg.className = 'lb-msg'; }
-        if (lbSubmit) lbSubmit.disabled = false;
-        scoreView.replaceWith(quizFeedback);
-        buildDots();
-        renderQuestion();
-      };
+    };
+
+    const restartQuiz = () => {
+      quizIndex = 0;
+      quizScore = 0;
+      quizDone = [];
+      quizComplete = false;
+      if (lbForm) lbForm.hidden = true;
+      if (lbMsg) { lbMsg.textContent = ''; lbMsg.className = 'lb-msg'; }
+      if (lbSubmit) lbSubmit.disabled = false;
+      document.getElementById('quizFeedbackView')?.replaceWith(quizFeedback);
+      buildDots();
+      renderQuestion();
+      updateBar();
     };
 
     if (quizCard && quizOpts && quizNext) {
       buildDots();
       renderQuestion();
       quizNext.addEventListener('click', () => {
-        if (quizNext.textContent.startsWith('Restart')) return; // handled by onclick in results
+        if (quizComplete) { restartQuiz(); return; }
         if (quizIndex === QUIZ.length - 1) showResults();
         else { quizIndex += 1; renderQuestion(); }
       });
@@ -3249,6 +2692,7 @@ for n in range(1, 6):
     const rpSync = document.getElementById('rpSync');
     let rpClientId = null;
     let rpSaveSeq = 0;
+    let rpSaveQueue = Promise.resolve();
 
     const loadRP = () => {
       try { return JSON.parse(localStorage.getItem(RP_KEY)) || []; }
@@ -3263,24 +2707,27 @@ for n in range(1, 6):
       rpSync.classList.toggle('on', Boolean(synced));
     };
     const pushRP = (values) => {
-      if (!rpClientId) return Promise.resolve(false);
       const seq = ++rpSaveSeq;
+      if (!rpClientId) return Promise.resolve(false);
+      const clientId = rpClientId;
       setRpSync('Saving…', false);
-      return apiFetch('api/progress/' + encodeURIComponent(rpClientId), {
+      rpSaveQueue = rpSaveQueue.then(() => apiFetch('api/progress/' + encodeURIComponent(clientId), {
         method: 'PUT',
         body: JSON.stringify({ completed: values })
-      }).then(() => {
+      })).then(() => {
         if (seq === rpSaveSeq) setRpSync('Synced with SQLite', true);
         return true;
       }).catch(() => {
         if (seq === rpSaveSeq) setRpSync('Browser storage', false);
         return false;
       });
+      return rpSaveQueue;
     };
     const updateRP = () => {
       const done = rpChecks.filter(c => c.checked).length;
       const pct = Math.round(done / rpChecks.length * 100);
       rpBar.style.width = pct + '%';
+      document.getElementById('hubRoadmap').textContent = done + ' of ' + rpChecks.length + ' milestones complete';
       rpCount.textContent = done + ' of ' + rpChecks.length + ' milestones';
       rpPct.textContent = pct + '% complete';
     };
@@ -3321,11 +2768,14 @@ for n in range(1, 6):
       loadLeaderboard();
 
       if (!rpChecks.length || !rpBar) return;
-      rpClientId = getClientId();
+      const clientId = getClientId();
       setRpSync('Syncing with SQLite…', false);
       try {
-        const remote = await apiFetch('api/progress/' + encodeURIComponent(rpClientId));
-        if (remote && remote.updated_at) {
+        const remote = await apiFetch('api/progress/' + encodeURIComponent(clientId));
+        rpClientId = clientId;
+        if (rpSaveSeq > 0) {
+          await pushRP(rpChecks.map(check => check.checked));
+        } else if (remote && remote.updated_at) {
           const values = Array.isArray(remote.completed) ? remote.completed.map(Boolean) : [];
           rpChecks.forEach((check, index) => {
             check.checked = Boolean(values[index]);
@@ -3352,5 +2802,6 @@ for n in range(1, 6):
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   </script>
+  <script src="assets/playground.js" defer></script>
 </body>
 </html>

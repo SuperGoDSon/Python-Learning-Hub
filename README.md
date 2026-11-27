@@ -1,9 +1,8 @@
 # Python-Learning-Hub
 
-> **How Python helps people learn programming** — a cinematic, interactive single-page site with real CPython running directly in the browser.
+> Learn Python with a browser playground, hands-on coding challenges, and a step-by-step roadmap.
 
 [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-38bdf8?style=flat-square)](https://irashmethsara61-bo.github.io/Python-Learning-Hub/)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100%2F100-2ea44f?style=flat-square)](#verification)
 [![Python](https://img.shields.io/badge/Python-3.13.2-3776AB?style=flat-square&logo=python&logoColor=white)](#the-playground)
 [![Rust](https://img.shields.io/badge/Rust-Axum%200.7-000000?style=flat-square&logo=rust&logoColor=white)](#rust-server)
 [![SQLite](https://img.shields.io/badge/SQLite-local%20server-003B57?style=flat-square&logo=sqlite&logoColor=white)](#sqlite-database)
@@ -16,17 +15,18 @@
 
 ## Overview
 
-Python-Learning-Hub is a self-contained learning experience designed to take someone from “what is code?” to writing their first Python programs. It pairs an epic, dark interface with genuinely useful tools:
+Python-Learning-Hub is a self-contained learning experience designed to take someone from “what is code?” to writing their first Python programs. Start with an example, practice a concept, or follow the roadmap:
 
 - **Real Python in the browser** — actual CPython compiled to WebAssembly, not a simulation.
+- **Four coding challenges** with starter code, hints, and test cases.
 - **Seven annotated code examples**, an **eight-question quiz**, and a **persistent roadmap tracker**.
 - **Verified free resources**, project ideas, a language comparison, and a creator showcase.
 - **Motion and polish** that stay fast, accessible, and respectful of reduced-motion preferences.
 - **An optional SQLite backend** that powers a local quiz leaderboard and syncs roadmap progress.
 
-Everything the site needs to run in the browser — markup, design system, animations, and JavaScript — lives in a single `index.html`. A small **Rust (Axum)** server is included for local and self-hosted use, embeds the site into the binary at compile time, and adds a local database.
+The lessons and core site live in `index.html`. The playground scripts and refreshed styles live in the assets directory. A small **Rust (Axum)** server is included for local and self-hosted use, embeds the site into the binary at compile time, and adds a local database.
 
-The GitHub Pages deployment is fully static. Without the Rust server, progress stays in `localStorage` and the leaderboard stays hidden. There are no analytics, accounts, or third-party backend calls.
+The GitHub Pages deployment is fully static. Without the Rust server, progress, challenges, and drafts stay in browser storage and the leaderboard stays hidden. There are no analytics, accounts, or third-party backend calls.
 
 ---
 
@@ -36,7 +36,8 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress s
 
 | Feature | Details |
 | --- | --- |
-| **Real Python playground** | CPython 3.13.2 via Pyodide v0.29.5. Captures stdout/stderr, shows expression results, and reports real Python tracebacks. `Ctrl+Enter` runs; `Tab` indents. |
+| **Real Python playground** | CPython 3.13.2 via Pyodide v0.29.5. Runs in a Web Worker with Stop, a time limit, program input, draft saving, and Python tracebacks. Press Ctrl+Enter (⌘+Enter on Mac) to run. |
+| **Coding challenges** | Four workspaces with starter functions, hints, test case feedback, and saved completion. |
 | **Seven code tabs** | Hello World, Loops, Functions, Lists, FizzBuzz, Objects, and Files — each with comments that explain the concept. |
 | **Simulated demo terminal** | Type a name and watch a guided “first program” run line by line. |
 | **Knowledge quiz** | Eight questions with instant correct/incorrect feedback, explanations, progress dots, a score screen, and restart. |
@@ -47,9 +48,9 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress s
 
 ### Design and motion
 
-- Video-free loading screen with a glass card, rotating gradient ring, progress bar, staged status text, and a skip control.
+- The landing page opens directly to the playground and learning paths.
 - Scroll progress bar, sticky navigation state, active-section scroll spy, and an animated back-to-top control.
-- Staggered scroll reveals that begin after the intro, with per-group delays.
+- Staggered scroll reveals with per-group delays.
 - Gradient shimmer on headlines, button shine, card lifts, icon scaling, and code-tab cross-fades.
 - Quiz-option stagger, roadmap completion pulse, terminal line fade-in, and animated FAQ answers.
 - Animated mobile navigation that collapses at **1040 px** to keep the header clean on laptops.
@@ -57,7 +58,6 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress s
 
 ### Accessibility and performance
 
-- **Lighthouse: Accessibility 100 · Best Practices 100 · SEO 100** (zero failed audits).
 - Skip-to-content link, sequential heading order, visible focus states, and labelled controls.
 - The leaderboard form uses a real `<form>`, a visible label, and a polite status region.
 - Comprehensive `prefers-reduced-motion` support — major animations, hover movement, and shimmer are disabled for a static presentation.
@@ -72,7 +72,7 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress s
 
 | Layer | Technology |
 | --- | --- |
-| Site | HTML5, CSS3, vanilla JavaScript (single file) |
+| Site | HTML5, CSS3, vanilla JavaScript |
 | In-browser Python | [Pyodide](https://pyodide.org/) v0.29.5 — CPython 3.13.2 on WebAssembly |
 | Local server | Rust 2021 edition, [Axum](https://github.com/tokio-rs/axum) 0.7, Tokio |
 | Database | SQLite via [rusqlite](https://github.com/rusqlite/rusqlite) 0.32 (bundled) |
@@ -92,8 +92,11 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress s
 │   ├── main.rs           # Axum server, embedded assets, static routes
 │   ├── api.rs            # JSON API handlers and request validation
 │   └── db.rs             # SQLite schema, queries, and connection wrapper
-├── index.html            # Entire site: HTML, CSS, JS, playground, quiz, tracker
+├── index.html            # Page markup, quiz, and roadmap tracker
 ├── assets/
+│   ├── hub.css           # Site design and playground styles
+│   ├── playground.js     # Editor, challenges, and browser storage
+│   ├── python-worker.js  # Pyodide execution and test cases
 │   ├── creator.jpg       # Creator portrait, 1400 px wide
 │   ├── creator-sm.jpg    # Creator portrait, 700 px wide (srcset)
 │   └── og-card.png       # 1200 × 630 social share card
@@ -130,7 +133,7 @@ PLH_DB_PATH=./data/python-learning-hub.db cargo run
 $env:PLH_DB_PATH = "D:\data\python-learning-hub.db"; cargo run
 ```
 
-The server binds to `127.0.0.1:3000` and embeds the site at compile time. After editing `index.html`, `src/`, or replacing an image in `assets/`, stop the server and run `cargo run` again — a rebuild is required.
+The server binds to `127.0.0.1:3000` and embeds the site at compile time. After editing files in `index.html`, `src/`, or `assets/`, stop the server and run `cargo run` again — a rebuild is required.
 
 ### Option 2 — any static file server
 
@@ -140,7 +143,7 @@ Because the production site is fully static, no Rust toolchain is needed for con
 python -m http.server 8090
 ```
 
-Then open [http://127.0.0.1:8090](http://127.0.0.1:8090). The leaderboard card stays hidden, roadmap progress stays in `localStorage`, and the console remains clean.
+Then open [http://127.0.0.1:8090](http://127.0.0.1:8090). The leaderboard card stays hidden, roadmap progress, challenges, and drafts stay in browser storage, and the console remains clean.
 
 ### Tests and checks
 
@@ -171,6 +174,7 @@ Routes:
 | Method | Route | Response |
 | --- | --- | --- |
 | `GET` | `/`, `/index.html` | The site as `text/html`, with `X-PLH-Backend: sqlite` |
+| GET | /assets/hub.css, /assets/playground.js, /assets/python-worker.js | Embedded site and playground assets |
 | `GET` | `/assets/creator.jpg` | Embedded 1400 px portrait |
 | `GET` | `/assets/creator-sm.jpg` | Embedded 700 px portrait |
 | `GET` | `/api/health` | `{ "status": "ok", "database": "sqlite", "version": "..." }` |
@@ -183,7 +187,7 @@ Routes:
 
 Embedded images are served with `Content-Type`, `Content-Length`, `Accept-Ranges`, and a one-year immutable `Cache-Control`. Single-range requests return `206 Partial Content` with `Content-Range`; unsatisfiable ranges return `416`.
 
-The social card (`assets/og-card.png`) is a GitHub Pages asset referenced by absolute URL in the Open Graph metadata. The Rust server intentionally embeds only the two portraits the page requests.
+The social card (`assets/og-card.png`) is a GitHub Pages asset referenced by absolute URL in the Open Graph metadata. The Rust server embeds the two portraits requested by the page along with its stylesheet and playground scripts.
 
 ### SQLite database
 
@@ -252,16 +256,18 @@ The Rust server adds `X-PLH-Backend: sqlite` to the HTML response. The page send
 The playground is powered by **Pyodide v0.29.5**, pinned from jsDelivr:
 
 ```text
-https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js
+https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.mjs
 ```
 
-- The runtime is **lazy-loaded** when the playground approaches the viewport (~700 px margin), so the initial page stays light.
+- The runtime loads when you first run code or check a solution.
 - The first run downloads roughly **10 MB** of WebAssembly and Python runtime files. Subsequent runs are local and fast; the runtime is cached by the browser.
-- Execution happens entirely in the browser. Code is never uploaded anywhere.
+- Execution happens in a browser Web Worker. Stop ends the current run and resets the worker. Running code is limited to 15 seconds, and very long output is truncated.
+- Expand **Program input** to provide one line of text for each call to `input()`.
+- Drafts and completed challenges are saved in this browser. Each workspace has its own draft.
 - Standard output and standard error are captured separately, expression results are prefixed with `=>`, and Python exceptions are shown as real tracebacks.
 - If the CDN is unavailable, the status pill reports it and the rest of the site continues to work.
 
-To upgrade Python, change the pinned Pyodide URL and re-test the playground.
+To upgrade Python, change the pinned Pyodide URL in `assets/python-worker.js` and retest the playground.
 
 ---
 
@@ -290,7 +296,7 @@ No analytics are collected. In static mode, no quiz scores or personal data are 
 
 ## Editing the site
 
-1. **Content, styles, and behaviour** live in `index.html` — one main inline `<style>` block (plus a tiny noscript fallback) and one `<script>` block.
+1. **Lessons, quiz, and roadmap** live in `index.html`. Edit the challenge definitions and editor controls in `assets/playground.js`.
 2. **Portraits** — replace `assets/creator.jpg` and `assets/creator-sm.jpg`. Keep a 3:4 portrait ratio and make the smaller image roughly half the width of the large one for the `srcset`.
 3. **Social card** — replace `assets/og-card.png` with a 1200 × 630 image. If the site moves to a custom domain, update `og:url`, `og:image`, and `twitter:image` in the head.
 4. **Roadmap** — after changing milestones, bump `RP_KEY` as described above.
@@ -303,23 +309,7 @@ No analytics are collected. In static mode, no quiz scores or personal data are 
 
 ## Verification
 
-| Check | Result |
-| --- | --- |
-| Static audit (structure, anchors, CSS classes, Rust includes) | Pass |
-| Rust build, unit tests, and lints | `cargo build`, 4 `cargo test` tests, `cargo clippy -D warnings`, and `cargo fmt --check` pass on Rust 1.100.0 |
-| Live API integration | 50 checks passed against the running Axum server with bundled SQLite |
-| Browser console errors (static and real SQLite server) | 0 |
-| Lighthouse Accessibility / Best Practices / SEO | **100 / 100 / 100** on static and SQLite modes |
-| Python runtime | CPython **3.13.2** executes and returns output |
-| Layout overflow | None at tested desktop and mobile widths |
-| External resource links | Verified reachable (November 2026) |
-| SQLite schema and API contract | Validated with SQLite, a mock HTTP harness, and the real Rust server |
-| Leaderboard flow | Submit, personal best, deduplication, shared ranks, and reload verified against the real server |
-| Roadmap sync | SQLite PUT, reload, and reset verified against the real server |
-
-Runtime checks covered the loader and skip control, all seven code tabs, the demo terminal, the Pyodide playground, quiz scoring and restart, leaderboard submission, roadmap persistence and SQLite sync, the mobile menu, scroll progress, scroll spy, back-to-top, and the skip link.
-
-The site honours the operating system’s **reduce-motion** preference. To preview the full motion system, enable animations in the OS accessibility settings.
+The [static server](#option-2--any-static-file-server) supports browser checks for the playground, challenges, draft persistence, and navigation. The [Rust checks](#tests-and-checks) cover the optional SQLite server.
 
 ---
 
