@@ -2,13 +2,13 @@
 
 > Learn Python with a browser playground, hands-on coding challenges, and a step-by-step roadmap.
 
-[![Live site](https://img.shields.io/badge/live-GitHub%20Pages-38bdf8?style=flat-square)](https://irashmethsara61-bo.github.io/Python-Learning-Hub/)
+[![Live site](https://img.shields.io/badge/live-GitHub%20Pages-38bdf8?style=flat-square)](https://supergodson.github.io/Python-Learning-Hub/)
 [![Python](https://img.shields.io/badge/Python-3.13.2-3776AB?style=flat-square&logo=python&logoColor=white)](#the-playground)
 [![Rust](https://img.shields.io/badge/Rust-Axum%200.7-000000?style=flat-square&logo=rust&logoColor=white)](#rust-server)
 [![SQLite](https://img.shields.io/badge/SQLite-local%20server-003B57?style=flat-square&logo=sqlite&logoColor=white)](#sqlite-database)
 
-**Live site:** [https://irashmethsara61-bo.github.io/Python-Learning-Hub/](https://irashmethsara61-bo.github.io/Python-Learning-Hub/)
-**Repository:** [github.com/irashmethsara61-bo/Python-Learning-Hub](https://github.com/irashmethsara61-bo/Python-Learning-Hub)
+**Live site:** [https://supergodson.github.io/Python-Learning-Hub/](https://supergodson.github.io/Python-Learning-Hub/)
+**Repository:** [github.com/SuperGoDSon/Python-Learning-Hub](https://github.com/SuperGoDSon/Python-Learning-Hub)
 **Local API:** `cargo run` serves the site and a SQLite-backed API at `http://127.0.0.1:3000`.
 
 ---
@@ -20,7 +20,7 @@ Python-Learning-Hub is a self-contained learning experience designed to take som
 - **Real Python in the browser** — actual CPython compiled to WebAssembly, not a simulation.
 - **Four coding challenges** with starter code, hints, and test cases.
 - **Seven annotated code examples**, an **eight-question quiz**, and a **persistent roadmap tracker**.
-- **Verified free resources**, project ideas, a language comparison, and a creator showcase.
+- **Verified free resources**, project ideas, a language comparison, and an FAQ.
 - **Motion and polish** that stay fast, accessible, and respectful of reduced-motion preferences.
 - **An optional SQLite backend** that powers a local quiz leaderboard and syncs roadmap progress.
 
@@ -44,7 +44,7 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress, 
 | **SQLite leaderboard** | When the Rust server is running, players can submit a name and score. Entries are validated, deduplicated per player, and ranked by best attempt. |
 | **Roadmap tracker** | Five checkable milestones with a live percentage bar. Progress is saved in `localStorage` and, when available, synced to SQLite. |
 | **Resource library** | A three-step fast-start path plus twelve vetted resources with badges for free, official, beginner, certificate, and interactive. |
-| **Supporting content** | Why Python works for beginners, a comparison with other first languages, eight project ideas, an FAQ, and a creator section. |
+| **Supporting content** | Why Python works for beginners, a comparison with other first languages, eight project ideas, and an FAQ. |
 
 ### Design and motion
 
@@ -97,8 +97,6 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress, 
 │   ├── hub.css           # Site design and playground styles
 │   ├── playground.js     # Editor, challenges, and browser storage
 │   ├── python-worker.js  # Pyodide execution and test cases
-│   ├── creator.jpg       # Creator portrait, 1400 px wide
-│   ├── creator-sm.jpg    # Creator portrait, 700 px wide (srcset)
 │   └── og-card.png       # 1200 × 630 social share card
 ├── python-learning-hub.db # Created on first Rust run (gitignored)
 └── README.md
@@ -165,8 +163,6 @@ The integration script used during development exercised the running server end 
 
 ```rust
 const INDEX_HTML: &str = include_str!("../index.html");
-const CREATOR_IMAGE: &[u8] = include_bytes!("../assets/creator.jpg");
-const CREATOR_IMAGE_SM: &[u8] = include_bytes!("../assets/creator-sm.jpg");
 ```
 
 Routes:
@@ -175,8 +171,6 @@ Routes:
 | --- | --- | --- |
 | `GET` | `/`, `/index.html` | The site as `text/html`, with `X-PLH-Backend: sqlite` |
 | GET | /assets/hub.css, /assets/playground.js, /assets/python-worker.js | Embedded site and playground assets |
-| `GET` | `/assets/creator.jpg` | Embedded 1400 px portrait |
-| `GET` | `/assets/creator-sm.jpg` | Embedded 700 px portrait |
 | `GET` | `/api/health` | `{ "status": "ok", "database": "sqlite", "version": "..." }` |
 | `GET` | `/api/leaderboard?limit=10` | Top scores, one row per player |
 | `POST` | `/api/quiz-attempts` | Validate and store a quiz attempt |
@@ -297,7 +291,6 @@ No analytics are collected. In static mode, no quiz scores or personal data are 
 ## Editing the site
 
 1. **Lessons, quiz, and roadmap** live in `index.html`. Edit the challenge definitions and editor controls in `assets/playground.js`.
-2. **Portraits** — replace `assets/creator.jpg` and `assets/creator-sm.jpg`. Keep a 3:4 portrait ratio and make the smaller image roughly half the width of the large one for the `srcset`.
 3. **Social card** — replace `assets/og-card.png` with a 1200 × 630 image. If the site moves to a custom domain, update `og:url`, `og:image`, and `twitter:image` in the head.
 4. **Roadmap** — after changing milestones, bump `RP_KEY` as described above.
 5. **Quiz** — after changing the number of questions, update `QUIZ_TOTAL` in `src/api.rs`.
@@ -319,8 +312,8 @@ The [static server](#option-2--any-static-file-server) supports browser checks f
 
 The repository is served directly from the root of `main`:
 
-- Site: [https://irashmethsara61-bo.github.io/Python-Learning-Hub/](https://irashmethsara61-bo.github.io/Python-Learning-Hub/)
-- Social card: `https://irashmethsara61-bo.github.io/Python-Learning-Hub/assets/og-card.png`
+- Site: [https://supergodson.github.io/Python-Learning-Hub/](https://supergodson.github.io/Python-Learning-Hub/)
+- Social card: `https://supergodson.github.io/Python-Learning-Hub/assets/og-card.png`
 
 Push changes, wait for the Pages build (about a minute), then hard-refresh with `Ctrl + F5` if the old version is cached.
 
@@ -351,6 +344,6 @@ The binary binds to loopback by default, assets are embedded at compile time, an
 
 ## Credits
 
-Built by [Irash](https://github.com/irashmethsara61-bo) as a free learning resource.
+Built as a free learning resource.
 
 © 2026 Python-Learning-Hub
