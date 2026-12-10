@@ -15,6 +15,10 @@ Learn Python in your browser with runnable code, short challenges, and a five-st
 
 On the live site, drafts and progress are saved in your browser.
 
+## Technology
+
+The static site uses **HTML, CSS, and JavaScript**. The playground runs **Python in the browser** via Pyodide.
+
 ## Run locally
 
 From the project folder:
@@ -23,4 +27,6 @@ From the project folder:
 python -m http.server 8090
 ```
 
-Open [localhost:8090](http://localhost:8090). To use the optional SQLite-backed leaderboard and progress sync, run `cargo run` instead and open [localhost:3000](http://localhost:3000). The Rust build requires Cargo and a C compiler.
+Open [localhost:8090](http://localhost:8090). No backend or database is required.
+
+**Contribution credit:** Ace (OpenAI) helped with the responsive layout, Rune Dash fixes, and project documentation.
