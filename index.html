@@ -1577,8 +1577,6 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 </style>
 <style id="hub-scroll-unfold">
 /* One ambient light, so there are no separate panel edges to expose. */
-.hub-ambient-lens{position:fixed;z-index:45;left:0;top:0;width:420px;height:420px;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,#a5e4f217 0%,#7bd5e211 24%,#61bac506 51%,transparent 71%);transform:translate3d(var(--lens-x,-500px),var(--lens-y,-500px),0) translate(-50%,-50%);transition:opacity .32s ease-out;will-change:transform}
-.hub-ambient-lens.is-lit{opacity:1}
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
   body>main :is(.pg-window,.quiz-card,.rune-shell,.code-window){transform-origin:50% 18%;animation:panel-open linear both;animation-timeline:view(block);animation-range:entry 0% cover 42%}
@@ -1589,7 +1587,36 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 @keyframes panel-open{0%{scale:.89;translate:0 50px;opacity:.48}48%{opacity:.84}100%{scale:1;translate:0 0;opacity:1}}
 @keyframes screen-line{from{transform:scaleX(.04);opacity:0}to{transform:scaleX(1);opacity:1}}
 @media (hover:hover){body>main :is(.learning-card,.card,.resource,.mini-card):hover{transform:translate3d(0,-2px,0);border-color:#57717b;box-shadow:0 14px 32px #0005}}
-@media (pointer:coarse),(prefers-reduced-motion:reduce){.hub-ambient-lens{display:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400..800&amp;display=swap">
+<style id="hub-type-and-mobile">
+:root{--hub-type:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--hub-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+body,button,input,select{font-family:var(--hub-type)}
+code,pre,.mono,.hero .mini-code,#pgEditor,#pgStdin,#pgOut,.rune-code pre,.rune-hud{font-family:var(--hub-mono)}
+.hero h1,body>main>section .section-head h2{font-weight:800;letter-spacing:-.065em}
+.hero .lead,body>main>section .section-head p{font-weight:500;line-height:1.56}
+.hero .eyebrow,body>main>section .section-head .kicker{letter-spacing:.105em;font-weight:760}
+body>.hero{min-height:min(620px,77svh);padding-block:clamp(3.4rem,9vw,7.6rem) clamp(1.75rem,4vw,3.8rem)}
+body>main>section{padding-block:clamp(2rem,4.1vw,4.25rem)}
+body>main>section .section-head{margin-bottom:clamp(1rem,2vw,1.9rem);padding-bottom:.8rem}
+body>main>section .section-head h2{font-size:clamp(2.05rem,4.5vw,4.55rem)}
+body>main .learning-card{min-height:170px}
+body>main> :is(#playground,#quiz,#example,#rune-dash),body>main>.cta{margin-block:1rem}
+.hub-rim-control{position:relative;isolation:isolate}
+.hub-rim-control::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;border:1px solid transparent;background:linear-gradient(100deg,transparent calc(var(--rim-x,50%) - 28%),#efffffdb var(--rim-x,50%),transparent calc(var(--rim-x,50%) + 28%)) border-box;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .28s ease-out}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hub-rim-control.is-rim-lit::before{opacity:.8}}
+@media(max-width:850px){body>.hero{min-height:auto;padding-block:2.7rem 1.6rem}.hero .hero-grid{gap:1.35rem}.hero .hero-panel{align-self:start}}
+@media(max-width:570px){
+ html{scroll-padding-top:4.75rem}body>nav,body>nav.scrolled{top:.32rem;margin-top:.32rem}body>nav .nav-inner{width:calc(100% - 1.2rem);min-height:53px;padding:.16rem 0}.brand{gap:.45rem}.brand .logo{width:36px;height:36px}
+ body>.hero{padding-block:1.65rem 1.05rem;margin-top:.38rem;border-radius:22px}.hero .hero-grid{width:calc(100% - 1.52rem);gap:1.03rem}.hero .eyebrow{font-size:.64rem;margin:0}.hero h1{font-size:clamp(2.55rem,10.7vw,3.9rem);line-height:1.01;margin:.35rem 0 .62rem}.hero .lead{font-size:.94rem;margin-bottom:.76rem}.hero-actions{gap:.37rem}.hero-actions .btn{min-height:44px;padding:.53rem .72rem;font-size:.75rem}
+ .hero .hero-panel{border-radius:14px}.hero .panel-label{padding:.5rem .65rem;font-size:.67rem}.hero .mini-code{font-size:.71rem;padding:.63rem .66rem}.hero .hero-output{padding:.56rem .66rem}.hero .hero-output pre{font-size:.68rem}
+ body>main{width:calc(100% - 1.3rem)}body>main>section{padding-block:1.48rem}body>main>section .section-head{margin-bottom:.85rem;padding-bottom:.7rem}body>main>section .section-head h2{font-size:clamp(1.85rem,8.2vw,2.62rem);line-height:1.05}body>main>section .section-head p{margin-top:.43rem;font-size:.89rem}
+ body>main .learning-grid{gap:.45rem}body>main .learning-card{min-height:0;padding:.78rem .83rem}.learning-card h3{margin-top:.3rem}.learning-card p{margin-bottom:.32rem}
+ body>main> :is(#playground,#quiz,#example,#rune-dash),body>main>.cta{padding:.88rem;margin-block:.6rem;border-radius:20px}#rune-dash .rune-shell{gap:.85rem;padding:.65rem}#rune-dash .rune-legend{gap:.52rem;margin:.7rem 0}#rune-dash .rune-controls button{min-width:44px;padding:.35rem .62rem}
+ #pgEditor,#pgStdin,#nameInput,#pgChallenge{font-size:16px}#projects .mini-card{min-height:105px;padding:.75rem}#faq .faq{gap:.38rem}
+}
 </style>
 </head>
 <body>
@@ -3051,32 +3078,27 @@ if __name__ == '__main__':
 </script>
 <script id="hub-pointer-light">
 (() => {
-  const preference = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  if (!preference.matches) return;
-  const lens = document.createElement('div');
-  lens.className = 'hub-ambient-lens';
-  lens.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(lens);
-  let frame = 0, x = 0, y = 0;
-  function hide() {
-    lens.classList.remove('is-lit');
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
+  const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  if (!motion.matches) return;
+  for (const control of document.querySelectorAll('.hero-actions .btn,.nav-cta,#pgRun,.rune-controls button')) {
+    control.classList.add('hub-rim-control');
+    let frame = 0, x = 0;
+    function clear() {control.classList.remove('is-rim-lit'); if (frame) cancelAnimationFrame(frame); frame = 0;}
+    control.addEventListener('pointermove', event => {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      x = event.clientX;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = control.getBoundingClientRect();
+        const offset = Math.max(0, Math.min(100, 100 * (x - bounds.left) / bounds.width));
+        control.style.setProperty('--rim-x', offset + '%');
+        control.classList.add('is-rim-lit');
+      });
+    }, {passive:true});
+    control.addEventListener('pointerleave', clear);
+    motion.addEventListener('change', clear);
   }
-  document.addEventListener('pointermove', event => {
-    if (!preference.matches || event.pointerType === 'touch' || event.target.closest('textarea,input,select,[contenteditable],#runeBoard')) {hide(); return;}
-    x = event.clientX; y = event.clientY;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      lens.style.setProperty('--lens-x', x + 'px');
-      lens.style.setProperty('--lens-y', y + 'px');
-      lens.classList.add('is-lit');
-    });
-  }, {passive:true});
-  document.documentElement.addEventListener('pointerleave', hide);
-  window.addEventListener('blur', hide);
-  preference.addEventListener('change', hide);
 })();
 </script>
 </body>
