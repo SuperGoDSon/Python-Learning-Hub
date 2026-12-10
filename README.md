@@ -1,6 +1,6 @@
-# Python-Learning-Hub
+# Python Learning Hub
 
-> Learn Python with a browser playground, hands-on coding challenges, and a step-by-step roadmap.
+> Write real Python, build skills one milestone at a time, and play a Python-inspired arcade game.
 
 [![Live site](https://img.shields.io/badge/live-GitHub%20Pages-38bdf8?style=flat-square)](https://supergodson.github.io/Python-Learning-Hub/)
 [![Python](https://img.shields.io/badge/Python-3.13.2-3776AB?style=flat-square&logo=python&logoColor=white)](#the-playground)
@@ -13,6 +13,14 @@
 
 ---
 
+## Explore the live site
+
+[Home](https://supergodson.github.io/Python-Learning-Hub/) · [Playground](https://supergodson.github.io/Python-Learning-Hub/?page=playground) · [Roadmap](https://supergodson.github.io/Python-Learning-Hub/?page=roadmap) · [Examples](https://supergodson.github.io/Python-Learning-Hub/?page=examples) · [Quiz](https://supergodson.github.io/Python-Learning-Hub/?page=quiz) · [Rune Dash](https://supergodson.github.io/Python-Learning-Hub/?page=game) · [Resources](https://supergodson.github.io/Python-Learning-Hub/?page=resources)
+
+Home shows a short Python example and previews of the roadmap, challenges, and quiz. Each link opens its own view. Your saved progress and drafts stay in the same browser.
+
+---
+
 ## Overview
 
 Python-Learning-Hub is a self-contained learning experience designed to take someone from “what is code?” to writing their first Python programs. Start with an example, practice a concept, or follow the roadmap:
@@ -20,13 +28,14 @@ Python-Learning-Hub is a self-contained learning experience designed to take som
 - **Real Python in the browser** — actual CPython compiled to WebAssembly, not a simulation.
 - **Four coding challenges** with starter code, hints, and test cases.
 - **Seven annotated code examples**, an **eight-question quiz**, and a **persistent roadmap tracker**.
-- **Verified free resources**, project ideas, a language comparison, and an FAQ.
+- **Rune Dash** — collect three runes, dodge moving sentinels, and unlock the exit. Play with arrow keys, WASD, or the on-screen buttons.
+- **Free learning resources**, project ideas, a language comparison, and an FAQ.
 - **Motion and polish** that stay fast, accessible, and respectful of reduced-motion preferences.
 - **An optional SQLite backend** that powers a local quiz leaderboard and syncs roadmap progress.
 
 The lessons and core site live in `index.html`. The playground scripts and refreshed styles live in the assets directory. A small **Rust (Axum)** server is included for local and self-hosted use, embeds the site into the binary at compile time, and adds a local database.
 
-The GitHub Pages deployment is fully static. Without the Rust server, progress, challenges, and drafts stay in browser storage and the leaderboard stays hidden. There are no analytics, accounts, or third-party backend calls.
+The GitHub Pages deployment is fully static. Without the Rust server, progress, challenges, and drafts stay in browser storage and the leaderboard stays hidden. There is no sign-in required. The browser loads the Python runtime on first use.
 
 ---
 
@@ -41,30 +50,18 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress, 
 | **Seven code tabs** | Hello World, Loops, Functions, Lists, FizzBuzz, Objects, and Files — each with comments that explain the concept. |
 | **Simulated demo terminal** | Type a name and watch a guided “first program” run line by line. |
 | **Knowledge quiz** | Eight questions with instant correct/incorrect feedback, explanations, progress dots, a score screen, and restart. |
+| **Rune Dash** | A 7×7 maze with a restart button and a copyable Python 3 terminal version. Blocked moves do not advance the patrols. Collisions cost a heart without erasing collected runes. |
 | **SQLite leaderboard** | When the Rust server is running, players can submit a name and score. Entries are validated, deduplicated per player, and ranked by best attempt. |
 | **Roadmap tracker** | Five checkable milestones with a live percentage bar. Progress is saved in `localStorage` and, when available, synced to SQLite. |
 | **Resource library** | A three-step fast-start path plus twelve vetted resources with badges for free, official, beginner, certificate, and interactive. |
 | **Supporting content** | Why Python works for beginners, a comparison with other first languages, eight project ideas, and an FAQ. |
 
-### Design and motion
+### Design and accessibility
 
-- The landing page opens directly to the playground and learning paths.
-- Scroll progress bar, sticky navigation state, active-section scroll spy, and an animated back-to-top control.
-- Staggered scroll reveals with per-group delays.
-- Gradient shimmer on headlines, button shine, card lifts, icon scaling, and code-tab cross-fades.
-- Quiz-option stagger, roadmap completion pulse, terminal line fade-in, and animated FAQ answers.
-- Animated mobile navigation that collapses at **1040 px** to keep the header clean on laptops.
-- Leaderboard rows and database sync states use the same restrained motion language.
-
-### Accessibility and performance
-
-- Skip-to-content link, sequential heading order, visible focus states, and labelled controls.
-- The leaderboard form uses a real `<form>`, a visible label, and a polite status region.
-- Comprehensive `prefers-reduced-motion` support — major animations, hover movement, and shimmer are disabled for a static presentation.
-- Zero inline `style` attributes; design tokens and motion live in the stylesheet.
-- rAF-throttled scroll handling, passive listeners, cached DOM collections, and one layout read per pointer frame.
-- Transform/opacity-based animation, lazy Pyodide loading, lazy portrait loading, and a CDN preconnect.
-- Progressive enhancement: the frontend probes for the backend with a tiny `HEAD /` request, so the static site makes no failing API calls.
+- Dark interface with a slim frosted header, an original folded P mark, and distinct views for each area.
+- Responsive navigation, a code preview that wraps, and example-led learning cards.
+- Subtle scroll reveals and button-edge highlights, with reduced-motion support.
+- Skip link, labelled controls, and visible keyboard focus.
 
 ---
 
@@ -92,7 +89,7 @@ The GitHub Pages deployment is fully static. Without the Rust server, progress, 
 │   ├── main.rs           # Axum server, embedded assets, static routes
 │   ├── api.rs            # JSON API handlers and request validation
 │   └── db.rs             # SQLite schema, queries, and connection wrapper
-├── index.html            # Page markup, quiz, and roadmap tracker
+├── index.html            # Views, examples, quiz, roadmap, and Rune Dash
 ├── assets/
 │   ├── hub.css           # Site design and playground styles
 │   ├── playground.js     # Editor, challenges, and browser storage
@@ -181,7 +178,7 @@ Routes:
 
 Embedded images are served with `Content-Type`, `Content-Length`, `Accept-Ranges`, and a one-year immutable `Cache-Control`. Single-range requests return `206 Partial Content` with `Content-Range`; unsatisfiable ranges return `416`.
 
-The social card (`assets/og-card.png`) is a GitHub Pages asset referenced by absolute URL in the Open Graph metadata. The Rust server embeds the two portraits requested by the page along with its stylesheet and playground scripts.
+The social card (`assets/og-card.png`) is a GitHub Pages asset referenced by absolute URL in the Open Graph metadata. The Rust server embeds the stylesheet and playground scripts.
 
 ### SQLite database
 
