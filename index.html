@@ -1484,6 +1484,49 @@ body>main .reveal.is-pending{transition-timing-function:var(--flow)}body>main .r
 @media(max-width:570px){body>.hero,body>nav,body>nav.scrolled{margin-inline:.35rem}.hero .hero-grid{width:calc(100% - 1.85rem)}.hero .hero-panel{border-radius:16px}body>main{width:calc(100% - 1.65rem)}body>main>section .section-head h2{letter-spacing:-.056em;font-size:clamp(1.9rem,10vw,2.9rem)}#resources .resource-list{grid-template-columns:1fr}#projects .mini-card{min-height:128px;padding:.95rem}body>main .learning-card{min-height:155px}}
 @media(prefers-reduced-motion:reduce){body>.hero::before,.hero-grid> :first-child,.hero-grid>.hero-panel{animation:none}body>main :is(.learning-card,.card,.resource,.mini-card):hover{transform:none}html{scroll-behavior:auto}}
 </style>
+<style id="hub-motion-dark">
+:root{--paper:#080c10;--ink:#e5edef;--quiet:#a8b8be;--line:#26333a;--leaf:#a9edd5;--sea:#72d1c7;--panel:#111b21;--panel-deep:#0b1218;--flow:cubic-bezier(.2,.8,.2,1);--accent:#a9edd5;--muted:#a8b8be;--text:#eef6f5}
+body{background:radial-gradient(ellipse at 100% 24%,#13242b 0,transparent 40%),radial-gradient(ellipse at 0% 67%,#102129 0,transparent 38%),var(--paper);color:var(--ink);color-scheme:dark}
+body>nav,body>nav.scrolled{background:#0a1117ec;border-color:#8fcacb35;box-shadow:0 14px 45px #0008}
+body>nav .nav-cta{background:#b2e9e0;color:#091818!important}body>nav .logo{background:#9bdcd5;color:#0d1b20}
+body>.hero{background:radial-gradient(ellipse at 74% 7%,#294551 0,#13232c 33%,#070d13 74%);border:1px solid #42647166}
+body>.hero::before{opacity:.86;background:repeating-radial-gradient(ellipse at 50% 115%,transparent 0 16px,#7bc1c65c 17px,#203e4d85 19px,#142e3e28 23px,transparent 27px 34px) 0 0/115px 57px;mask-image:radial-gradient(ellipse at 61% 35%,#000 4%,#000c 57%,transparent 91%);animation:tide-drift 8s ease-in-out infinite alternate;will-change:transform}
+body>.hero::after{background:linear-gradient(90deg,#060b10eb 0%,#07101783 45%,transparent 95%),radial-gradient(ellipse at 76% 38%,#5baeb53d,transparent 53%),linear-gradient(0deg,#070d14e6,transparent 62%);animation:hero-glow 6s ease-in-out infinite alternate;will-change:opacity}
+@keyframes tide-drift{from{transform:perspective(680px) rotateX(31deg) rotate(-9deg) scale(1.13) translate3d(-2%,-3%,0)}to{transform:perspective(680px) rotateX(42deg) rotate(-4deg) scale(1.31) translate3d(5%,5%,0)}}
+@keyframes hero-glow{from{opacity:.76}to{opacity:1}}
+.hero .hero-accent{color:#b5dedc}.hero .lead{color:#c3d4d7}.hero .hero-panel{background:#101b25e8;border-color:#6695a478;box-shadow:0 20px 74px #000b,0 0 45px #57a8b019}
+.hero .hero-panel::before{display:block;content:"";width:180%;height:170%;inset:-30% auto auto -45%;pointer-events:none;background:linear-gradient(108deg,transparent 35%,#96e7ea18 49%,transparent 59%);animation:panel-sweep 7s var(--flow) infinite;opacity:.65}
+@keyframes panel-sweep{0%,38%{transform:translateX(-50%);opacity:0}47%{opacity:.8}72%,100%{transform:translateX(60%);opacity:0}}
+.hero-grid> :first-child{animation:none}.hero-grid> :first-child> *{animation:arrive .86s var(--flow) both}.hero-grid> :first-child> :nth-child(2){animation-delay:.12s}.hero-grid> :first-child> :nth-child(3){animation-delay:.23s}.hero-grid> :first-child> :nth-child(4){animation-delay:.35s}.hero-grid>.hero-panel{animation:arrive .98s .24s var(--flow) both}
+@keyframes arrive{from{opacity:0;transform:translate3d(0,27px,0)}to{opacity:1;transform:none}}
+.hero .btn-primary,.cta .btn-primary{background:#a9edd5;color:#0b2121}.hero .btn-primary:hover,.cta .btn-primary:hover{background:#c0f6e6;box-shadow:0 0 22px #a9edd54b}
+body>main>section{--text:#e5edef;--muted:#a8b8be;--surface:#111b21;--surface-solid:#111b21;--border:#26333a;--border-strong:#4b6871;--accent:#a9edd5;--accent-2:#b7bdf6;--accent-3:#81d5d2;--shadow:0 16px 50px #0006;color:var(--text)}
+body>main :is(.learning-card,.card,.resource,.resource-hero,.panel,.mini-card,.table-wrap,.faq details){background:linear-gradient(145deg,#16252e,#101920);color:var(--ink);border-color:#354a54;box-shadow:0 10px 34px #0003}
+body>main .learning-card:nth-child(1),#projects .mini-card:nth-child(4n + 1){background:linear-gradient(145deg,#17332f,#122128)}
+body>main .learning-card:nth-child(2),#projects .mini-card:nth-child(4n + 3){background:linear-gradient(145deg,#252b43,#141c2c)}
+body>main .learning-card:nth-child(3){background:linear-gradient(145deg,#263b48,#12232d)}
+body>main .learning-meta,#resources .resource-badge,#resources .resource-count{color:#a5e3da}body>main .learning-icon{background:#a2dacf;color:#10242b}
+#roadmap .path-step{color:var(--ink);background:#152229}#demo input{color:var(--ink);background:#0c171e}#demo .panel .btn-primary{background:#a2dacf;color:#0f2128}
+#compare th{background:#1a2b32;color:var(--ink)}#compare tr:hover td{background:#233946}#faq .faq details[open]{border-color:#65a8a9}
+body>main> :is(#playground,#quiz,#example),body>main>.cta{background:radial-gradient(ellipse at 100% 0,#192e38,transparent 64%),#0b141b;border:1px solid #3c5b65}
+body>footer{background:#080e14;color:var(--ink);border-top:1px solid #293d48}
+body>main :is(.learning-card,.card,.resource,.mini-card){transition:transform .44s var(--flow),background-color .33s var(--flow),border-color .38s var(--flow),box-shadow .46s var(--flow)}
+@media(hover:hover){body>main :is(.learning-card,.card,.resource,.mini-card):hover{transform:translate3d(0,-7px,0);border-color:#79b9ba;box-shadow:0 18px 52px #0009,0 0 25px #6ac1c026}.hero .btn:hover{transform:translateY(-4px) scale(1.025)}}
+body>main .reveal.is-pending:not(.visible){transform:translateY(34px) scale(.985)}
+body>main .reveal.is-pending{transition-duration:.76s;transition-timing-function:var(--flow)}
+body>main .reveal.is-pending:focus-within{opacity:1;transform:none;transition:none}
+#faq .faq details[open]> :not(summary){animation:answer-arrive .35s var(--flow) both}
+@keyframes answer-arrive{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@supports(animation-timeline:view()){
+  .learning-grid .learning-card,.section-head h2{animation:scroll-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+  .learning-grid .learning-card:nth-child(2){animation-range:entry 4% cover 27%}.learning-grid .learning-card:nth-child(3){animation-range:entry 8% cover 30%}
+  .learning-grid .learning-card:focus-visible{animation:none;translate:none}
+  @keyframes scroll-arrive{from{opacity:.44;translate:0 22px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:1040px){body>nav .nav-links{background:#101923}}
+@media(max-width:570px){body>.hero::before{background-size:75px 42px}.hero .hero-panel::before{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body>.hero::before,body>.hero::after,.hero .hero-panel::before,.hero-grid> :first-child>*,.hero-grid>.hero-panel,.learning-grid .learning-card,.section-head h2,#faq .faq details[open]> :not(summary){animation:none!important;will-change:auto}body>main :is(.learning-card,.card,.resource,.mini-card,.reveal),body>main .reveal.is-pending{transition:none!important;opacity:1;transform:none!important}}
+</style>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
