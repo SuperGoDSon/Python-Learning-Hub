@@ -1302,22 +1302,6 @@
     }
 
     /* ---------- Motion & micro-interactions ---------- */
-    .scroll-progress {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      z-index: 60;
-      pointer-events: none;
-    }
-    .scroll-progress span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
-      box-shadow: 0 0 14px rgba(56, 189, 248, .65);
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-      transition: transform .1s linear;
-    }
 
     .creator-name {
       background-size: 220% auto;
@@ -1432,7 +1416,7 @@
       .btn-primary::after { display: none; }
       pre.code.active, .quiz-option, .pg-line, .pg-err, .pg-res,
       .tl-item.done::before, details .answer { animation: none; }
-      .scroll-progress span, .to-top, .icon, .mini-card .emoji, nav,
+      .to-top, .icon, .mini-card .emoji, nav,
       .card, .nav-links, .skip-link,
       .nav-links a:not(.nav-cta)::after { transition: none; }
       .btn:hover, .card:hover, .card:hover .icon,
@@ -1551,7 +1535,6 @@ body>main :is(.pg-window,.quiz-card,.code-window) button{transition:background-c
 body>main>.learning-hub .learning-card{box-shadow:0 12px 35px #0004,inset 0 1px 0 #d4edf218}
 body>main>section .section-head{position:relative;padding-bottom:clamp(.75rem,2vw,1.35rem)}
 body>main>section .section-head::after{content:"";position:absolute;bottom:0;inset-inline:0 auto;width:min(110px,29vw);height:2px;border-radius:3px;background:linear-gradient(90deg,#8ad7da,#6eb4c321);transform-origin:left center}
-.scroll-progress{height:3px}.scroll-progress span{background:linear-gradient(90deg,#75b9d3,#b0eee0);box-shadow:0 0 8px #7bd9e494}
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
   body>main>section .section-head::after{animation:section-line linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
@@ -1593,13 +1576,9 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 @media(prefers-reduced-motion:reduce){#rune-dash .rune-controls button,#rune-dash .rune-code button{transition:none}#rune-dash .rune-controls button:hover,#rune-dash .rune-code button:hover{transform:none}}
 </style>
 <style id="hub-scroll-unfold">
-/* Original scroll motion. The artwork follows scroll in both directions. */
-.hero,.hero .hero-panel,.pg-window,.quiz-card,.rune-shell{--mx:50%;--my:50%}
-.hero .hero-grid{position:relative}
-.hero .hero-grid::before,.hero .hero-panel::after,.pg-window::after,.quiz-card::after,.rune-shell::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;background:radial-gradient(ellipse 290px 220px at var(--mx) var(--my),#91eff52d,transparent 78%);opacity:0;transition:opacity .32s ease-out}
-.hero .hero-grid::before{z-index:-1;background:radial-gradient(ellipse 500px 320px at var(--mx) var(--my),#74dae638,transparent 78%)}
-.hero.is-pointing .hero-grid::before,.hero-panel.is-pointing::after,.pg-window.is-pointing::after,.quiz-card.is-pointing::after,.rune-shell.is-pointing::after{opacity:1}
-.rune-shell,.pg-window,.quiz-card,.hero-panel{position:relative;isolation:isolate}
+/* One ambient light, so there are no separate panel edges to expose. */
+.hub-ambient-lens{position:fixed;z-index:45;left:0;top:0;width:420px;height:420px;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(circle,#a5e4f217 0%,#7bd5e211 24%,#61bac506 51%,transparent 71%);transform:translate3d(var(--lens-x,-500px),var(--lens-y,-500px),0) translate(-50%,-50%);transition:opacity .32s ease-out;will-change:transform}
+.hub-ambient-lens.is-lit{opacity:1}
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
   body>main :is(.pg-window,.quiz-card,.rune-shell,.code-window){transform-origin:50% 18%;animation:panel-open linear both;animation-timeline:view(block);animation-range:entry 0% cover 42%}
@@ -1609,12 +1588,13 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 }
 @keyframes panel-open{0%{scale:.89;translate:0 50px;opacity:.48}48%{opacity:.84}100%{scale:1;translate:0 0;opacity:1}}
 @keyframes screen-line{from{transform:scaleX(.04);opacity:0}to{transform:scaleX(1);opacity:1}}
-@media (pointer:coarse),(prefers-reduced-motion:reduce){.hero .hero-grid::before,.hero .hero-panel::after,.pg-window::after,.quiz-card::after,.rune-shell::after{display:none}}
+@media (hover:hover){body>main :is(.learning-card,.card,.resource,.mini-card):hover{transform:translate3d(0,-2px,0);border-color:#57717b;box-shadow:0 14px 32px #0005}}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){.hub-ambient-lens{display:none}}
 </style>
 </head>
 <body>
   <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="M32 4 55 13v19c0 12-8 22-23 29C17 54 9 44 9 32V13Z" fill="#0b151e" stroke="#70c9d1" stroke-width="2.5"/><path d="m25 22-9 8 9 8m14-16 9 8-9 8" fill="none" stroke="#b0efe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="m33 17 3 5-3 18-3 7-3-7 3-18Z" fill="#7fd3dc"/><path d="M27 44h10" stroke="#b0efe8" stroke-width="2" stroke-linecap="round"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
-  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <nav aria-label="Main navigation">
     <div class="container nav-inner">
@@ -2467,7 +2447,7 @@ if __name__ == '__main__':
     startReveal();
 
     // Scroll progress, sticky nav state, and back-to-top
-    const scrollBar = document.getElementById('scrollBar');
+
     const siteNav = document.querySelector('nav');
     const toTop = document.getElementById('toTop');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2476,8 +2456,7 @@ if __name__ == '__main__':
     const updateScrollUI = () => {
       scrollQueued = false;
       const y = window.scrollY || 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollBar) scrollBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+
       siteNav?.classList.toggle('scrolled', y > 8);
       toTop?.classList.toggle('show', y > 700);
       if (y < 150) navLinks?.querySelectorAll('a.active').forEach(link => link.classList.remove('active'));
@@ -3073,24 +3052,31 @@ if __name__ == '__main__':
 <script id="hub-pointer-light">
 (() => {
   const preference = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  for (const panel of document.querySelectorAll('.hero,.hero-panel,.pg-window,.quiz-card,.rune-shell')) {
-    let frame = 0, x = 0, y = 0;
-    const clear = () => {panel.classList.remove('is-pointing'); if (frame) cancelAnimationFrame(frame); frame = 0;};
-    panel.addEventListener('pointermove', event => {
-      if (!preference.matches) return;
-      x = event.clientX; y = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const box = panel.getBoundingClientRect();
-        panel.style.setProperty('--mx', (x - box.left) + 'px');
-        panel.style.setProperty('--my', (y - box.top) + 'px');
-        panel.classList.add('is-pointing');
-      });
-    }, {passive: true});
-    panel.addEventListener('pointerleave', clear);
-    preference.addEventListener('change', clear);
+  if (!preference.matches) return;
+  const lens = document.createElement('div');
+  lens.className = 'hub-ambient-lens';
+  lens.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(lens);
+  let frame = 0, x = 0, y = 0;
+  function hide() {
+    lens.classList.remove('is-lit');
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
   }
+  document.addEventListener('pointermove', event => {
+    if (!preference.matches || event.pointerType === 'touch' || event.target.closest('textarea,input,select,[contenteditable],#runeBoard')) {hide(); return;}
+    x = event.clientX; y = event.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      lens.style.setProperty('--lens-x', x + 'px');
+      lens.style.setProperty('--lens-y', y + 'px');
+      lens.classList.add('is-lit');
+    });
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  preference.addEventListener('change', hide);
 })();
 </script>
 </body>
