@@ -1648,6 +1648,59 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
 @media(max-width:570px){body>nav.hub-masthead .nav-inner{width:calc(100% - 1.3rem);min-height:55px}.hub-masthead .brand{font-size:.9rem;gap:.4rem}.hub-masthead .brand .logo{height:32px;width:32px}}
 @media(prefers-reduced-motion:reduce){.hub-masthead .nav-toggle span::before,.hub-masthead .nav-toggle span::after,.hub-masthead .hub-menu-links a{transition:none}}
 </style>
+<script id="hub-active-view">
+(() => {
+  const aliases = {top:'home','learning-heading':'home',playground:'playground',challenges:'playground',roadmap:'roadmap',example:'examples',why:'examples',about:'examples',demo:'examples',compare:'examples',projects:'examples',quiz:'quiz','rune-dash':'game',resources:'resources',faq:'resources'};
+  const titles = {home:'Home',playground:'Playground',roadmap:'Roadmap',examples:'Examples',quiz:'Quiz',game:'Rune Dash',resources:'Resources'};
+  const current = new URL(location.href), requested = current.searchParams.get('page'), id = current.hash.slice(1);
+  const valid = Object.prototype.hasOwnProperty.call(titles, requested);
+  const view = valid ? requested : (Object.prototype.hasOwnProperty.call(aliases,id) ? aliases[id] : 'home');
+  document.documentElement.dataset.hubView = view;
+  if(view !== 'home') document.title = titles[view] + ' | Python Learning Hub';
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = new URL(location.pathname, location.origin);
+    const primary = {home:'top',playground:'playground',roadmap:'roadmap',examples:'example',quiz:'quiz',game:'rune-dash',resources:'resources'};
+    for(const link of document.querySelectorAll('a[href^="#"]')){
+      const target = link.getAttribute('href').slice(1);
+      if(!Object.prototype.hasOwnProperty.call(aliases,target)) continue;
+      const destination = aliases[target];
+      const url = new URL(root);
+      if(destination !== 'home') url.searchParams.set('page',destination);
+      if(target !== primary[destination]) url.hash = target;
+      link.href = url.href;
+      link.classList.remove('active');
+      if(link.closest('.hub-menu-links') && destination === view) link.setAttribute('aria-current','page');
+    }
+  });
+})();
+</script>
+<style id="hub-pages-and-previews">
+html[data-hub-view]:not([data-hub-view="home"]) body>.hero,html[data-hub-view]:not([data-hub-view="home"]) .hub-intro,html[data-hub-view]:not([data-hub-view="home"]) main>.learning-hub,html[data-hub-view]:not([data-hub-view="examples"]) main>.cta{display:none!important}
+html[data-hub-view="home"] main>section:not(.learning-hub),html[data-hub-view="playground"] main>section:not(#playground),html[data-hub-view="roadmap"] main>section:not(#roadmap),html[data-hub-view="examples"] main>section:not(:is(#example,#why,#about,#demo,#compare,#projects)),html[data-hub-view="quiz"] main>section:not(#quiz),html[data-hub-view="game"] main>section:not(#rune-dash),html[data-hub-view="resources"] main>section:not(:is(#resources,#faq)){display:none!important}
+html[data-hub-view]:not([data-hub-view="home"]) body>main{min-height:calc(100svh - 205px);padding-block:clamp(.65rem,2vw,1.65rem) 1.2rem}
+html[data-hub-view="examples"] main{display:flex;flex-direction:column}html[data-hub-view="examples"] #example{order:-2}html[data-hub-view="examples"] #demo{order:-1}
+html[data-hub-view] .hub-menu-links a[aria-current="page"]{color:#a7eadf;background:#7ce0d219}
+html[data-hub-view] .hero .hero-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(1.3rem,4vw,3.4rem);align-items:center}
+.hero .hero-sample{overflow:hidden;border-radius:clamp(17px,2.6vw,25px);border-color:#a9dde859;background:linear-gradient(152deg,#213946e3,#101e2cf2);box-shadow:0 24px 60px #0007,inset 0 1px #d7f2ff2a;align-self:center}
+.hero .hero-sample::before{display:none}
+.hero .sample-caption{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.68rem;align-items:center;padding:clamp(.65rem,1.3vw,1.05rem) clamp(.85rem,2vw,1.35rem);background:#121e29aa;border-bottom:1px solid #91bfd448;color:#d4e8ed;letter-spacing:normal}
+.hero .sample-file-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #89cdc76b;border-radius:9px;background:#173740;color:#a4e7dc}
+.hero .sample-file{font-weight:650;line-height:1.24;font-size:clamp(.76rem,1.2vw,.93rem)}.hero .sample-file small{display:block;margin-top:.15rem;color:#9cb8c5;font-family:var(--hub-type);font-weight:650;font-size:.64rem}
+.hero .hero-sample .hero-language{background:#17383d;color:#ace7df;border:1px solid #83caca54;border-radius:999px;padding:.23rem .52rem;font-size:.65rem;letter-spacing:0}
+.hero .hero-sample .mini-code,.hero .hero-sample .mini-code code{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-indent:0;text-align:left;overflow:visible;line-height:1.72;font-size:clamp(.72rem,1vw,.88rem)}
+.hero .hero-sample .mini-code{padding:clamp(.9rem,2vw,1.43rem);margin:0;background:transparent}.hero .hero-sample .mini-code code{padding:0;margin:0}.hero .hero-sample .cm{color:#a8bfcb}
+.hero .hero-sample .hero-output{padding:.72rem clamp(.9rem,2vw,1.43rem) .97rem;background:#0b1721c9;border-top:1px solid #75a9b945;margin:0}
+.hero .hero-sample .hero-output-label{font-size:.69rem;color:#a7c4d0;letter-spacing:.07em}.sample-caption .hero-language,.hero-output-label{text-transform:uppercase}.hero .hero-sample .hero-output pre{font-size:clamp(.72rem,1vw,.88rem);color:#a8e7dc;line-height:1.57;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+body>main .hub-destinations{gap:.75rem}body>main .hub-destination{display:flex;flex-direction:column;padding:0;overflow:hidden;min-width:0;min-height:0;background:#111d27!important;border-color:#4e697947;border-radius:19px}
+.lc-preview{position:relative;min-height:135px;padding:.82rem 1rem;background:radial-gradient(ellipse at 100% 8%,#2c605d99,transparent 73%),#152a31;border-bottom:1px solid #6a919b42;display:flex;flex-direction:column;gap:.55rem}
+.lc-challenge{color:#e8f5f5;font-size:.9rem;font-weight:750;line-height:1.28}.lc-preview.lc-challenge{background:radial-gradient(ellipse at 100% 0,#514f8e99,transparent 74%),#202743}.lc-preview.lc-quiz{background:radial-gradient(ellipse at 100% 0,#296172aa,transparent 75%),#172c3a}
+.lc-label{color:#b9d5dc;font:600 .66rem var(--hub-mono);letter-spacing:.055em}.lc-preview ol{list-style:none;margin:0;padding:0;color:#e9f6f4;font-size:.79rem;font-weight:680;display:grid;gap:.3rem}.lc-preview ol li::before{content:"";display:inline-block;width:7px;height:7px;border:1px solid #a9e1d4;border-radius:50%;margin-right:.52rem;vertical-align:1px}.lc-preview ol li:first-child::before{background:#a9e1d4}
+.lc-code{width:max-content;max-width:100%;padding:.28rem .48rem;border-radius:6px;background:#111b3266;color:#dddbff;font-size:.73rem;white-space:normal}.lc-code span{color:#a5ebdc}.lc-options{display:flex;flex-wrap:wrap;gap:.28rem}.lc-options code{font-size:.65rem;padding:.2rem .37rem;border:1px solid #a6ccdb59;border-radius:5px;color:#d0e5f0}
+body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem .88rem 1rem;flex:1}.lc-content h3{line-height:1.25;margin:0 0 .3rem}.lc-content p{font-size:.82rem;line-height:1.45;margin:0 0 .48rem;color:#b6c8d1}.lc-content .learning-meta{display:block;font-size:.7rem;margin:0}.lc-arrow{position:absolute;right:.8rem;top:1.05rem;color:#a1e5df;transition:transform .26s var(--flow)}.hub-destination:hover .lc-arrow{transform:translateX(2px)}
+@media(max-width:840px){html[data-hub-view] .hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:.95rem}}
+@media(max-width:680px){body>main .hub-destinations{grid-template-columns:1fr;gap:.56rem}.lc-preview{min-height:0;padding:.68rem .8rem}.lc-preview ol{gap:.16rem}.hero .hero-sample .mini-code{padding:.74rem}.hero .hero-sample .mini-code,.hero .hero-sample .mini-code code{font-size:.72rem;line-height:1.59}.hero .hero-sample .hero-output{padding:.55rem .74rem .67rem}.hero .sample-caption{padding:.55rem .72rem}.hero .sample-file-icon{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){.lc-arrow{transition:none}}
+</style>
 </head>
 <body>
   <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
@@ -1678,19 +1731,15 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
         </div>
       </div>
 
-      <figure class="hero-panel" aria-label="Example Python program and output">
-        <figcaption class="panel-label">
-          <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span>first_steps.py</span>
-          <span class="hero-language">PYTHON</span>
-        </figcaption>
+      <figure class="hero-panel hero-sample" aria-label="Example Python program and output">
+        <figcaption class="panel-label sample-caption"><span class="sample-file-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5m6-10 5 5-5 5m-2-12-2 14"/></svg></span><span class="sample-file">first_steps.py<small>Starter example</small></span><span class="hero-language">Python</span></figcaption>
         <pre class="mini-code"><code><span class="cm"># Small steps add up.</span>
 skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>, <span class="str">"functions"</span>]
 
 <span class="kw">for</span> step, skill <span class="kw">in</span> <span class="fn">enumerate</span>(skills, start=<span class="num2">1</span>):
     <span class="fn">print</span>(<span class="str">f"{step}. Practice {skill}"</span>)</code></pre>
         <div class="hero-output">
-          <span class="hero-output-label">OUTPUT</span>
+          <span class="hero-output-label"><span aria-hidden="true">›_</span> Output</span>
           <pre>1. Practice variables
 2. Practice loops
 3. Practice functions</pre>
@@ -1705,24 +1754,18 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
         <h2 id="learning-heading">Your learning space</h2>
         <p>Review your progress and choose what to practice next.</p>
       </div>
-      <div class="learning-grid">
-        <a class="learning-card" href="#roadmap">
-          <span class="learning-icon" aria-hidden="true">≡</span>
-          <h3>Follow the roadmap</h3>
-          <p>Build a foundation in five milestones.</p>
-          <span class="learning-meta" id="hubRoadmap">0 of 5 milestones complete</span>
+      <div class="learning-grid hub-destinations">
+        <a class="learning-card hub-destination" href="#roadmap">
+          <div class="lc-preview lc-road" aria-hidden="true"><span class="lc-label">01  /  YOUR PATH</span><ol><li>Fundamentals</li><li>Control flow and collections</li><li>Mini projects</li></ol></div>
+          <div class="lc-content"><h3>Follow the roadmap</h3><p>Build a foundation in five milestones.</p><span class="learning-meta" id="hubRoadmap">0 of 5 milestones complete</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
         </a>
-        <a class="learning-card" href="#challenges">
-          <span class="learning-icon" aria-hidden="true">{ }</span>
-          <h3>Solve coding challenges</h3>
-          <p>Practice with hints and test cases.</p>
-          <span class="learning-meta" id="hubChallenges">0 of 4 challenges solved</span>
+        <a class="learning-card hub-destination" href="#challenges">
+          <div class="lc-preview lc-challenge" aria-hidden="true"><span class="lc-label">01  /  BEGINNER</span><div class="lc-challenge">Sum the even numbers</div><code class="lc-code">[1, 2, 3, 4] <span aria-hidden="true">→</span> 6</code></div>
+          <div class="lc-content"><h3>Solve coding challenges</h3><p>Practice with hints and test cases.</p><span class="learning-meta" id="hubChallenges">0 of 4 challenges solved</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
         </a>
-        <a class="learning-card" href="#quiz">
-          <span class="learning-icon" aria-hidden="true">?</span>
-          <h3>Take the Python quiz</h3>
-          <p>Check your understanding as you go.</p>
-          <span class="learning-meta">8 questions</span>
+        <a class="learning-card hub-destination" href="#quiz">
+          <div class="lc-preview lc-quiz" aria-hidden="true"><span class="lc-label">01  /  QUICK CHECK</span><div class="lc-challenge">Which keyword defines a function in Python?</div><div class="lc-options"><code>func</code><code>def</code><code>function</code><code>lambda</code></div></div>
+          <div class="lc-content"><h3>Take the Python quiz</h3><p>Check your understanding as you go.</p><span class="learning-meta">8 questions</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
         </a>
       </div>
     </section>
