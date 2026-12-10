@@ -5,6 +5,11 @@
      An opening tag starts an element and a closing tag ends it. Indentation shows what is inside what. An id identifies one element; classes let several elements share a style.
      Search for a section title below, or for an id such as playground, quiz, rune-dash, or privacy. These notes are comments; visitors do not see them.
      END LEARNER NOTE -->
+<!-- BEGIN CODE EXAMPLE: 🧪 TRY THIS IN A LOCAL COPY
+     1. Search for Open playground. Change only the words between the opening and closing a tags. Refresh: the label changes, but the destination does not.
+     2. Read the original href="#playground" and find id="playground". The same name ties the link to its target. Then follow the routing example near hub-active-view.
+     3. Inspect the link in your browser’s developer tools. The btn class points to shared CSS, while the href tells the browser where to go.
+     END CODE EXAMPLE -->
 <html lang="en">
 <!-- BEGIN LEARNER NOTE: ⚙️ PAGE SETTINGS
      This part sets the page title, language-related display settings, link previews, fonts, and browser privacy protections. It is not the visible page.
@@ -40,6 +45,9 @@
        Later rules sometimes refine earlier rules. The order of these styles and the external stylesheet matters.
        END LEARNER NOTE -->
   <style>
+    /* BEGIN CODE EXAMPLE: 🎨 REUSABLE COLOURS
+       A custom property is a named value. The page can reuse one accent colour with var(--accent) instead of repeating the same colour code. Later styles can override the value.
+       END CODE EXAMPLE */
     :root {
       --bg: #060a15;
       --bg-2: #0b1224;
@@ -127,6 +135,9 @@
       font-size: 0.9rem;
     }
     .nav-links a { position: relative; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .2s ease; }
+    /* BEGIN CODE EXAMPLE: ✨ WHY A LINK CHANGES COLOUR
+       :hover matches a link under the pointer. :focus-visible helps people see where keyboard focus is. A CSS transition smooths the change between colours.
+       END CODE EXAMPLE */
     .nav-links a:hover, .nav-links a:focus-visible, .nav-links a.active { color: var(--text); }
     .nav-links a:not(.nav-cta)::after {
       content: "";
@@ -185,6 +196,9 @@
 
     /* ---------- Reveal ---------- */
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    /* BEGIN CODE EXAMPLE: ✨ HOW A REVEAL WORKS
+       The first rule starts a waiting element nearly out of view. The later .visible rule makes it fully visible and moves it back into place. JavaScript adds the class; CSS draws the movement.
+       END CODE EXAMPLE */
     .reveal.is-pending {
       opacity: 0;
       transform: translateY(22px);
@@ -200,6 +214,9 @@
 
     /* ---------- Hero ---------- */
     .hero { padding: 4.5rem 0 2.5rem; }
+    /* BEGIN CODE EXAMPLE: 📱 HOW THE HERO LAYOUT CHANGES
+       Grid places the introduction and code preview in columns. The fr unit is a share of the available space. Search for .hero-grid inside a media query to see it turn into one column.
+       END CODE EXAMPLE */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -1349,6 +1366,9 @@
 
     .tab:active { transform: scale(.95); }
     pre.code.active { animation: panelIn .32s cubic-bezier(.22, 1, .36, 1) backwards; }
+    /* BEGIN CODE EXAMPLE: ✨ READ AN ANIMATION FROM START TO FINISH
+       from is the starting frame: invisible and a little lower. to is the final frame: visible and in its normal place. The browser fills in the frames between them.
+       END CODE EXAMPLE */
     @keyframes panelIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
@@ -1686,6 +1706,8 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
 (() => {
   const aliases = {top:'home','learning-heading':'home',playground:'playground',challenges:'playground',roadmap:'roadmap',example:'examples',why:'examples',about:'examples',demo:'examples',compare:'examples',projects:'examples',quiz:'quiz','rune-dash':'game',resources:'resources',faq:'resources',privacy:'privacy','site-use':'policies',help:'help'};
   const titles = {home:'Home',playground:'Playground',roadmap:'Roadmap',examples:'Examples',quiz:'Quiz',game:'Rune Dash',resources:'Resources',privacy:'Privacy',policies:'Site Use',help:'Help'};
+  // CODE EXAMPLE: 🧭 TRACE A PAGE LINK
+  // For ?page=quiz, requested becomes quiz. It is a recognised page, so view becomes quiz. The next few lines store it on the html element; the CSS view rules keep the quiz section visible.
   const current = new URL(location.href), requested = current.searchParams.get('page'), id = current.hash.slice(1);
   const valid = Object.prototype.hasOwnProperty.call(titles, requested);
   const view = valid ? requested : (Object.prototype.hasOwnProperty.call(aliases,id) ? aliases[id] : 'home');
@@ -1694,6 +1716,8 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
   document.addEventListener('DOMContentLoaded', () => {
     const root = new URL(location.pathname, location.origin);
     const primary = {home:'top',playground:'playground',roadmap:'roadmap',examples:'example',quiz:'quiz',game:'rune-dash',resources:'resources',privacy:'privacy',policies:'site-use',help:'help'};
+    // CODE EXAMPLE: 🔗 WHY A SIMPLE LINK OPENS A VIEW
+    // The code reads #playground from a link, removes the #, then looks up the name in aliases. It builds a URL using ?page=playground. A link to #challenges keeps the extra anchor to jump to that spot.
     for(const link of document.querySelectorAll('a[href^="#"]')){
       const target = link.getAttribute('href').slice(1);
       if(!Object.prototype.hasOwnProperty.call(aliases,target)) continue;
@@ -1774,6 +1798,9 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
         <h1>Learn Python.<br><span class="hero-accent">Build by doing.</span></h1>
         <p class="lead">Write your first line, tackle real coding challenges, and build toward your own projects. All in your browser.</p>
         <div class="hero-actions">
+          <!-- BEGIN CODE EXAMPLE: 🔗 READ A LINK, PART BY PART
+               The a tag makes a link, class supplies the styling, and href supplies the destination. Open playground is the visible label. Keep the closing a tag at the end of the label.
+               END CODE EXAMPLE -->
           <a class="btn btn-primary" href="#playground">Open playground</a>
           <a class="btn btn-secondary" href="#roadmap">Explore roadmap</a>
         </div>
@@ -1853,6 +1880,9 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
           <span class="filename mono">main.py</span>
           <span class="pg-status" id="pgStatus" role="status">Python loads on Run</span>
           <div class="pg-actions">
+            <!-- BEGIN CODE EXAMPLE: ▶️ A BUTTON DOES SOMETHING HERE
+                 This button has no destination. The id pgRun gives assets/playground.js a reliable way to find the button, listen for a click, and execute the code in the editor.
+                 END CODE EXAMPLE -->
             <button class="btn btn-primary" id="pgRun" type="button">Run code</button>
             <button class="btn btn-secondary" id="pgCheck" type="button" hidden>Check solution</button>
             <button class="btn btn-secondary" id="pgStop" type="button" hidden>Stop</button>
@@ -1862,6 +1892,9 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
         <div class="pg-grid">
           <div class="pg-pane">
             <label class="pg-pane-head" for="pgEditor">Editor</label>
+            <!-- BEGIN CODE EXAMPLE: ⌨️ AN EDITABLE TEXT BOX
+                 A textarea can hold multiple lines. The text between the tags is the starter program. Its spacing is part of Python syntax, so avoid reindenting that text with the surrounding HTML.
+                 END CODE EXAMPLE -->
             <textarea id="pgEditor" class="pg-editor" aria-keyshortcuts="Control+Enter Meta+Enter" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="pgKeys" wrap="off"># Edit this program, then run it.
 skills = ["variables", "loops", "functions"]
 
@@ -2123,6 +2156,9 @@ tasks = [
       <div class="rune-shell">
         <div class="rune-console">
           <div class="rune-hud" aria-label="Game status"><span>HEARTS <b id="runeHearts">3</b></span><span>RUNES <b id="runeCount">0/3</b></span><span>MOVES <b id="runeMoves">0</b></span></div>
+          <!-- BEGIN CODE EXAMPLE: 🎮 AN EMPTY BOARD ON PURPOSE
+               This div is a container, not the whole board. JavaScript creates 49 cells inside it. tabindex="0" lets a keyboard user focus the board before using the arrow keys.
+               END CODE EXAMPLE -->
           <div id="runeBoard" class="rune-board" tabindex="0" role="group" aria-label="Rune Dash board. Use arrow keys or W A S D." aria-describedby="runeMessage"></div>
           <p class="rune-message" id="runeMessage" aria-live="polite">Start near the bottom. The exit is at the top right.</p>
           <div class="rune-controls" aria-label="Game controls"><button type="button" data-rune-move="left" aria-label="Move left">←</button><button type="button" data-rune-move="up" aria-label="Move up">↑</button><button type="button" data-rune-move="down" aria-label="Move down">↓</button><button type="button" data-rune-move="right" aria-label="Move right">→</button><button type="button" id="runeReset">Restart</button></div>
@@ -2224,6 +2260,9 @@ if __name__ == '__main__':
         </div>
         <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
         <h3 class="quiz-q" id="quizQuestion">…</h3>
+        <!-- BEGIN CODE EXAMPLE: ❓ WHY THIS BOX STARTS EMPTY
+             The answer buttons are different for each question, so JavaScript creates them here instead of writing all eight sets of answers in the HTML.
+             END CODE EXAMPLE -->
         <div class="quiz-options" id="quizOptions"></div>
         <div class="quiz-feedback" id="quizFeedback"></div>
         <div class="quiz-actions">
@@ -2269,6 +2308,9 @@ if __name__ == '__main__':
             <span class="tl-week">Weeks 1–2</span>
             <h3>Fundamentals</h3>
             <p>Install Python, run your first script, and learn variables, data types, input/output, and basic operators.</p>
+            <!-- BEGIN CODE EXAMPLE: ✅ KEEP A CHECKBOX AND ITS LABEL TOGETHER
+                 This label wraps the checkbox. Clicking the label also toggles the checkbox. The checked state is what the roadmap code reads, counts, and saves.
+                 END CODE EXAMPLE -->
             <label class="tl-check"><input type="checkbox" aria-label="Mark Fundamentals as complete" /> Completed</label>
           </div>
           <div class="tl-item">
@@ -2652,6 +2694,8 @@ if __name__ == '__main__':
     // Mobile navigation
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
+    // CODE EXAMPLE: 📱 TRACE A MOBILE MENU CLICK
+    // addEventListener registers code to run on a click. classList.toggle adds open if it is absent and removes it if it is present. The next line tells assistive technology whether the menu is expanded.
     navToggle?.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
@@ -2685,6 +2729,8 @@ if __name__ == '__main__':
         revealEls.forEach(el => el.classList.add('visible'));
         return;
       }
+      // CODE EXAMPLE: ✨ WHEN DOES A SECTION REVEAL ITSELF?
+      // The observer tells the script when a watched section comes into view. The script adds visible and stops observing that section after the first reveal.
       const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -2924,6 +2970,8 @@ if __name__ == '__main__':
     }
 
     // Quiz
+    // CODE EXAMPLE: ❓ READ AN ANSWER KEY
+    // Each item stores a question, choices, the correct choice number, and an explanation. JavaScript counts choices from zero: answer: 1 points to the second option.
     const QUIZ = [
       { q: 'Which keyword defines a function in Python?', options: ['func', 'def', 'function', 'lambda'], answer: 1, why: 'Functions are defined with def. lambda creates small anonymous functions.' },
       { q: 'What is the output of print(7 % 3)?', options: ['2', '2.33', '1', '0'], answer: 2, why: '% is the modulo operator: 7 divided by 3 leaves a remainder of 1.' },
@@ -3009,6 +3057,8 @@ if __name__ == '__main__':
       updateBar();
     };
 
+    // CODE EXAMPLE: ❓ TURN A QUESTION INTO BUTTONS
+    // This function reads the current item, updates the heading, clears the old answers, and creates a button for each new answer. Clicking a button passes its position to chooseAnswer.
     const renderQuestion = () => {
       const item = QUIZ[quizIndex];
       quizCount.textContent = 'Question ' + (quizIndex + 1) + ' of ' + QUIZ.length;
@@ -3124,6 +3174,8 @@ if __name__ == '__main__':
       try { return JSON.parse(localStorage.getItem(RP_KEY)) || []; }
       catch { return []; }
     };
+    // CODE EXAMPLE: 💾 SAVE CHECKMARKS
+    // Browser storage stores text, so JSON.stringify turns the checkmarks into a string. loadRP above uses JSON.parse to turn the string back into values.
     const saveRP = (values) => {
       try { localStorage.setItem(RP_KEY, JSON.stringify(values)); } catch {}
     };
@@ -3248,6 +3300,8 @@ if __name__ == '__main__':
   const directions = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
   const keys = {ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};
   let player, turn, hearts, runes, ended;
+  // CODE EXAMPLE: 🔢 CREATE A GRID WITH A LOOP
+  // The board is seven columns by seven rows. Array.from creates one span per square. CSS arranges those 49 elements into the grid you see.
   const cells = Array.from({length:size * size}, () => {
     const cell = document.createElement('span');
     cell.setAttribute('aria-hidden', 'true');
@@ -3269,6 +3323,8 @@ if __name__ == '__main__':
     const marks = {player:'▲', threat:'×', gem:'◆', exit:'◎', wall:'', empty:''};
     cells.forEach((cell, index) => {
       const pos = (index % size) + ',' + Math.floor(index / size);
+      // CODE EXAMPLE: 🎨 SHOW GAME STATE WITH CLASSES
+      // This picks a name such as player, wall, or gem for each square. The next lines set that class for the square’s style and text for its symbol. The state stays in JavaScript; the style stays in CSS.
       const kind = pos === player ? 'player' : danger.has(pos) ? 'threat' :
         walls.has(pos) ? 'wall' : runes.has(pos) ? 'gem' : pos === exit ? 'exit' : 'empty';
       cell.className = 'rune-cell ' + kind + (kind === 'exit' && runes.size === 0 ? ' unlocked' : '');
@@ -3290,6 +3346,8 @@ if __name__ == '__main__':
     draw('Collect three runes, then reach the gate at the top right.');
   }
 
+  // CODE EXAMPLE: 🎮 FOLLOW ONE TURN
+  // From 3,6, moving up adds [0, -1] to reach 3,5. The next lines first reject a wall or edge without advancing time. A valid move advances the turn, checks for a hit, and then checks for a rune or the exit.
   function move(direction) {
     if (ended || !Object.hasOwn(directions, direction)) return;
     const [x,y] = player.split(',').map(Number);
