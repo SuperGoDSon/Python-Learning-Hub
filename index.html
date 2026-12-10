@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20focusable%3D%22false%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M32%204%2055%2013v19c0%2012-8%2022-23%2029C17%2054%209%2044%209%2032V13Z%22%20fill%3D%22%230b151e%22%20stroke%3D%22%2370c9d1%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22m25%2022-9%208%209%208m14-16%209%208-9%208%22%20fill%3D%22none%22%20stroke%3D%22%23b0efe8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223.5%22%2F%3E%3Cpath%20d%3D%22m33%2017%203%205-3%2018-3%207-3-7%203-18Z%22%20fill%3D%22%237fd3dc%22%2F%3E%3Cpath%20d%3D%22M27%2044h10%22%20stroke%3D%22%23b0efe8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%230b151e%22%2F%3E%3Cpath%20fill%3D%22%2399e4df%22%20d%3D%22M10%209h25c10.7%200%2018.5%207.1%2018.5%2016.5S45.7%2042%2035%2042h-6l-7-8h12.7c6.2%200%2010.3-3.4%2010.3-8.5S40.9%2017%2034.7%2017H18v32l-8%206V9Z%22%2F%3E%3Cpath%20fill%3D%22%23f4fbf9%22%20d%3D%22M36%2046h17v7H30z%22%2F%3E%3C%2Fsvg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Python-Learning-Hub" />
   <meta property="og:title" content="Python-Learning-Hub — Learn Programming the Professional Way" />
@@ -1620,23 +1620,48 @@ body>main> :is(#playground,#quiz,#example,#rune-dash),body>main>.cta{margin-bloc
 
 @media(max-width:570px){body>main>section .section-head h2{animation:none!important;translate:none!important}body>main>section .section-head p{margin-top:.52rem}}
 </style>
+<style id="hub-masthead-design">
+body>nav.hub-masthead,body>nav.hub-masthead.scrolled{top:0;margin:0;border:0;border-radius:0;background:#0c1620d9;border-bottom:1px solid #81b9c33e;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 9px 30px #01070c46}
+body>nav.hub-masthead.scrolled{background:#0c1620f2}
+.hub-masthead .nav-inner{width:min(1320px,calc(100% - clamp(1.25rem,7vw,6.75rem)));min-height:65px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.25rem,3vw,3rem);padding:0}
+.hub-masthead .brand{gap:.65rem;color:#e7f5f6;font-size:1rem;font-weight:760;line-height:1.2;letter-spacing:-.032em}
+.hub-masthead .brand .logo{width:36px;height:36px;filter:none}
+.hub-masthead .brand:hover .logo{transform:translateY(-1px);filter:drop-shadow(0 2px 10px #78d5d040)}
+.hub-masthead #navLinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(.9rem,2vw,2rem);align-items:center}
+.hub-masthead .hub-menu-links{display:flex;align-items:center;justify-content:center;gap:clamp(.08rem,.6vw,.68rem);min-width:0}
+.hub-masthead .hub-menu-links a{min-height:40px;padding:.44rem clamp(.37rem,.63vw,.65rem);border-radius:8px;font-size:.82rem;font-weight:660;color:#b8c9d0;transition:color .22s,background-color .25s var(--flow)}
+.hub-masthead .hub-menu-links a::after{display:none}
+.hub-masthead .hub-menu-links a:hover,.hub-masthead .hub-menu-links a:focus-visible{color:#f0fdfb;background:#d1f8ed15}
+.hub-masthead .hub-menu-links a.active,body:not(:has(.hub-masthead .hub-menu-links a.active)) .hub-masthead .hub-menu-links a[href="#top"]{color:#a7eadf;background:#7ce0d219}
+body>nav.hub-masthead .nav-cta{font-size:.82rem;font-weight:750;gap:.48rem;justify-self:end;min-height:38px;padding:.4rem .75rem;border-radius:9px;color:#d7f5f1!important;border:1px solid #8acac858;background:#89c4c413;transition:background-color .24s,border-color .24s}
+body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab}.hub-masthead .nav-cta span{color:#94e0d8}
+.hub-masthead .nav-toggle{justify-self:end;position:relative;background:#86cbca11;border:1px solid #84bac34a;border-radius:11px}
+.hub-masthead .nav-toggle span::before,.hub-masthead .nav-toggle span::after{content:"";position:absolute;width:17px;height:1.6px;left:50%;top:50%;border-radius:3px;background:#d7eded;transform-origin:center;transition:transform .29s var(--flow)}
+.hub-masthead .nav-toggle span::before{transform:translate(-50%,-4px)}.hub-masthead .nav-toggle span::after{transform:translate(-50%,3px)}
+.hub-masthead .nav-toggle[aria-expanded="true"] span::before{transform:translate(-50%,-50%) rotate(45deg)}.hub-masthead .nav-toggle[aria-expanded="true"] span::after{transform:translate(-50%,-50%) rotate(-45deg)}
+@media(max-width:1040px){
+ .hub-masthead .nav-inner{min-height:59px;grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
+ body>nav.hub-masthead #navLinks{width:min(26rem,calc(100vw - 1.25rem));max-width:none;left:auto;right:clamp(.62rem,3vw,1.4rem);top:calc(100% + .45rem);display:grid;grid-template-columns:1fr;gap:.55rem;padding:.58rem;box-shadow:0 25px 65px #000a;border:1px solid #88bdc94e;border-radius:17px;background:#142431f8;max-height:calc(100dvh - 78px);overflow-y:auto}
+ .hub-masthead .hub-menu-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem;width:100%}.hub-masthead .hub-menu-links a{min-height:44px;padding:.49rem .65rem;white-space:normal}
+ body>nav.hub-masthead .nav-cta{min-height:44px;justify-self:stretch;justify-content:space-between;width:100%;padding:.48rem .65rem}
+}
+@media(max-width:570px){body>nav.hub-masthead .nav-inner{width:calc(100% - 1.3rem);min-height:55px}.hub-masthead .brand{font-size:.9rem;gap:.4rem}.hub-masthead .brand .logo{height:32px;width:32px}}
+@media(prefers-reduced-motion:reduce){.hub-masthead .nav-toggle span::before,.hub-masthead .nav-toggle span::after,.hub-masthead .hub-menu-links a{transition:none}}
+</style>
 </head>
 <body>
-  <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="M32 4 55 13v19c0 12-8 22-23 29C17 54 9 44 9 32V13Z" fill="#0b151e" stroke="#70c9d1" stroke-width="2.5"/><path d="m25 22-9 8 9 8m14-16 9 8-9 8" fill="none" stroke="#b0efe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="m33 17 3 5-3 18-3 7-3-7 3-18Z" fill="#7fd3dc"/><path d="M27 44h10" stroke="#b0efe8" stroke-width="2" stroke-linecap="round"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
+  <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
 
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav aria-label="Main navigation">
+  <nav class="hub-masthead" aria-label="Main navigation">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="M32 4 55 13v19c0 12-8 22-23 29C17 54 9 44 9 32V13Z" fill="#0b151e" stroke="#70c9d1" stroke-width="2.5"/><path d="m25 22-9 8 9 8m14-16 9 8-9 8" fill="none" stroke="#b0efe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="m33 17 3 5-3 18-3 7-3-7 3-18Z" fill="#7fd3dc"/><path d="M27 44h10" stroke="#b0efe8" stroke-width="2" stroke-linecap="round"/></svg></span> Python Learning Hub</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg></span><span>Python Learning Hub</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span aria-hidden="true"></span></button>
       <div class="nav-links" id="navLinks">
-        <a href="#playground">Playground</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#example">Examples</a>
-        <a href="#quiz">Quiz</a>
-        <a href="#rune-dash">Game</a>
-        <a href="#resources">Resources</a>
-        <a class="nav-cta" href="https://github.com/SuperGoDSon/Python-Learning-Hub" target="_blank" rel="noopener">GitHub</a>
+        <div class="hub-menu-links">
+          <a href="#top">Home</a><a href="#playground">Playground</a><a href="#roadmap">Roadmap</a><a href="#example">Examples</a><a href="#quiz">Quiz</a><a href="#rune-dash">Game</a><a href="#resources">Resources</a>
+        </div>
+        <a class="nav-cta" href="https://github.com/SuperGoDSon/Python-Learning-Hub" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </nav>
