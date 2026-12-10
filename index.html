@@ -1,5 +1,14 @@
 <!DOCTYPE html>
+<!-- BEGIN LEARNER NOTE: 🧭 START HERE: HOW THIS FILE WORKS
+     Read <body> first to see what visitors see. Then explore <head> for settings and CSS, or the scripts near the bottom for interactions.
+     HTML is the structure, CSS is the look, and JavaScript is the behaviour. Python examples are content; the playground uses Pyodide to run Python.
+     An opening tag starts an element and a closing tag ends it. Indentation shows what is inside what. An id identifies one element; classes let several elements share a style.
+     Search for a section title below, or for an id such as playground, quiz, rune-dash, or privacy. These notes are comments; visitors do not see them.
+     END LEARNER NOTE -->
 <html lang="en">
+<!-- BEGIN LEARNER NOTE: ⚙️ PAGE SETTINGS
+     This part sets the page title, language-related display settings, link previews, fonts, and browser privacy protections. It is not the visible page.
+     END LEARNER NOTE -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +35,10 @@
   <meta name="twitter:description" content="Real Python in your browser, interactive examples, a learning roadmap, a quiz, and verified free resources." />
   <meta name="twitter:image" content="https://supergodson.github.io/Python-Learning-Hub/assets/og-card.png" />
   <title>Python Learning Hub · Learn by writing code</title>
+  <!-- BEGIN LEARNER NOTE: 🎨 BASE DESIGN
+       CSS rules use selectors to find elements and set colours, sizes, spacing, and layout. For example, a rule starting with .hero styles elements with class="hero".
+       Later rules sometimes refine earlier rules. The order of these styles and the external stylesheet matters.
+       END LEARNER NOTE -->
   <style>
     :root {
       --bg: #060a15;
@@ -1427,6 +1440,9 @@
       .creator-frame:hover .creator-photo img { transform: none; }
     }
   </style>
+  <!-- BEGIN LEARNER NOTE: 🎨 SHARED STYLESHEET
+       This loads more CSS from the assets folder. A relative path like assets/hub.css starts from this website’s folder.
+       END LEARNER NOTE -->
   <link rel="stylesheet" href="assets/hub.css" />
 <style id="hub-editorial-design">
 :root{--paper:#f3f3f0;--ink:#101211;--quiet:#505750;--line:#d8dcd6;--leaf:#c0f393;--flow:cubic-bezier(.22,1,.36,1);--max:1260px}
@@ -1471,6 +1487,9 @@ body>main .reveal.is-pending{transition-timing-function:var(--flow)}body>main .r
 @media(max-width:570px){body>.hero,body>nav,body>nav.scrolled{margin-inline:.35rem}.hero .hero-grid{width:calc(100% - 1.85rem)}.hero .hero-panel{border-radius:16px}body>main{width:calc(100% - 1.65rem)}body>main>section .section-head h2{letter-spacing:-.056em;font-size:clamp(1.9rem,10vw,2.9rem)}#resources .resource-list{grid-template-columns:1fr}#projects .mini-card{min-height:128px;padding:.95rem}body>main .learning-card{min-height:155px}}
 @media(prefers-reduced-motion:reduce){body>.hero::before,.hero-grid> :first-child,.hero-grid>.hero-panel{animation:none}body>main :is(.learning-card,.card,.resource,.mini-card):hover{transform:none}html{scroll-behavior:auto}}
 </style>
+<!-- BEGIN LEARNER NOTE: ✨ COLOUR AND TRANSITIONS
+     This layer sets the darker palette and several hover treatments. A transition smooths the change between two states, such as rest and hover.
+     END LEARNER NOTE -->
 <style id="hub-motion-dark">
 :root{--paper:#080c10;--ink:#e5edef;--quiet:#a8b8be;--line:#26333a;--leaf:#a9edd5;--sea:#72d1c7;--panel:#111b21;--panel-deep:#0b1218;--flow:cubic-bezier(.2,.8,.2,1);--accent:#a9edd5;--muted:#a8b8be;--text:#eef6f5}
 body{background:radial-gradient(ellipse at 100% 24%,#13242b 0,transparent 40%),radial-gradient(ellipse at 0% 67%,#102129 0,transparent 38%),var(--paper);color:var(--ink);color-scheme:dark}
@@ -1514,6 +1533,9 @@ body>main .reveal.is-pending:focus-within{opacity:1;transform:none;transition:no
 @media(max-width:570px){body>.hero::before{background-size:75px 42px}.hero .hero-panel::before{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body>.hero::before,body>.hero::after,.hero .hero-panel::before,.hero-grid> :first-child>*,.hero-grid>.hero-panel,.learning-grid .learning-card,.section-head h2,#faq .faq details[open]> :not(summary){animation:none!important;will-change:auto}body>main :is(.learning-card,.card,.resource,.mini-card,.reveal),body>main .reveal.is-pending{transition:none!important;opacity:1;transform:none!important}}
 </style>
+<!-- BEGIN LEARNER NOTE: ✨ LOGO AND INTRO MOTION
+     This layer styles the original mark and the opening animation. An @keyframes rule describes how an animation changes over time.
+     END LEARNER NOTE -->
 <style id="hub-brand-motion">
 body>nav .logo{width:clamp(36px,4vw,44px);height:clamp(36px,4vw,44px);background:transparent;border-radius:0;filter:drop-shadow(0 0 8px #7bcde24a);transition:filter .35s,transform .55s var(--flow)}.logo svg{width:100%;height:100%;display:block}.brand:hover .logo{transform:translateY(-2px) rotate(-7deg) scale(1.11);filter:drop-shadow(0 0 13px #7bcde28a)}
 body>nav .brand{font-weight:690;letter-spacing:-.035em}body>nav .nav-inner{gap:.65rem}
@@ -1577,6 +1599,9 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 @media(max-width:520px){body>main>#rune-dash{padding-inline:.7rem}#rune-dash .rune-shell{padding:.85rem}#rune-dash .rune-hud{letter-spacing:.05em;font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){#rune-dash .rune-controls button,#rune-dash .rune-code button{transition:none}#rune-dash .rune-controls button:hover,#rune-dash .rune-code button:hover{transform:none}}
 </style>
+<!-- BEGIN LEARNER NOTE: ✨ SCROLL REVEALS
+     CSS turns the scroll state into changes in position, scale, and opacity. The motion code sets values as the visitor scrolls. Reduced-motion rules offer a calmer view.
+     END LEARNER NOTE -->
 <style id="hub-scroll-unfold">
 /* One ambient light, so there are no separate panel edges to expose. */
 @supports (animation-timeline:view()){
@@ -1593,6 +1618,9 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400..800&amp;display=swap">
+<!-- BEGIN LEARNER NOTE: 📱 TYPE AND SMALL SCREENS
+     Media queries apply different layout rules at different screen sizes. Text and controls are still the same HTML on a phone.
+     END LEARNER NOTE -->
 <style id="hub-type-and-mobile">
 :root{--hub-type:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--hub-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
 body,button,input,select{font-family:var(--hub-type)}
@@ -1650,6 +1678,10 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
 @media(max-width:570px){body>nav.hub-masthead .nav-inner{width:calc(100% - 1.3rem);min-height:55px}.hub-masthead .brand{font-size:.9rem;gap:.4rem}.hub-masthead .brand .logo{height:32px;width:32px}}
 @media(prefers-reduced-motion:reduce){.hub-masthead .nav-toggle span::before,.hub-masthead .nav-toggle span::after,.hub-masthead .hub-menu-links a{transition:none}}
 </style>
+<!-- BEGIN LEARNER NOTE: 🧭 CHOOSE WHICH VIEW TO SHOW
+     A URL like ?page=quiz selects a view. This script sets data-hub-view on the html element, and CSS shows the matching sections.
+     It also turns links such as href="#quiz" into links to the correct view. Keep the section IDs in sync with the route map here.
+     END LEARNER NOTE -->
 <script id="hub-active-view">
 (() => {
   const aliases = {top:'home','learning-heading':'home',playground:'playground',challenges:'playground',roadmap:'roadmap',example:'examples',why:'examples',about:'examples',demo:'examples',compare:'examples',projects:'examples',quiz:'quiz','rune-dash':'game',resources:'resources',faq:'resources',privacy:'privacy','site-use':'policies',help:'help'};
@@ -1708,10 +1740,17 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
 @media(prefers-reduced-motion:reduce){.lc-arrow{transition:none}}
 </style>
 </head>
+<!-- BEGIN LEARNER NOTE: 🧱 VISIBLE PAGE
+     The body contains the navigation, content, footer, and scripts. Start here if you are learning HTML before CSS or JavaScript.
+     END LEARNER NOTE -->
 <body>
   <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
 
   <a class="skip-link" href="#main">Skip to content</a>
+  <!-- BEGIN LEARNER NOTE: 🧭 NAVIGATION
+       A nav groups links that take you somewhere. The mobile menu uses a button because it opens or closes a panel instead of changing pages.
+       aria-label gives the navigation or control a name that assistive technology can announce.
+       END LEARNER NOTE -->
   <nav class="hub-masthead" aria-label="Main navigation">
     <div class="container nav-inner">
       <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg></span><span>Python Learning Hub</span></a>
@@ -1725,6 +1764,9 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
     </div>
   </nav>
 
+  <!-- BEGIN LEARNER NOTE: 👋 HOME INTRO AND CODE PREVIEW
+       The h1 introduces the Hub. The figure pairs the starter example with its output. A pre element preserves code spacing and line breaks.
+       END LEARNER NOTE -->
   <header class="hero" id="top">
     <div class="container hero-grid">
       <div>
@@ -1754,7 +1796,13 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
     </div>
   </header>
 
+  <!-- BEGIN LEARNER NOTE: 🧱 MAIN CONTENT
+       Main holds the learning content. Each section groups one topic or feature. CSS shows only the sections for the current view.
+       END LEARNER NOTE -->
   <main class="container" id="main" tabindex="-1">
+    <!-- BEGIN LEARNER NOTE: 🗺️ HOME LEARNING CARDS
+         These links lead to the roadmap, challenges, and quiz. The cards preview real content; JavaScript updates the saved progress counters.
+         END LEARNER NOTE -->
     <section class="learning-hub" aria-labelledby="learning-heading">
       <div class="section-head">
         <h2 id="learning-heading">Your learning space</h2>
@@ -1776,6 +1824,9 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🐍 PYTHON PLAYGROUND
+         The workspace selector, editor, buttons, and output area are HTML. IDs let assets/playground.js connect them to the Python worker.
+         END LEARNER NOTE -->
     <section id="playground">
       <div class="section-head">
         <h2>Python playground</h2>
@@ -1832,6 +1883,9 @@ for step, skill in enumerate(skills, start=1):
       <noscript><p>Enable JavaScript to run code and check solutions.</p></noscript>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 💡 WHY LEARN PYTHON
+         Headings, paragraphs, and cards explain the learning benefits. Edit the text here to change what visitors read.
+         END LEARNER NOTE -->
     <section id="why">
       <div class="section-head reveal">
         <span class="kicker">The beginner advantage</span>
@@ -1872,6 +1926,9 @@ for step, skill in enumerate(skills, start=1):
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 📘 PYTHON AT A GLANCE
+         This section introduces Python and groups related facts in a table. Rows and cells give the data its structure.
+         END LEARNER NOTE -->
     <section id="about">
       <div class="section-head reveal">
         <span class="kicker">Context</span>
@@ -1914,6 +1971,9 @@ for step, skill in enumerate(skills, start=1):
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🧪 CODE EXAMPLE TABS
+         The buttons select different beginner examples. Code inside pre keeps its indentation; the styles colour the syntax.
+         END LEARNER NOTE -->
     <section id="example">
       <div class="section-head reveal">
         <span class="kicker">See the difference</span>
@@ -2025,6 +2085,9 @@ tasks = [
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: ⌨️ SIMULATED TERMINAL
+         This small demo shows a first program’s output. It is a simulation, unlike the real Python runner in the playground.
+         END LEARNER NOTE -->
     <section id="demo">
       <div class="section-head reveal">
         <span class="kicker">Hands-on</span>
@@ -2052,6 +2115,9 @@ tasks = [
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🎮 RUNE DASH
+         HTML provides the game board, controls, and openable Python example. The script near the end creates the cells and applies the game rules.
+         END LEARNER NOTE -->
     <section id="rune-dash" aria-labelledby="rune-title">
       <div class="section-head reveal"><span class="kicker">Mini arcade</span><h2 id="rune-title">Rune Dash</h2><p>Collect all three runes, dodge the sentinels, and get to the gate. The sentinels take one step every time you move. Avoid the square they’re on and the square they move to.</p></div>
       <div class="rune-shell">
@@ -2142,6 +2208,9 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: ❓ QUIZ
+         The page provides a section for the question, answers, feedback, and score. JavaScript changes the contents as the visitor takes the quiz.
+         END LEARNER NOTE -->
     <section id="quiz">
       <div class="section-head reveal">
         <span class="kicker">Test yourself</span>
@@ -2179,6 +2248,9 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: ✅ ROADMAP
+         Checkboxes let readers mark milestones complete. JavaScript updates the progress display and saves the checkmarks in this browser.
+         END LEARNER NOTE -->
     <section id="roadmap">
       <div class="section-head reveal">
         <span class="kicker">Step by step</span>
@@ -2227,6 +2299,9 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 📊 LANGUAGE COMPARISON
+         The comparison table lines up languages and their typical uses. Table headings tell readers what each column means.
+         END LEARNER NOTE -->
     <section id="compare">
       <div class="section-head reveal">
         <span class="kicker">Perspective</span>
@@ -2279,6 +2354,9 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🛠️ PROJECT IDEAS
+         This area suggests small projects to try after learning the basics. The links and cards are content, not Python programs.
+         END LEARNER NOTE -->
     <section id="projects">
       <div class="section-head reveal">
         <span class="kicker">Practice ideas</span>
@@ -2297,6 +2375,9 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🔗 LEARNING RESOURCES
+         Resource links point to outside sites. The href attribute says where a link goes.
+         END LEARNER NOTE -->
     <section id="resources">
       <div class="section-head reveal">
         <span class="kicker">Keep going</span>
@@ -2447,6 +2528,9 @@ if __name__ == '__main__':
     </section>
 
 
+    <!-- BEGIN LEARNER NOTE: 💬 FAQ
+         The browser can open and close a details element when you activate its summary. Each question is a summary and the answer sits below it.
+         END LEARNER NOTE -->
     <section id="faq">
       <div class="section-head reveal">
         <span class="kicker">Common questions</span>
@@ -2481,6 +2565,9 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🔒 PRIVACY
+         This notice explains browser storage, outside services, and how visitors can remove saved work.
+         END LEARNER NOTE -->
     <section id="privacy" class="hub-info" aria-labelledby="privacy-title">
       <span class="kicker">Site information</span>
       <h1 id="privacy-title">Privacy</h1>
@@ -2495,6 +2582,9 @@ if __name__ == '__main__':
       <p>Never put passwords, API keys, student IDs, private records, or payment details into the editor. Run only code you understand. If you write or run code that makes network requests, that code may send information outside your browser.</p>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 📋 SITE USE
+         This section explains how to use the learning tools responsibly and where to report ordinary bugs.
+         END LEARNER NOTE -->
     <section id="site-use" class="hub-info" aria-labelledby="site-use-title">
       <span class="kicker">Site information</span>
       <h1 id="site-use-title">Site Use</h1>
@@ -2506,6 +2596,9 @@ if __name__ == '__main__':
       <p>For ordinary bugs, use the <a href="https://github.com/SuperGoDSon/Python-Learning-Hub/issues">GitHub issue tracker</a>. Describe the page and what happened, but don’t post private data or sensitive security details in a public issue.</p>
     </section>
 
+    <!-- BEGIN LEARNER NOTE: 🧭 HELP
+         This section gives step-by-step instructions. Its links take visitors to the tools described in each step.
+         END LEARNER NOTE -->
     <section id="help" class="hub-info" aria-labelledby="help-title">
       <span class="kicker">Instructions</span>
       <h1 id="help-title">How to use the Hub</h1>
@@ -2528,6 +2621,9 @@ if __name__ == '__main__':
     </div>
   </main>
 
+  <!-- BEGIN LEARNER NOTE: 🔗 FOOTER
+       The footer appears below every view and keeps Help, Privacy, and Site Use easy to find.
+       END LEARNER NOTE -->
   <footer>
     <div class="container footer-inner">
       <span>© <span id="year">2026</span> Python-Learning-Hub • Built to inspire new programmers</span>
@@ -2549,6 +2645,9 @@ if __name__ == '__main__':
     </svg>
   </button>
 
+  <!-- BEGIN LEARNER NOTE: ⚡ PAGE INTERACTIONS
+       This script connects button clicks, quiz answers, roadmap checkmarks, and other interactions to the HTML above. CSS handles how state changes look.
+       END LEARNER NOTE -->
   <script>
     // Mobile navigation
     const navToggle = document.getElementById('navToggle');
@@ -3129,7 +3228,13 @@ if __name__ == '__main__':
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   </script>
+  <!-- BEGIN LEARNER NOTE: ⚡ LOAD THE PYTHON PLAYGROUND
+       This script uses the editor and controls defined above. The defer attribute lets the browser read the HTML before running the file.
+       END LEARNER NOTE -->
   <script src="assets/playground.js" defer></script>
+<!-- BEGIN LEARNER NOTE: 🎮 GAME RULES
+     This script creates the cells, moves the player and sentinels, tracks hearts and runes, and handles wins, losses, and restarts.
+     END LEARNER NOTE -->
 <script id="hub-rune-game">
 (() => {
   const section = document.getElementById('rune-dash');
@@ -3229,6 +3334,9 @@ if __name__ == '__main__':
   reset();
 })();
 </script>
+<!-- BEGIN LEARNER NOTE: ✨ POINTER LIGHT
+     Pointer movement sets a position for a CSS edge highlight on selected controls. This is decoration, not a requirement for using the controls.
+     END LEARNER NOTE -->
 <script id="hub-pointer-light">
 (() => {
   const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
