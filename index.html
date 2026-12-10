@@ -2047,7 +2047,7 @@ tasks = [
     </section>
 
     <section id="rune-dash" aria-labelledby="rune-title">
-      <div class="section-head reveal"><span class="kicker">Mini arcade</span><h2 id="rune-title">Rune Dash</h2><p>Collect all three runes, dodge the sentinels, and get to the gate. The sentinels take one step every time you move.</p></div>
+      <div class="section-head reveal"><span class="kicker">Mini arcade</span><h2 id="rune-title">Rune Dash</h2><p>Collect all three runes, dodge the sentinels, and get to the gate. The sentinels take one step every time you move. Avoid the square they’re on and the square they move to.</p></div>
       <div class="rune-shell">
         <div class="rune-console">
           <div class="rune-hud" aria-label="Game status"><span>HEARTS <b id="runeHearts">3</b></span><span>RUNES <b id="runeCount">0/3</b></span><span>MOVES <b id="runeMoves">0</b></span></div>
@@ -2064,10 +2064,20 @@ START, EXIT = (3, 6), (6, 0)
 WALLS = {(2, 2), (4, 2), (2, 4), (4, 4), (3, 3)}
 RUNES = {(1, 5), (5, 3), (3, 0)}
 MOVES = {'w': (0, -1), 'a': (-1, 0), 's': (0, 1), 'd': (1, 0)}
+PATROLS = (
+    ((0, 2), (1, 2), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (5, 2), (6, 2)),
+    ((6, 4), (5, 4), (5, 5), (4, 5), (3, 5), (2, 5), (2, 6), (1, 6), (0, 6), (0, 5), (0, 4)),
+)
 
 
 def sentinels(turn):
-    return {(turn % SIZE, 2), ((6 - turn) % SIZE, 4)}
+    # Walk each patrol in reverse after reaching its far end.
+    positions = set()
+    for path in PATROLS:
+        last = len(path) - 1
+        step = turn % (2 * last)
+        positions.add(path[min(step, 2 * last - step)])
+    return positions
 
 
 def play():
@@ -2086,10 +2096,15 @@ def play():
                 row.append(symbol)
             print(' '.join(row))
         print(f'Hearts: {hearts} | Runes: {3 - len(runes)}/3 | Moves: {turn}')
-        key = input('W A S D, or Q to quit: ').strip().lower()
+        try:
+            key = input('W A S D, or Q to quit: ').strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print('\nGame closed.')
+            return
         if key == 'q':
             return
         if key not in MOVES:
+            print('Use W A S D to move, or Q to quit.')
             continue
         dx, dy = MOVES[key]
         x, y = player[0] + dx, player[1] + dy
@@ -2098,10 +2113,11 @@ def play():
             continue
         player = (x, y)
         turn += 1
-        if player in sentinels(turn):
+        if player in danger or player in sentinels(turn):
             hearts -= 1
             player = START
-            print('A sentinel hit you. Back to the start!')
+            if hearts:
+                print('A sentinel hit you. Back to the start!')
             continue
         if player in runes:
             runes.remove(player)
@@ -3070,6 +3086,7 @@ if __name__ == '__main__':
 <script id="hub-rune-game">
 (() => {
   const section = document.getElementById('rune-dash');
+  if (!section) return;
   const board = section.querySelector('#runeBoard');
   const message = section.querySelector('#runeMessage');
   const controls = [...section.querySelectorAll('[data-rune-move]')];
@@ -3085,7 +3102,15 @@ if __name__ == '__main__':
     board.appendChild(cell);
     return cell;
   });
-  const sentinels = () => new Set([turn % size + ',2', ((6 - turn) % size + size) % size + ',4']);
+  const patrols = [
+    ['0,2','1,2','1,1','2,1','3,1','4,1','5,1','5,2','6,2'],
+    ['6,4','5,4','5,5','4,5','3,5','2,5','2,6','1,6','0,6','0,5','0,4']
+  ];
+  const sentinels = (at = turn) => new Set(patrols.map(path => {
+    const last = path.length - 1;
+    const step = at % (2 * last);
+    return path[Math.min(step, 2 * last - step)];
+  }));
 
   function draw(note) {
     const danger = sentinels();
@@ -3100,6 +3125,9 @@ if __name__ == '__main__':
     section.querySelector('#runeHearts').textContent = hearts;
     section.querySelector('#runeCount').textContent = (3 - runes.size) + '/3';
     section.querySelector('#runeMoves').textContent = turn;
+    if (ended && controls.includes(document.activeElement)) {
+      section.querySelector('#runeReset').focus({preventScroll:true});
+    }
     controls.forEach(button => {button.disabled = ended;});
     const [x,y] = player.split(',').map(Number);
     message.textContent = note + ' Position: row ' + (y + 1) + ', column ' + (x + 1) + '.';
@@ -3111,7 +3139,7 @@ if __name__ == '__main__':
   }
 
   function move(direction) {
-    if (ended || !directions[direction]) return;
+    if (ended || !Object.hasOwn(directions, direction)) return;
     const [x,y] = player.split(',').map(Number);
     const [dx,dy] = directions[direction];
     const next = (x + dx) + ',' + (y + dy);
@@ -3120,7 +3148,7 @@ if __name__ == '__main__':
     }
     player = next;
     turn++;
-    if (sentinels().has(player)) {
+    if (sentinels(turn - 1).has(player) || sentinels().has(player)) {
       hearts--; player = start; ended = hearts === 0;
       draw(ended ? 'Out of hearts. Restart to try again.' : 'A sentinel hit you. Back to the start!'); return;
     }
@@ -3133,11 +3161,19 @@ if __name__ == '__main__':
   }
 
   board.addEventListener('keydown', event => {
-    const direction = keys[event.key] || keys[event.key.toLowerCase()];
-    if (direction) {event.preventDefault(); if (!event.repeat) move(direction);}
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (Object.hasOwn(keys, key)) {
+      event.preventDefault();
+      if (ended) section.querySelector('#runeReset').focus({preventScroll:true});
+      else if (!event.repeat) move(keys[key]);
+    }
   });
   controls.forEach(button => button.addEventListener('click', () => move(button.dataset.runeMove)));
-  section.querySelector('#runeReset').addEventListener('click', reset);
+  section.querySelector('#runeReset').addEventListener('click', event => {
+    reset();
+    if (event.detail === 0) board.focus({preventScroll:true});
+  });
   section.querySelector('#runeCopy').addEventListener('click', async () => {
     const feedback = section.querySelector('#runeCopyStatus');
     try {await navigator.clipboard.writeText(section.querySelector('#runePython').textContent); feedback.textContent = 'Copied.';}
