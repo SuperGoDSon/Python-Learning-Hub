@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#0d1016" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='1' stop-color='%23a78bfa'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23041120'>Py</text></svg>" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20focusable%3D%22false%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M32%204%2055%2013v19c0%2012-8%2022-23%2029C17%2054%209%2044%209%2032V13Z%22%20fill%3D%22%230b151e%22%20stroke%3D%22%2370c9d1%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22m25%2022-9%208%209%208m14-16%209%208-9%208%22%20fill%3D%22none%22%20stroke%3D%22%23b0efe8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223.5%22%2F%3E%3Cpath%20d%3D%22m33%2017%203%205-3%2018-3%207-3-7%203-18Z%22%20fill%3D%22%237fd3dc%22%2F%3E%3Cpath%20d%3D%22M27%2044h10%22%20stroke%3D%22%23b0efe8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Python-Learning-Hub" />
   <meta property="og:title" content="Python-Learning-Hub — Learn Programming the Professional Way" />
@@ -1527,13 +1528,52 @@ body>main .reveal.is-pending:focus-within{opacity:1;transform:none;transition:no
 @media(max-width:570px){body>.hero::before{background-size:75px 42px}.hero .hero-panel::before{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body>.hero::before,body>.hero::after,.hero .hero-panel::before,.hero-grid> :first-child>*,.hero-grid>.hero-panel,.learning-grid .learning-card,.section-head h2,#faq .faq details[open]> :not(summary){animation:none!important;will-change:auto}body>main :is(.learning-card,.card,.resource,.mini-card,.reveal),body>main .reveal.is-pending{transition:none!important;opacity:1;transform:none!important}}
 </style>
+<style id="hub-brand-motion">
+body>nav .logo{width:clamp(36px,4vw,44px);height:clamp(36px,4vw,44px);background:transparent;border-radius:0;filter:drop-shadow(0 0 8px #7bcde24a);transition:filter .35s,transform .55s var(--flow)}.logo svg{width:100%;height:100%;display:block}.brand:hover .logo{transform:translateY(-2px) rotate(-7deg) scale(1.11);filter:drop-shadow(0 0 13px #7bcde28a)}
+body>nav .brand{font-weight:690;letter-spacing:-.035em}body>nav .nav-inner{gap:.65rem}
+.hub-intro{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .hub-intro{position:fixed;display:grid;z-index:999;inset:0;pointer-events:none;place-content:center;justify-items:center;gap:1.1rem;background:radial-gradient(ellipse at 50% 42%,#1b3d4b 0,#0b1923 33%,#070d13 72%);animation:brand-screen 1.42s var(--flow) both}
+ .hub-intro svg{width:clamp(68px,9vw,98px);height:auto;filter:drop-shadow(0 9px 24px #5bd6dc60);animation:brand-mark 1.05s var(--flow) both}
+ .hub-intro-name{color:#e4f1f3;font-size:clamp(1rem,3vw,1.35rem);letter-spacing:-.036em;font-weight:700;animation:brand-name .65s .12s var(--flow) both}
+ .hub-intro-line{width:70px;height:2px;border-radius:2px;background:#a4e4e2;transform-origin:left center;animation:brand-line .78s .08s var(--flow) both}
+ .hero-grid> :first-child> *{animation-delay:.83s}.hero-grid> :first-child> :nth-child(2){animation-delay:.92s}.hero-grid> :first-child> :nth-child(3){animation-delay:1.01s}.hero-grid> :first-child> :nth-child(4){animation-delay:1.09s}.hero-grid>.hero-panel{animation-delay:1.05s}
+}
+@keyframes brand-screen{0%,59%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes brand-mark{0%{opacity:0;transform:translateY(15px) scale(.78)}60%,100%{opacity:1;transform:none}}
+@keyframes brand-name{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes brand-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body:has(:focus-visible)>.hub-intro{display:none}
+body>main :is(.pg-window,.quiz-card,.code-window){border:1px solid #4e6879;border-radius:clamp(16px,2.2vw,28px);overflow:hidden;box-shadow:0 26px 70px #0008,0 1px 0 #c4e6f228 inset;background:#111c24}
+body>main :is(.pg-challenge,.pg-toolbar,.panel-label){background:#17252f;border-color:#3a505d}
+body>main :is(.pg-window,.quiz-card,.code-window) button{transition:background-color .26s,border-color .26s,box-shadow .35s}
+#playground .pg-window:focus-within{border-color:#84bebd;box-shadow:0 22px 66px #0008,0 0 0 1px #84bebd44}
+body>main>.learning-hub .learning-card{box-shadow:0 12px 35px #0004,inset 0 1px 0 #d4edf218}
+body>main>section .section-head{position:relative;padding-bottom:clamp(.75rem,2vw,1.35rem)}
+body>main>section .section-head::after{content:"";position:absolute;bottom:0;inset-inline:0 auto;width:min(110px,29vw);height:2px;border-radius:3px;background:linear-gradient(90deg,#8ad7da,#6eb4c321);transform-origin:left center}
+.scroll-progress{height:3px}.scroll-progress span{background:linear-gradient(90deg,#75b9d3,#b0eee0);box-shadow:0 0 8px #7bd9e494}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  body>main>section .section-head::after{animation:section-line linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  body>main>section .section-head h2{animation:brand-scroll linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+  body>main :is(.pg-window,.quiz-card,.code-window){animation:app-in linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+  body>main :is(.pg-window,.quiz-card,.code-window):focus-within{animation:none;translate:none}
+ }
+}
+@keyframes section-line{from{transform:scaleX(.08);opacity:.25}to{transform:scaleX(1);opacity:.9}}
+@keyframes brand-scroll{from{opacity:.36;translate:0 38px}to{opacity:1;translate:0 0}}
+@keyframes app-in{from{opacity:.56;translate:0 28px}to{opacity:1;translate:0 0}}
+@media (max-width:480px){body>nav .brand{font-size:.88rem}body>main> :is(#playground,#quiz,#example){padding-inline:.82rem}body>main :is(.pg-window,.quiz-card,.code-window){border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.logo{transition:none!important}.brand:hover .logo{transform:none}.hub-intro{display:none!important}}
+</style>
 </head>
 <body>
+  <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="M32 4 55 13v19c0 12-8 22-23 29C17 54 9 44 9 32V13Z" fill="#0b151e" stroke="#70c9d1" stroke-width="2.5"/><path d="m25 22-9 8 9 8m14-16 9 8-9 8" fill="none" stroke="#b0efe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="m33 17 3 5-3 18-3 7-3-7 3-18Z" fill="#7fd3dc"/><path d="M27 44h10" stroke="#b0efe8" stroke-width="2" stroke-linecap="round"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav aria-label="Main navigation">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><span class="logo" aria-hidden="true">Py</span> Python Learning Hub</a>
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="M32 4 55 13v19c0 12-8 22-23 29C17 54 9 44 9 32V13Z" fill="#0b151e" stroke="#70c9d1" stroke-width="2.5"/><path d="m25 22-9 8 9 8m14-16 9 8-9 8" fill="none" stroke="#b0efe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="m33 17 3 5-3 18-3 7-3-7 3-18Z" fill="#7fd3dc"/><path d="M27 44h10" stroke="#b0efe8" stroke-width="2" stroke-linecap="round"/></svg></span> Python Learning Hub</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="#playground">Playground</a>
