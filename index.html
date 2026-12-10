@@ -7,6 +7,8 @@
   <link rel="canonical" href="https://supergodson.github.io/Python-Learning-Hub/" />
   <meta name="theme-color" content="#0d1016" />
   <meta name="color-scheme" content="dark" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%230b151e%22%2F%3E%3Cpath%20fill%3D%22%2399e4df%22%20d%3D%22M10%209h25c10.7%200%2018.5%207.1%2018.5%2016.5S45.7%2042%2035%2042h-6l-7-8h12.7c6.2%200%2010.3-3.4%2010.3-8.5S40.9%2017%2034.7%2017H18v32l-8%206V9Z%22%2F%3E%3Cpath%20fill%3D%22%23f4fbf9%22%20d%3D%22M36%2046h17v7H30z%22%2F%3E%3C%2Fsvg%3E" />
@@ -1650,8 +1652,8 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
 </style>
 <script id="hub-active-view">
 (() => {
-  const aliases = {top:'home','learning-heading':'home',playground:'playground',challenges:'playground',roadmap:'roadmap',example:'examples',why:'examples',about:'examples',demo:'examples',compare:'examples',projects:'examples',quiz:'quiz','rune-dash':'game',resources:'resources',faq:'resources'};
-  const titles = {home:'Home',playground:'Playground',roadmap:'Roadmap',examples:'Examples',quiz:'Quiz',game:'Rune Dash',resources:'Resources'};
+  const aliases = {top:'home','learning-heading':'home',playground:'playground',challenges:'playground',roadmap:'roadmap',example:'examples',why:'examples',about:'examples',demo:'examples',compare:'examples',projects:'examples',quiz:'quiz','rune-dash':'game',resources:'resources',faq:'resources',privacy:'privacy','site-use':'policies',help:'help'};
+  const titles = {home:'Home',playground:'Playground',roadmap:'Roadmap',examples:'Examples',quiz:'Quiz',game:'Rune Dash',resources:'Resources',privacy:'Privacy',policies:'Site Use',help:'Help'};
   const current = new URL(location.href), requested = current.searchParams.get('page'), id = current.hash.slice(1);
   const valid = Object.prototype.hasOwnProperty.call(titles, requested);
   const view = valid ? requested : (Object.prototype.hasOwnProperty.call(aliases,id) ? aliases[id] : 'home');
@@ -1659,7 +1661,7 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
   if(view !== 'home') document.title = titles[view] + ' | Python Learning Hub';
   document.addEventListener('DOMContentLoaded', () => {
     const root = new URL(location.pathname, location.origin);
-    const primary = {home:'top',playground:'playground',roadmap:'roadmap',examples:'example',quiz:'quiz',game:'rune-dash',resources:'resources'};
+    const primary = {home:'top',playground:'playground',roadmap:'roadmap',examples:'example',quiz:'quiz',game:'rune-dash',resources:'resources',privacy:'privacy',policies:'site-use',help:'help'};
     for(const link of document.querySelectorAll('a[href^="#"]')){
       const target = link.getAttribute('href').slice(1);
       if(!Object.prototype.hasOwnProperty.call(aliases,target)) continue;
@@ -1669,7 +1671,7 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
       if(target !== primary[destination]) url.hash = target;
       link.href = url.href;
       link.classList.remove('active');
-      if(link.closest('.hub-menu-links') && destination === view) link.setAttribute('aria-current','page');
+      if(link.closest('.hub-menu-links,.footer-links') && destination === view && target === primary[destination]) link.setAttribute('aria-current','page');
     }
   });
 })();
@@ -1677,6 +1679,10 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
 <style id="hub-pages-and-previews">
 html[data-hub-view]:not([data-hub-view="home"]) body>.hero,html[data-hub-view]:not([data-hub-view="home"]) .hub-intro,html[data-hub-view]:not([data-hub-view="home"]) main>.learning-hub,html[data-hub-view]:not([data-hub-view="examples"]) main>.cta{display:none!important}
 html[data-hub-view="home"] main>section:not(.learning-hub),html[data-hub-view="playground"] main>section:not(#playground),html[data-hub-view="roadmap"] main>section:not(#roadmap),html[data-hub-view="examples"] main>section:not(:is(#example,#why,#about,#demo,#compare,#projects)),html[data-hub-view="quiz"] main>section:not(#quiz),html[data-hub-view="game"] main>section:not(#rune-dash),html[data-hub-view="resources"] main>section:not(:is(#resources,#faq)){display:none!important}
+html[data-hub-view="privacy"] main>section:not(#privacy),html[data-hub-view="policies"] main>section:not(#site-use),html[data-hub-view="help"] main>section:not(#help){display:none!important}
+main>.hub-info{max-width:780px;margin-inline:auto;padding:clamp(1.15rem,4vw,2.4rem);background:#111c26;border:1px solid #344c57;border-radius:20px}
+.hub-info h1{font-size:clamp(2rem,6vw,3.35rem);line-height:1.08;margin:.38rem 0 .85rem}.hub-info h2{font-size:clamp(1.13rem,3vw,1.45rem);margin:1.35rem 0 .3rem}
+.hub-info p,.hub-info li{line-height:1.65;color:#c6d6df}.hub-info p{max-width:68ch;margin:.25rem 0 .78rem}.hub-info ol{padding-inline-start:1.4rem}.hub-info li{margin-bottom:.65rem}.hub-info a{color:#a7eadf;text-decoration:underline;text-underline-offset:.2em}.hub-info .hub-info-note{font-size:.9rem;color:#abc1cc}.footer-links a[aria-current="page"]{color:#a7eadf;text-decoration:underline;text-underline-offset:.25em}
 html[data-hub-view]:not([data-hub-view="home"]) body>main{min-height:calc(100svh - 205px);padding-block:clamp(.65rem,2vw,1.65rem) 1.2rem}
 html[data-hub-view="examples"] main{display:flex;flex-direction:column}html[data-hub-view="examples"] #example{order:-2}html[data-hub-view="examples"] #demo{order:-1}
 html[data-hub-view] .hub-menu-links a[aria-current="page"]{color:#a7eadf;background:#7ce0d219}
@@ -2475,6 +2481,44 @@ if __name__ == '__main__':
       </div>
     </section>
 
+    <section id="privacy" class="hub-info" aria-labelledby="privacy-title">
+      <span class="kicker">Site information</span>
+      <h1 id="privacy-title">Privacy</h1>
+      <p class="hub-info-note">Updated 10 December 2026 · Applies to the public Python Learning Hub.</p>
+      <h2>What stays in your browser</h2>
+      <p>No account is needed. The site saves your playground drafts, completed challenges, and roadmap checkmarks in this browser. The built-in learning tools don’t upload those records to the Hub. Changes don’t sync across devices or browser profiles.</p>
+      <h2>What outside services receive</h2>
+      <p>GitHub Pages hosts the site. Google Fonts supplies fonts, and jsDelivr supplies Pyodide for the playground. Your browser contacts these services as needed, and they may process request information such as your IP address. External resources and GitHub links are governed by their own privacy policies.</p>
+      <h2>How to remove saved work</h2>
+      <p>Copy anything you want to keep, then clear the site data for this website in your browser settings. This removes local drafts, challenge progress, and roadmap checkmarks. On a shared device, use a private window or clear site data when you finish.</p>
+      <h2>What not to enter</h2>
+      <p>Never put passwords, API keys, student IDs, private records, or payment details into the editor. Run only code you understand. If you write or run code that makes network requests, that code may send information outside your browser.</p>
+    </section>
+
+    <section id="site-use" class="hub-info" aria-labelledby="site-use-title">
+      <span class="kicker">Site information</span>
+      <h1 id="site-use-title">Site Use</h1>
+      <h2>Learn and experiment</h2>
+      <p>The Hub is for learning Python. You can work through examples, try challenges, and play Rune Dash. Examples and quiz explanations are learning aids; check important work separately and keep your own copies.</p>
+      <h2>Respect other people’s data</h2>
+      <p>Use sample data or information you have permission to use. Don’t use the Hub to target other people, accounts, services, or systems, or to share private data or harmful code.</p>
+      <h2>Report a problem safely</h2>
+      <p>For ordinary bugs, use the <a href="https://github.com/SuperGoDSon/Python-Learning-Hub/issues">GitHub issue tracker</a>. Describe the page and what happened, but don’t post private data or sensitive security details in a public issue.</p>
+    </section>
+
+    <section id="help" class="hub-info" aria-labelledby="help-title">
+      <span class="kicker">Instructions</span>
+      <h1 id="help-title">How to use the Hub</h1>
+      <ol>
+        <li><strong><a href="#playground">Run Python:</a></strong> Edit the starter program and choose <strong>Run code</strong>. The first run needs an internet connection to load Python. On a keyboard, use Ctrl+Enter or ⌘+Enter.</li>
+        <li><strong><a href="#challenges">Try a challenge:</a></strong> Choose one from the workspace menu, read the prompt, then run the tests. Use the hint if you’re stuck.</li>
+        <li><strong><a href="#roadmap">Track what you’ve learned:</a></strong> Check off roadmap milestones. Try the <a href="#quiz">quiz</a> for feedback and browse <a href="#example">examples</a> if you want to review a topic.</li>
+        <li><strong><a href="#rune-dash">Play Rune Dash:</a></strong> Focus the board and use arrow keys or W A S D, or use the on-screen buttons. Collect three runes and reach the gate. Open <strong>Review the Python version</strong> to see the matching code.</li>
+      </ol>
+      <h2>If something doesn’t work</h2>
+      <p>Make sure you’re online, reload the page, and try a short starter program. Copy drafts before clearing browser data. See <a href="#privacy">Privacy</a> for details on what is saved.</p>
+    </section>
+
     <div class="cta reveal">
       <div>
         <h3>Start small. Stay curious. Keep building.</h3>
@@ -2487,7 +2531,10 @@ if __name__ == '__main__':
   <footer>
     <div class="container footer-inner">
       <span>© <span id="year">2026</span> Python-Learning-Hub • Built to inspire new programmers</span>
-      <div class="footer-links">
+      <div class="footer-links" aria-label="Footer links">
+        <a href="#help">Help</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#site-use">Site Use</a>
         <a href="#why">Why Python</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#resources">Resources</a>
