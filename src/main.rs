@@ -19,8 +19,6 @@ const INDEX_HTML: &str = include_str!("../index.html");
 const HUB_CSS: &str = include_str!("../assets/hub.css");
 const PLAYGROUND_JS: &str = include_str!("../assets/playground.js");
 const PYTHON_WORKER_JS: &str = include_str!("../assets/python-worker.js");
-const CREATOR_IMAGE: &[u8] = include_bytes!("../assets/creator.jpg");
-const CREATOR_IMAGE_SM: &[u8] = include_bytes!("../assets/creator-sm.jpg");
 
 #[tokio::main]
 async fn main() {
@@ -38,8 +36,8 @@ async fn main() {
         .route("/assets/hub.css", get(hub_css))
         .route("/assets/playground.js", get(playground_js))
         .route("/assets/python-worker.js", get(python_worker_js))
-        .route("/assets/creator.jpg", get(creator_image))
-        .route("/assets/creator-sm.jpg", get(creator_image_sm))
+
+
         .route("/api/health", get(api::health))
         .route("/api/leaderboard", get(api::leaderboard))
         .route("/api/quiz-attempts", post(api::submit_quiz))
@@ -85,14 +83,6 @@ async fn python_worker_js() -> Response {
 
 fn script(source: &'static str) -> Response {
     ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8")], source).into_response()
-}
-
-async fn creator_image(headers: HeaderMap) -> Response {
-    serve_asset(&headers, CREATOR_IMAGE, "image/jpeg")
-}
-
-async fn creator_image_sm(headers: HeaderMap) -> Response {
-    serve_asset(&headers, CREATOR_IMAGE_SM, "image/jpeg")
 }
 
 /// Serve embedded bytes with basic HTTP Range support.
