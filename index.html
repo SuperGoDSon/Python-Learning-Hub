@@ -1566,6 +1566,17 @@ body>main>section .section-head::after{content:"";position:absolute;bottom:0;ins
 @media (max-width:480px){body>nav .brand{font-size:.88rem}body>main> :is(#playground,#quiz,#example){padding-inline:.82rem}body>main :is(.pg-window,.quiz-card,.code-window){border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.logo{transition:none!important}.brand:hover .logo{transform:none}.hub-intro{display:none!important}}
 </style>
+<style id="hub-rune-arcade">
+#rune-dash .rune-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(1rem,4vw,4rem);align-items:start;padding:clamp(1rem,4vw,3.5rem);border:1px solid #3d5c68;border-radius:clamp(18px,3vw,32px);background:radial-gradient(ellipse at 0 0,#203947,transparent 65%),#0c161f;box-shadow:0 24px 74px #0007}
+.rune-console{min-width:0}.rune-hud{display:flex;justify-content:space-between;gap:.4rem;margin-bottom:.8rem;padding:.65rem .8rem;border-radius:14px;background:#142631;font:.68rem ui-monospace,monospace;color:#a4bfcb;letter-spacing:.09em}.rune-hud b{color:#d4f9f3;margin-left:.25rem;font-size:.9rem}
+.rune-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:510px;margin-inline:auto;padding:5px;border:1px solid #335161;border-radius:14px;background:#0a141d;outline-offset:4px}.rune-cell{display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:5px;background:#162733;color:#bddce5;font-size:clamp(.78rem,3vw,1.65rem);line-height:1}.rune-cell.wall{background:repeating-linear-gradient(135deg,#1e2b35 0 4px,#15202a 4px 8px)}
+.rune-cell.gem,.rune-l-gem{color:#aaf3db}.rune-cell.gem{background:#183c39;text-shadow:0 0 12px #60edc2;animation:rune-pulse 2s ease-in-out infinite alternate}.rune-cell.threat,.rune-l-threat{color:#ffa987}.rune-cell.threat{background:#4b2830;box-shadow:inset 0 0 12px #ee757e3f}.rune-cell.player,.rune-l-you{color:#c9fbff}.rune-cell.player{background:#286271;box-shadow:inset 0 0 0 1px #75dbe6;animation:rune-step .22s ease-out both}.rune-cell.exit,.rune-l-gate{color:#c7bdf7}.rune-cell.exit{border:1px solid #8268bd}.rune-cell.unlocked{background:#3c2d66;box-shadow:0 0 10px #bc9afa80}
+@keyframes rune-pulse{to{filter:brightness(1.32)}}@keyframes rune-step{from{scale:.82}to{scale:1}}
+.rune-message{min-height:2.9em;font-size:.92rem;color:#c3d7df;margin:.75rem 0}.rune-controls{display:flex;gap:.4rem;flex-wrap:wrap}.rune-controls button,.rune-code button{min-height:44px;min-width:44px;padding:.45rem .8rem;border:1px solid #50737e;border-radius:12px;background:#172d39;color:#ddf3f5;font:inherit;cursor:pointer}.rune-controls button:hover,.rune-code button:hover{background:#254756}.rune-controls button:disabled{opacity:.45;cursor:not-allowed}
+.rune-guide{min-width:0}.rune-guide h3{font-size:clamp(1.35rem,2vw,1.9rem);letter-spacing:-.04em}.rune-guide p{color:#bacbd4;margin:.55rem 0}.rune-legend{list-style:none;display:flex;gap:.7rem 1.15rem;flex-wrap:wrap;margin:1.1rem 0;padding:0;color:#b9cbd4;font-size:.9rem}.rune-legend b{font-size:1.1em;margin-right:.15rem}.rune-code{padding:.75rem;border:1px solid #3d5464;border-radius:14px;background:#111f2b}.rune-code summary{cursor:pointer;color:#e0f4f5;font-weight:700;min-height:28px}.rune-code pre{max-height:21rem;overflow:auto;padding:.8rem;margin-top:.7rem;background:#0a151e;border-radius:10px;color:#cae8ed;font-size:.78rem}.rune-code #runeCopyStatus{margin-left:.55rem;font-size:.82rem}
+@media(max-width:770px){#rune-dash .rune-shell{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rune-cell.gem,.rune-cell.player{animation:none}}
+</style>
 </head>
 <body>
   <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path d="M32 4 55 13v19c0 12-8 22-23 29C17 54 9 44 9 32V13Z" fill="#0b151e" stroke="#70c9d1" stroke-width="2.5"/><path d="m25 22-9 8 9 8m14-16 9 8-9 8" fill="none" stroke="#b0efe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/><path d="m33 17 3 5-3 18-3 7-3-7 3-18Z" fill="#7fd3dc"/><path d="M27 44h10" stroke="#b0efe8" stroke-width="2" stroke-linecap="round"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
@@ -1580,6 +1591,7 @@ body>main>section .section-head::after{content:"";position:absolute;bottom:0;ins
         <a href="#roadmap">Roadmap</a>
         <a href="#example">Examples</a>
         <a href="#quiz">Quiz</a>
+        <a href="#rune-dash">Game</a>
         <a href="#resources">Resources</a>
         <a class="nav-cta" href="https://github.com/SuperGoDSon/Python-Learning-Hub" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -1919,6 +1931,80 @@ tasks = [
             <span class="filename">python3 demo.py</span>
           </div>
           <div class="term-body" id="termOut"><span class="prompt">$</span> Waiting for you to press Run…</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rune-dash" aria-labelledby="rune-title">
+      <div class="section-head reveal"><span class="kicker">Mini arcade</span><h2 id="rune-title">Rune Dash</h2><p>Collect all three runes, dodge the sentinels, and get to the gate. The sentinels take one step every time you move.</p></div>
+      <div class="rune-shell">
+        <div class="rune-console">
+          <div class="rune-hud" aria-label="Game status"><span>HEARTS <b id="runeHearts">3</b></span><span>RUNES <b id="runeCount">0/3</b></span><span>MOVES <b id="runeMoves">0</b></span></div>
+          <div id="runeBoard" class="rune-board" tabindex="0" role="group" aria-label="Rune Dash board. Use arrow keys or W A S D." aria-describedby="runeMessage"></div>
+          <p class="rune-message" id="runeMessage" aria-live="polite">Start near the bottom. The exit is at the top right.</p>
+          <div class="rune-controls" aria-label="Game controls"><button type="button" data-rune-move="left" aria-label="Move left">←</button><button type="button" data-rune-move="up" aria-label="Move up">↑</button><button type="button" data-rune-move="down" aria-label="Move down">↓</button><button type="button" data-rune-move="right" aria-label="Move right">→</button><button type="button" id="runeReset">Restart</button></div>
+        </div>
+        <div class="rune-guide"><h3>How to play</h3><p>Use the arrow keys, W A S D, or the buttons. A sentinel costs a heart and sends you back to the start. You keep the runes you’ve collected.</p>
+          <ul class="rune-legend"><li><b class="rune-l-you">▲</b> You</li><li><b class="rune-l-gem">◆</b> Rune</li><li><b class="rune-l-threat">×</b> Sentinel</li><li><b class="rune-l-gate">◎</b> Exit</li></ul>
+          <details class="rune-code"><summary>Review the Python version</summary><p>Same rules, in a terminal. Save as <code>rune_dash.py</code> and run <code>python rune_dash.py</code> (or <code>python3 rune_dash.py</code>).</p><button type="button" id="runeCopy">Copy Python code</button><span id="runeCopyStatus" aria-live="polite"></span><pre><code id="runePython"># Rune Dash | Python 3, no extra packages
+# @ = you, * = rune, ! = sentinel, # = wall, E = exit
+SIZE = 7
+START, EXIT = (3, 6), (6, 0)
+WALLS = {(2, 2), (4, 2), (2, 4), (4, 4), (3, 3)}
+RUNES = {(1, 5), (5, 3), (3, 0)}
+MOVES = {'w': (0, -1), 'a': (-1, 0), 's': (0, 1), 'd': (1, 0)}
+
+
+def sentinels(turn):
+    return {(turn % SIZE, 2), ((6 - turn) % SIZE, 4)}
+
+
+def play():
+    player, turn, hearts = START, 0, 3
+    runes = RUNES.copy()
+    print('Collect all three runes, then reach E. Move with W A S D.')
+    while hearts:
+        danger = sentinels(turn)
+        for y in range(SIZE):
+            row = []
+            for x in range(SIZE):
+                p = (x, y)
+                symbol = ('@' if p == player else '!' if p in danger else
+                          '#' if p in WALLS else '*' if p in runes else
+                          'E' if p == EXIT else '.')
+                row.append(symbol)
+            print(' '.join(row))
+        print(f'Hearts: {hearts} | Runes: {3 - len(runes)}/3 | Moves: {turn}')
+        key = input('W A S D, or Q to quit: ').strip().lower()
+        if key == 'q':
+            return
+        if key not in MOVES:
+            continue
+        dx, dy = MOVES[key]
+        x, y = player[0] + dx, player[1] + dy
+        if not (0 &lt;= x &lt; SIZE and 0 &lt;= y &lt; SIZE) or (x, y) in WALLS:
+            print('Blocked. Try another direction.')
+            continue
+        player = (x, y)
+        turn += 1
+        if player in sentinels(turn):
+            hearts -= 1
+            player = START
+            print('A sentinel hit you. Back to the start!')
+            continue
+        if player in runes:
+            runes.remove(player)
+            print('Rune collected!')
+        if player == EXIT:
+            if not runes:
+                print(f'You escaped in {turn} moves!')
+                return
+            print('The exit needs all three runes.')
+    print('Out of hearts. Try again!')
+
+
+if __name__ == '__main__':
+    play()</code></pre></details>
         </div>
       </div>
     </section>
@@ -2871,5 +2957,84 @@ tasks = [
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   </script>
   <script src="assets/playground.js" defer></script>
+<script id="hub-rune-game">
+(() => {
+  const section = document.getElementById('rune-dash');
+  const board = section.querySelector('#runeBoard');
+  const message = section.querySelector('#runeMessage');
+  const controls = [...section.querySelectorAll('[data-rune-move]')];
+  const size = 7, start = '3,6', exit = '6,0';
+  const walls = new Set(['2,2', '4,2', '2,4', '4,4', '3,3']);
+  const runePositions = ['1,5', '5,3', '3,0'];
+  const directions = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]};
+  const keys = {ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'};
+  let player, turn, hearts, runes, ended;
+  const cells = Array.from({length:size * size}, () => {
+    const cell = document.createElement('span');
+    cell.setAttribute('aria-hidden', 'true');
+    board.appendChild(cell);
+    return cell;
+  });
+  const sentinels = () => new Set([turn % size + ',2', ((6 - turn) % size + size) % size + ',4']);
+
+  function draw(note) {
+    const danger = sentinels();
+    const marks = {player:'▲', threat:'×', gem:'◆', exit:'◎', wall:'', empty:''};
+    cells.forEach((cell, index) => {
+      const pos = (index % size) + ',' + Math.floor(index / size);
+      const kind = pos === player ? 'player' : danger.has(pos) ? 'threat' :
+        walls.has(pos) ? 'wall' : runes.has(pos) ? 'gem' : pos === exit ? 'exit' : 'empty';
+      cell.className = 'rune-cell ' + kind + (kind === 'exit' && runes.size === 0 ? ' unlocked' : '');
+      cell.textContent = marks[kind];
+    });
+    section.querySelector('#runeHearts').textContent = hearts;
+    section.querySelector('#runeCount').textContent = (3 - runes.size) + '/3';
+    section.querySelector('#runeMoves').textContent = turn;
+    controls.forEach(button => {button.disabled = ended;});
+    const [x,y] = player.split(',').map(Number);
+    message.textContent = note + ' Position: row ' + (y + 1) + ', column ' + (x + 1) + '.';
+  }
+
+  function reset() {
+    player = start; turn = 0; hearts = 3; runes = new Set(runePositions); ended = false;
+    draw('Collect three runes, then reach the gate at the top right.');
+  }
+
+  function move(direction) {
+    if (ended || !directions[direction]) return;
+    const [x,y] = player.split(',').map(Number);
+    const [dx,dy] = directions[direction];
+    const next = (x + dx) + ',' + (y + dy);
+    if (x + dx < 0 || x + dx >= size || y + dy < 0 || y + dy >= size || walls.has(next)) {
+      draw('Blocked. Try another direction.'); return;
+    }
+    player = next;
+    turn++;
+    if (sentinels().has(player)) {
+      hearts--; player = start; ended = hearts === 0;
+      draw(ended ? 'Out of hearts. Restart to try again.' : 'A sentinel hit you. Back to the start!'); return;
+    }
+    const collected = runes.delete(player);
+    if (player === exit && !runes.size) {
+      ended = true; draw('You escaped in ' + turn + ' moves!'); return;
+    }
+    draw(player === exit ? 'The gate needs all three runes.' : collected ?
+      (runes.size ? 'Rune collected!' : 'All runes collected. Get to the gate!') : 'Keep moving.');
+  }
+
+  board.addEventListener('keydown', event => {
+    const direction = keys[event.key] || keys[event.key.toLowerCase()];
+    if (direction) {event.preventDefault(); if (!event.repeat) move(direction);}
+  });
+  controls.forEach(button => button.addEventListener('click', () => move(button.dataset.runeMove)));
+  section.querySelector('#runeReset').addEventListener('click', reset);
+  section.querySelector('#runeCopy').addEventListener('click', async () => {
+    const feedback = section.querySelector('#runeCopyStatus');
+    try {await navigator.clipboard.writeText(section.querySelector('#runePython').textContent); feedback.textContent = 'Copied.';}
+    catch {feedback.textContent = 'Select the code below to copy it.';}
+  });
+  reset();
+})();
+</script>
 </body>
 </html>
