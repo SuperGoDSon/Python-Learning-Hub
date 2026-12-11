@@ -1461,9 +1461,235 @@
     }
   </style>
   <!-- BEGIN LEARNER NOTE: 🎨 SHARED STYLESHEET
-       This loads more CSS from the assets folder. A relative path like assets/hub.css starts from this website’s folder.
+       Shared styles are embedded below so this page can also open directly from your computer.
        END LEARNER NOTE -->
-  <link rel="stylesheet" href="assets/hub.css" />
+  <style id="hub-shared-styles">
+:root {
+  --bg: #0d1016;
+  --bg-2: #0d1016;
+  --surface: #151a23;
+  --surface-solid: #151a23;
+  --text: #f4f5fa;
+  --muted: #aab3c5;
+  --accent: #b8f58f;
+  --accent-2: #c3b4ff;
+  --accent-3: #a2e4bf;
+  --border: #2a3241;
+  --border-strong: #414a5c;
+  --shadow: 0 24px 65px #05070b80;
+  --radius: 16px;
+  --max: 1200px;
+}
+
+body {
+  background: var(--bg);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+.container { width: min(var(--max), calc(100% - clamp(2rem, 9vw, 8rem))); }
+nav, nav.scrolled { background: #0d1016f5; border-color: var(--border); box-shadow: none; }
+.nav-inner { min-height: 72px; }
+.brand { letter-spacing: -.025em; font-size: 1.06rem; }
+.logo { width: 35px; height: 35px; border-radius: 9px; background: var(--accent); box-shadow: none; color: #182318; font-family: ui-monospace, monospace; }
+.nav-links { gap: clamp(.8rem, 2vw, 1.8rem); }
+.nav-links a { display: flex; align-items: center; min-height: 44px; }
+.nav-links a:not(.nav-cta)::after { bottom: 2px; background: var(--accent); }
+.nav-cta { padding-inline: 1rem; }
+.nav-toggle { min-width: 44px; min-height: 44px; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3.25rem, 8vw, 7.5rem) 0 clamp(3.25rem, 7vw, 6.5rem);
+  background: radial-gradient(ellipse at 81% 46%, #24243a 0%, transparent 51%);
+  border-bottom: 1px solid var(--border);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(#74728d44 1px, transparent 1px) 0 0 / 21px 21px;
+  mask-image: radial-gradient(ellipse at 82% 48%, #000 0%, transparent 66%);
+  pointer-events: none;
+}
+.hero-grid { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+.eyebrow {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  border-radius: 0;
+  padding: 0;
+  font: 600 .85rem/1.5 ui-monospace, monospace;
+}
+.eyebrow span { font-weight: 800; font-size: 1rem; }
+.hero h1 {
+  font-size: clamp(2.85rem, 5.55vw, 5.15rem);
+  line-height: 1.02;
+  letter-spacing: -.07em;
+  font-weight: 780;
+  margin-bottom: 1.25rem;
+}
+.hero-accent { color: var(--accent); }
+.lead { max-width: 36ch; font-size: clamp(1rem, 1.5vw, 1.16rem); }
+.btn {
+  min-height: 44px;
+  border-radius: 9px;
+  font-family: inherit;
+  box-shadow: none;
+}
+.btn-primary { background: var(--accent); color: #152014; }
+.btn-primary:hover { background: #cbffab; box-shadow: none; }
+.btn-primary::after { display: none; }
+.btn-secondary { border-color: var(--border-strong); }
+.btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+.hero-panel {
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+  background: #11151e;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 26px 64px #070810b3;
+}
+.hero-panel::before { display: none; }
+.panel-label {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .65rem;
+  padding: .85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: #1a1e29;
+  font: .8rem/1.5 ui-monospace, monospace;
+}
+.window-dots { display: flex; gap: .33rem; }
+.window-dots span { width: .5rem; height: .5rem; border-radius: 50%; background: #626b7c; }
+.window-dots span:first-child { background: #fa909b; }
+.window-dots span:nth-child(2) { background: #f2c788; }
+.window-dots span:nth-child(3) { background: #a7db9d; }
+.hero-language, .hero-output-label { font: 650 .72rem/1.6 ui-monospace, monospace; letter-spacing: .08em; }
+.hero-language { justify-self: end; color: var(--accent-2); }
+.hero .mini-code { padding: 1.3rem 1.15rem; margin: 0; border: 0; border-radius: 0; background: transparent; font-size: clamp(.77rem, 1.05vw, .94rem); line-height: 1.85; overflow: auto; white-space: pre; }
+.hero .mini-code .cm { color: #9ba7bc; }
+.hero .mini-code .str { color: #b8f58f; }
+.hero .mini-code .kw { color: #c3b4ff; }
+.hero .mini-code .fn { color: #a2cbff; }
+.hero-output { padding: .8rem 1.15rem 1.05rem; border-top: 1px solid var(--border); background: #0c1017; }
+.hero-output-label { color: var(--muted); }
+.hero-output pre { margin-top: .35rem; color: var(--accent); font-size: .83rem; line-height: 1.7; }
+
+main > section { padding-block: clamp(2.5rem, 6vw, 4.75rem); border-bottom: 1px solid var(--border); }
+section[id], #challenges { scroll-margin-top: 1rem; }
+.section-head { margin-bottom: 1.4rem; }
+.section-head h2 { font-size: clamp(1.75rem, 3.5vw, 2.65rem); letter-spacing: -.055em; line-height: 1.12; }
+.section-head p { margin-top: .5rem; }
+.kicker { color: var(--accent); }
+.learning-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.learning-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: .3rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease;
+}
+.learning-card:hover, .learning-card:focus-visible { border-color: var(--accent); background: #1a2228; }
+.learning-card h3 { font-size: 1.12rem; letter-spacing: -.02em; }
+.learning-card p { color: var(--muted); }
+.learning-icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  aspect-ratio: 1;
+  margin-bottom: .55rem;
+  border-radius: 9px;
+  color: var(--accent);
+  background: #283746;
+  font: 700 1.15rem ui-monospace, monospace;
+}
+.learning-card:nth-child(2) .learning-icon { background: #302943; color: var(--accent-2); }
+.learning-card:nth-child(3) .learning-icon { background: #3a2d2d; color: #ffbe9d; }
+.learning-meta { font: .81rem/1.5 ui-monospace, monospace; color: var(--accent); margin-top: .9rem; }
+.card, .panel, .quiz-card, .pg-window, .code-window { border-color: var(--border); box-shadow: none; }
+.card, .panel, .quiz-card { background: var(--surface); }
+
+.pg-challenge { display: flex; align-items: flex-start; gap: 1.25rem; background: #191f2b; padding: 1rem; border-bottom: 1px solid var(--border); }
+.pg-select { flex: 0 1 18rem; min-width: 0; }
+.pg-select label, .pg-input label { display: block; color: var(--muted); margin-bottom: .35rem; font-size: .9rem; }
+.pg-select select, .pg-input textarea {
+  min-height: 44px;
+  width: 100%;
+  padding: .5rem .7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #0e131c;
+  color: var(--text);
+  font: inherit;
+}
+.pg-task { flex: 1 1 20rem; min-width: 0; color: var(--text); }
+.pg-task strong { color: var(--accent-2); margin-right: .3rem; }
+.pg-task p { overflow-wrap: anywhere; }
+.pg-task details p { color: var(--muted); }
+.pg-task summary, .pg-input summary { color: var(--accent); min-height: 44px; align-content: center; cursor: pointer; }
+.pg-top { padding: .65rem 1rem; }
+.pg-top .filename { margin: 0; }
+.pg-status { font-size: .75rem; white-space: normal; }
+.pg-actions { gap: .55rem; }
+.pg-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.pg-pane { min-width: 0; background: #0e131c; }
+.pg-pane + .pg-pane { border-left: 1px solid var(--border); }
+.pg-pane-head {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-inline: 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #171d27;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.pg-editor { border: 0; display: block; min-height: 19rem; background: transparent; }
+.pg-editor:focus-visible { outline-offset: -3px; }
+.pg-out { min-height: 11rem; max-height: 23rem; background: transparent; }
+.pg-out .pg-res { color: var(--accent); }
+.pg-clear { min-height: 44px; border: 0; background: transparent; color: var(--accent); font: inherit; cursor: pointer; }
+.pg-input { padding: 0 1rem; border-top: 1px solid var(--border); }
+.pg-input textarea { display: block; margin-bottom: 1rem; resize: vertical; }
+.pg-note { font-size: .88rem; }
+kbd { color: var(--text); font-size: .86em; border: 1px solid var(--border-strong); border-radius: 4px; padding: .1em .35em; }
+
+@media (max-width: 1040px) {
+  .nav-links { background: var(--surface); }
+}
+@media (max-width: 850px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero-panel { max-width: 40rem; }
+  .pg-grid { grid-template-columns: minmax(0, 1fr); }
+  .pg-pane + .pg-pane { border-left: 0; border-top: 1px solid var(--border); }
+  .pg-editor { min-height: 15rem; }
+}
+@media (max-width: 620px) {
+  .learning-grid { grid-template-columns: 1fr; }
+  .hero-actions .btn { padding-inline: .82rem; font-size: .9rem; }
+  .hero .mini-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pg-challenge { flex-direction: column; gap: .75rem; }
+  .pg-select, .pg-task { flex: auto; width: 100%; }
+  .pg-actions { margin-left: 0; width: 100%; }
+  .pg-out { min-height: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-card { transition: none; }
+}
+</style>
 <style id="hub-editorial-design">
 :root{--paper:#f3f3f0;--ink:#101211;--quiet:#505750;--line:#d8dcd6;--leaf:#c0f393;--flow:cubic-bezier(.22,1,.36,1);--max:1260px}
 body{background:var(--paper)} html{scroll-padding-top:6rem}
@@ -1599,6 +1825,7 @@ body>main>section .section-head::after{content:"";position:absolute;bottom:0;ins
 .rune-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:510px;margin-inline:auto;padding:5px;border:1px solid #335161;border-radius:14px;background:#0a141d;outline-offset:4px}.rune-cell{display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:5px;background:#162733;color:#bddce5;font-size:clamp(.78rem,3vw,1.65rem);line-height:1}.rune-cell.wall{background:repeating-linear-gradient(135deg,#1e2b35 0 4px,#15202a 4px 8px)}
 .rune-cell.gem,.rune-l-gem{color:#aaf3db}.rune-cell.gem{background:#183c39;text-shadow:0 0 12px #60edc2;animation:rune-pulse 2s ease-in-out infinite alternate}.rune-cell.threat,.rune-l-threat{color:#ffa987}.rune-cell.threat{background:#4b2830;box-shadow:inset 0 0 12px #ee757e3f}.rune-cell.player,.rune-l-you{color:#c9fbff}.rune-cell.player{background:#286271;box-shadow:inset 0 0 0 1px #75dbe6;animation:rune-step .22s ease-out both}.rune-cell.exit,.rune-l-gate{color:#c7bdf7}.rune-cell.exit{border:1px solid #8268bd}.rune-cell.unlocked{background:#3c2d66;box-shadow:0 0 10px #bc9afa80}
 @keyframes rune-pulse{to{filter:brightness(1.32)}}@keyframes rune-step{from{scale:.82}to{scale:1}}
+.rune-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .rune-message{min-height:2.9em;font-size:.92rem;color:#c3d7df;margin:.75rem 0}.rune-controls{display:flex;gap:.4rem;flex-wrap:wrap}.rune-controls button,.rune-code button{min-height:44px;min-width:44px;padding:.45rem .8rem;border:1px solid #50737e;border-radius:12px;background:#172d39;color:#ddf3f5;font:inherit;cursor:pointer}.rune-controls button:hover,.rune-code button:hover{background:#254756}.rune-controls button:disabled{opacity:.45;cursor:not-allowed}
 .rune-guide{min-width:0}.rune-guide h3{font-size:clamp(1.35rem,2vw,1.9rem);letter-spacing:-.04em}.rune-guide p{color:#bacbd4;margin:.55rem 0}.rune-legend{list-style:none;display:flex;gap:.7rem 1.15rem;flex-wrap:wrap;margin:1.1rem 0;padding:0;color:#b9cbd4;font-size:.9rem}.rune-legend b{font-size:1.1em;margin-right:.15rem}.rune-code{padding:.75rem;border:1px solid #3d5464;border-radius:14px;background:#111f2b}.rune-code summary{cursor:pointer;color:#e0f4f5;font-weight:700;min-height:28px}.rune-code pre{max-height:21rem;overflow:auto;padding:.8rem;margin-top:.7rem;background:#0a151e;border-radius:10px;color:#cae8ed;font-size:.78rem}.rune-code #runeCopyStatus{margin-left:.55rem;font-size:.82rem}
 @media(max-width:770px){#rune-dash .rune-shell{grid-template-columns:minmax(0,1fr)}}
@@ -1845,14 +2072,14 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
           <div class="lc-content"><h3>Solve coding challenges</h3><p>Practice with hints and test cases.</p><span class="learning-meta" id="hubChallenges">0 of 4 challenges solved</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
         </a>
         <a class="learning-card hub-destination" href="#quiz">
-          <div class="lc-preview lc-quiz" aria-hidden="true"><span class="lc-label">01  /  QUICK CHECK</span><div class="lc-challenge">Which keyword defines a function in Python?</div><div class="lc-options"><code>func</code><code>def</code><code>function</code><code>lambda</code></div></div>
+          <div class="lc-preview lc-quiz" aria-hidden="true"><span class="lc-label">01  /  QUICK CHECK</span><div class="lc-challenge">Which keyword starts a named function definition in Python?</div><div class="lc-options"><code>func</code><code>def</code><code>function</code><code>lambda</code></div></div>
           <div class="lc-content"><h3>Take the Python quiz</h3><p>Check your understanding as you go.</p><span class="learning-meta">8 questions</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
         </a>
       </div>
     </section>
 
     <!-- BEGIN LEARNER NOTE: 🐍 PYTHON PLAYGROUND
-         The workspace selector, editor, buttons, and output area are HTML. IDs let assets/playground.js connect them to the Python worker.
+         The workspace selector, editor, buttons, and output area are HTML. IDs let the playground-controls script connect them to the Python worker.
          END LEARNER NOTE -->
     <section id="playground">
       <div class="section-head">
@@ -1881,7 +2108,7 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
           <span class="pg-status" id="pgStatus" role="status">Python loads on Run</span>
           <div class="pg-actions">
             <!-- BEGIN CODE EXAMPLE: ▶️ A BUTTON DOES SOMETHING HERE
-                 This button has no destination. The id pgRun gives assets/playground.js a reliable way to find the button, listen for a click, and execute the code in the editor.
+                 This button has no destination. The id pgRun gives the playground-controls script a reliable way to find the button, listen for a click, and execute the code in the editor.
                  END CODE EXAMPLE -->
             <button class="btn btn-primary" id="pgRun" type="button">Run code</button>
             <button class="btn btn-secondary" id="pgCheck" type="button" hidden>Check solution</button>
@@ -2032,19 +2259,19 @@ for step, skill in enumerate(skills, start=1):
 <span class="kw">name</span> = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)
 <span class="fn">print</span>(<span class="str">f"Hello, {name}!"</span>)
 
-<span class="cm"># Output</span>
-<span class="num2">Hello, Sam!</span></code></pre>
+<span class="cm"># Output after entering Sam
+# Hello, Sam!</span></code></pre>
 
           <pre class="code" id="tab-loop"><code><span class="cm"># Repeat an action over a range of values</span>
 <span class="kw">for</span> step <span class="kw">in</span> <span class="fn">range</span>(<span class="num2">1</span>, <span class="num2">6</span>):
     <span class="fn">print</span>(<span class="str">f"Practice step {step} ✅"</span>)
 
-<span class="cm"># Output</span>
-<span class="num2">Practice step 1 ✅
-Practice step 2 ✅
-Practice step 3 ✅
-Practice step 4 ✅
-Practice step 5 ✅</span></code></pre>
+<span class="cm"># Output
+# Practice step 1 ✅
+# Practice step 2 ✅
+# Practice step 3 ✅
+# Practice step 4 ✅
+# Practice step 5 ✅</span></code></pre>
 
           <pre class="code" id="tab-function"><code><span class="cm"># Wrap reusable logic in a function</span>
 <span class="kw">def</span> <span class="fn">welcome</span>(name):
@@ -2052,8 +2279,8 @@ Practice step 5 ✅</span></code></pre>
 
 <span class="fn">print</span>(<span class="fn">welcome</span>(<span class="str">"Alex"</span>))
 
-<span class="cm"># Output</span>
-<span class="num2">Welcome, Alex! You are learning Python.</span></code></pre>
+<span class="cm"># Output
+# Welcome, Alex! You are learning Python.</span></code></pre>
 
           <pre class="code" id="tab-list"><code><span class="cm"># Iterate over a collection of values</span>
 <span class="kw">topics</span> = [<span class="str">"variables"</span>, <span class="str">"loops"</span>, <span class="str">"functions"</span>]
@@ -2061,10 +2288,10 @@ Practice step 5 ✅</span></code></pre>
 <span class="kw">for</span> topic <span class="kw">in</span> topics:
     <span class="fn">print</span>(<span class="str">f"I am learning {topic} 🐍"</span>)
 
-<span class="cm"># Output</span>
-<span class="num2">I am learning variables 🐍
-I am learning loops 🐍
-I am learning functions 🐍</span></code></pre>
+<span class="cm"># Output
+# I am learning variables 🐍
+# I am learning loops 🐍
+# I am learning functions 🐍</span></code></pre>
 
           <pre class="code" id="tab-fizzbuzz"><code><span class="cm"># FizzBuzz — map multiples of 3 and 5 to Fizz and Buzz</span>
 <span class="kw">for</span> number <span class="kw">in</span> <span class="fn">range</span>(<span class="num2">1</span>, <span class="num2">101</span>):
@@ -2077,18 +2304,22 @@ I am learning functions 🐍</span></code></pre>
     <span class="kw">else</span>:
         <span class="fn">print</span>(number)
 
-<span class="cm"># Output</span>
-<span class="num2">1
-2
-Fizz
-Buzz
-5
-Fizz
-10
-11
-12
-99
-FizzBuzz</span></code></pre>
+<span class="cm"># First 15 lines of output
+# 1
+# 2
+# Fizz
+# 4
+# Buzz
+# Fizz
+# 7
+# 8
+# Fizz
+# Buzz
+# 11
+# Fizz
+# 13
+# 14
+# FizzBuzz</span></code></pre>
 
           <pre class="code" id="tab-objects"><code><span class="cm"># Object-oriented style: bundle state and behaviour</span>
 <span class="kw">class</span> <span class="fn">Task</span>:
@@ -2159,12 +2390,13 @@ tasks = [
           <!-- BEGIN CODE EXAMPLE: 🎮 AN EMPTY BOARD ON PURPOSE
                This div is a container, not the whole board. JavaScript creates 49 cells inside it. tabindex="0" lets a keyboard user focus the board before using the arrow keys.
                END CODE EXAMPLE -->
-          <div id="runeBoard" class="rune-board" tabindex="0" role="group" aria-label="Rune Dash board. Use arrow keys or W A S D." aria-describedby="runeMessage"></div>
-          <p class="rune-message" id="runeMessage" aria-live="polite">Start near the bottom. The exit is at the top right.</p>
+          <div id="runeBoard" class="rune-board" tabindex="0" role="group" aria-label="Rune Dash board. Use arrow keys or W A S D." aria-describedby="runeMessage runeBoardSummary"></div>
+          <p class="rune-message" aria-live="polite" aria-atomic="true"><span id="runeMessage">Start near the bottom. The exit is at the top right.</span><span id="runeNearby" class="rune-sr-only"></span></p>
           <div class="rune-controls" aria-label="Game controls"><button type="button" data-rune-move="left" aria-label="Move left">←</button><button type="button" data-rune-move="up" aria-label="Move up">↑</button><button type="button" data-rune-move="down" aria-label="Move down">↓</button><button type="button" data-rune-move="right" aria-label="Move right">→</button><button type="button" id="runeReset">Restart</button></div>
         </div>
         <div class="rune-guide"><h3>How to play</h3><p>Use the arrow keys, W A S D, or the buttons. A sentinel costs a heart and sends you back to the start. You keep the runes you’ve collected.</p>
           <ul class="rune-legend"><li><b class="rune-l-you">▲</b> You</li><li><b class="rune-l-gem">◆</b> Rune</li><li><b class="rune-l-threat">×</b> Sentinel</li><li><b class="rune-l-gate">◎</b> Exit</li></ul>
+          <details class="rune-code"><summary>Read board positions</summary><p id="runeBoardSummary"></p></details>
           <details class="rune-code"><summary>Review the Python version</summary><p>Same rules, in a terminal. Save as <code>rune_dash.py</code> and run <code>python rune_dash.py</code> (or <code>python3 rune_dash.py</code>).</p><button type="button" id="runeCopy">Copy Python code</button><span id="runeCopyStatus" aria-live="polite"></span><pre><code id="runePython"># Rune Dash | Python 3, no extra packages
 # @ = you, * = rune, ! = sentinel, # = wall, E = exit
 SIZE = 7
@@ -2855,7 +3087,7 @@ if __name__ == '__main__':
     const resetBtn = document.getElementById('resetDemo');
     const nameInput = document.getElementById('nameInput');
     const termOut = document.getElementById('termOut');
-    let demoTimer = null;
+    let demoGeneration = 0;
 
     const writeTerminal = (text) => {
       termOut.textContent = text;
@@ -2864,11 +3096,11 @@ if __name__ == '__main__':
     const sleep = (ms) => new Promise(res => setTimeout(res, ms));
 
     const runDemo = async () => {
-      if (demoTimer) clearTimeout(demoTimer);
+      const generation = ++demoGeneration;
       const rawName = nameInput.value.trim();
       const name = rawName || 'learner';
       const script = [
-        { type: 'cmd', text: 'name = "' + name + '"' },
+        { type: 'cmd', text: 'name = ' + JSON.stringify(name) },
         { type: 'cmd', text: 'print(f"Hello, {name}!")' },
         { type: 'result', text: 'Hello, ' + name + '!' },
         { type: 'cmd', text: 'print("You just ran your first Python-style program.")' },
@@ -2879,17 +3111,20 @@ if __name__ == '__main__':
       writeTerminal('');
       for (const line of script) {
         await sleep(320);
+        if (generation !== demoGeneration) return;
         const prefix = line.type === 'cmd' ? '>>> ' : '';
         termOut.textContent += prefix + line.text + '\n';
         termOut.scrollTop = termOut.scrollHeight;
       }
       await sleep(200);
+      if (generation !== demoGeneration) return;
       termOut.textContent += '\n[program finished]';
     };
 
     runBtn?.addEventListener('click', runDemo);
     nameInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') runDemo(); });
     resetBtn?.addEventListener('click', () => {
+      demoGeneration++;
       nameInput.value = '';
       writeTerminal('$ Waiting for you to press Run…');
       nameInput.focus();
@@ -2973,7 +3208,7 @@ if __name__ == '__main__':
     // CODE EXAMPLE: ❓ READ AN ANSWER KEY
     // Each item stores a question, choices, the correct choice number, and an explanation. JavaScript counts choices from zero: answer: 1 points to the second option.
     const QUIZ = [
-      { q: 'Which keyword defines a function in Python?', options: ['func', 'def', 'function', 'lambda'], answer: 1, why: 'Functions are defined with def. lambda creates small anonymous functions.' },
+      { q: 'Which keyword starts a named function definition in Python?', options: ['func', 'def', 'function', 'lambda'], answer: 1, why: 'def starts a named function definition. A lambda expression creates an anonymous function.' },
       { q: 'What is the output of print(7 % 3)?', options: ['2', '2.33', '1', '0'], answer: 2, why: '% is the modulo operator: 7 divided by 3 leaves a remainder of 1.' },
       { q: 'Which of these data types is immutable?', options: ['list', 'dict', 'tuple', 'set'], answer: 2, why: 'Tuples cannot be changed after creation; lists, dicts, and sets can.' },
       { q: 'How does a single-line comment start in Python?', options: ['//', '/*', '#', '<!--'], answer: 2, why: 'Everything after # on a line is ignored by the interpreter.' },
@@ -3166,39 +3401,61 @@ if __name__ == '__main__':
     const rpCount = document.getElementById('rpCount');
     const rpPct = document.getElementById('rpPct');
     const rpSync = document.getElementById('rpSync');
+    const RP_PENDING_KEY = RP_KEY + '-pending';
     let rpClientId = null;
-    let rpSaveSeq = 0;
+    let rpEdits = 0;
+    let memoryPending = null;
     let rpSaveQueue = Promise.resolve();
 
     const loadRP = () => {
-      try { return JSON.parse(localStorage.getItem(RP_KEY)) || []; }
-      catch { return []; }
+      try {
+        const saved = JSON.parse(localStorage.getItem(RP_KEY));
+        return Array.isArray(saved) ? saved : [];
+      } catch { return []; }
     };
-    // CODE EXAMPLE: 💾 SAVE CHECKMARKS
-    // Browser storage stores text, so JSON.stringify turns the checkmarks into a string. loadRP above uses JSON.parse to turn the string back into values.
-    const saveRP = (values) => {
+    const saveRP = values => {
       try { localStorage.setItem(RP_KEY, JSON.stringify(values)); } catch {}
+    };
+    const readPending = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(RP_PENDING_KEY));
+        return saved && Array.isArray(saved.values) ? saved : memoryPending;
+      } catch { return memoryPending; }
+    };
+    const markPending = values => {
+      const edit = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), values };
+      rpEdits++;
+      memoryPending = edit;
+      try {
+        localStorage.setItem(RP_PENDING_KEY, JSON.stringify(edit));
+        memoryPending = null;
+      } catch {}
+      saveRP(values);
     };
     const setRpSync = (text, synced) => {
       if (!rpSync) return;
       rpSync.textContent = text;
       rpSync.classList.toggle('on', Boolean(synced));
     };
-    const pushRP = (values) => {
-      const seq = ++rpSaveSeq;
-      if (!rpClientId) return Promise.resolve(false);
-      const clientId = rpClientId;
-      setRpSync('Saving…', false);
-      rpSaveQueue = rpSaveQueue.then(() => apiFetch('api/progress/' + encodeURIComponent(clientId), {
-        method: 'PUT',
-        body: JSON.stringify({ completed: values })
-      })).then(() => {
-        if (seq === rpSaveSeq) setRpSync('Synced with SQLite', true);
-        return true;
-      }).catch(() => {
-        if (seq === rpSaveSeq) setRpSync('Browser storage', false);
-        return false;
-      });
+    const pushRP = () => {
+      if (!rpClientId) return Promise.resolve();
+      const send = async () => {
+        const edit = readPending();
+        if (!edit) return;
+        setRpSync('Saving…', false);
+        await apiFetch('api/progress/' + encodeURIComponent(rpClientId), {
+          method: 'PUT', body: JSON.stringify({ completed: edit.values })
+        });
+        if (readPending()?.id === edit.id) {
+          try { localStorage.removeItem(RP_PENDING_KEY); } catch {}
+          memoryPending = null;
+          setRpSync('Synced with SQLite', true);
+        }
+      };
+      // Serialize writes from multiple tabs when the browser supports Web Locks.
+      rpSaveQueue = rpSaveQueue.then(() => navigator.locks
+        ? navigator.locks.request(RP_PENDING_KEY, send)
+        : send()).catch(() => setRpSync('Browser storage', false));
       return rpSaveQueue;
     };
     const updateRP = () => {
@@ -3211,16 +3468,16 @@ if __name__ == '__main__':
     };
 
     if (rpChecks.length && rpBar) {
-      const savedRP = loadRP();
+      const savedRP = readPending()?.values || loadRP();
       rpChecks.forEach((c, i) => {
         c.checked = Boolean(savedRP[i]);
         c.closest('.tl-item')?.classList.toggle('done', c.checked);
         c.addEventListener('change', () => {
           c.closest('.tl-item')?.classList.toggle('done', c.checked);
           const values = rpChecks.map(x => x.checked);
-          saveRP(values);
+          markPending(values);
           updateRP();
-          pushRP(values);
+          pushRP();
         });
       });
       updateRP();
@@ -3229,32 +3486,31 @@ if __name__ == '__main__':
           c.checked = false;
           c.closest('.tl-item')?.classList.remove('done');
         });
-        saveRP([]);
+        markPending(rpChecks.map(() => false));
         updateRP();
-        pushRP(rpChecks.map(() => false));
+        pushRP();
       });
     }
 
-    // Detect the optional Rust backend. On GitHub Pages this fails quietly and
-    // every feature keeps working with localStorage only.
-    (async () => {
-      if (!(await hasBackend())) return;
-
-      lbAvailable = true;
-      if (lbCard) lbCard.hidden = false;
-      if (quizComplete) showScoreForm();
-      loadLeaderboard();
-
+    // A pending browser edit takes priority until SQLite acknowledges that edit.
+    const syncRoadmap = async () => {
       if (!rpChecks.length || !rpBar) return;
-      const clientId = getClientId();
+      rpClientId = getClientId();
+      if (readPending()) {
+        await pushRP();
+        return;
+      }
+      const editsAtStart = rpEdits;
       setRpSync('Syncing with SQLite…', false);
       try {
-        const remote = await apiFetch('api/progress/' + encodeURIComponent(clientId));
-        rpClientId = clientId;
-        if (rpSaveSeq > 0) {
-          await pushRP(rpChecks.map(check => check.checked));
+        const remote = await apiFetch('api/progress/' + encodeURIComponent(rpClientId));
+        if (readPending()) {
+          await pushRP();
+        } else if (rpEdits !== editsAtStart) {
+          // A newer edit was already sent while the GET was in flight.
+          return;
         } else if (remote && remote.updated_at) {
-          const values = Array.isArray(remote.completed) ? remote.completed.map(Boolean) : [];
+          const values = Array.isArray(remote.completed) ? remote.completed : [];
           rpChecks.forEach((check, index) => {
             check.checked = Boolean(values[index]);
             check.closest('.tl-item')?.classList.toggle('done', check.checked);
@@ -3262,28 +3518,393 @@ if __name__ == '__main__':
           saveRP(rpChecks.map(check => check.checked));
           updateRP();
           setRpSync('Synced with SQLite', true);
+        } else if (loadRP().some(Boolean)) {
+          markPending(rpChecks.map(check => check.checked));
+          await pushRP();
         } else {
-          const local = loadRP();
-          if (local.some(Boolean)) {
-            await pushRP(rpChecks.map(check => check.checked));
-          } else {
-            setRpSync('Synced with SQLite', true);
-          }
+          setRpSync('Synced with SQLite', true);
         }
       } catch {
-        rpClientId = null;
         setRpSync('Browser storage', false);
       }
-    })();
+    };
+
+    const connectBackend = async () => {
+      if (!(await hasBackend())) return;
+      lbAvailable = true;
+      if (lbCard) lbCard.hidden = false;
+      if (quizComplete) showScoreForm();
+      loadLeaderboard();
+      await syncRoadmap();
+    };
+    connectBackend();
+    window.addEventListener('online', connectBackend);
 
     // Footer year
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
   </script>
   <!-- BEGIN LEARNER NOTE: ⚡ LOAD THE PYTHON PLAYGROUND
-       This script uses the editor and controls defined above. The defer attribute lets the browser read the HTML before running the file.
+       The first script stores the worker source as text. The controls below it start the worker and load Python when you run code.
        END LEARNER NOTE -->
-  <script src="assets/playground.js" defer></script>
+  <script type="text/plain" id="python-worker-source">
+const runtimeUrl = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
+let runtimePromise;
+let currentId;
+let inputLines = [];
+let inputIndex = 0;
+let outputCount = 0;
+let loading = false;
+
+function send(type, data = {}) {
+  self.postMessage({ id: currentId, type, ...data });
+}
+
+function write(text, kind = 'pg-line') {
+  if (loading) return;
+  const limit = 120;
+  if (outputCount < limit) {
+    const value = String(text);
+    send('output', { text: value.length > 4000 ? value.slice(0, 4000) + '…' : value, kind });
+  } else if (outputCount === limit) {
+    send('output', { text: 'Further program output was truncated.', kind: 'pg-err' });
+  }
+  outputCount++;
+}
+
+async function initialize() {
+  loading = true;
+  try {
+    importScripts(runtimeUrl + 'pyodide.js');
+    const py = await loadPyodide({
+      indexURL: runtimeUrl,
+      stdin: () => inputLines[inputIndex++] ?? null,
+      stdout: (text) => write(text),
+      stderr: (text) => write(text, 'pg-err'),
+    });
+    return { py, version: py.runPython('import sys; sys.version.split()[0]') };
+  } finally {
+    loading = false;
+  }
+}
+
+self.onmessage = async ({ data: { id, code, input, cases } }) => {
+  currentId = id;
+  inputLines = input ? input.split(/\r?\n/) : [];
+  inputIndex = 0;
+  outputCount = 0;
+
+  let runtime;
+  try {
+    runtimePromise ||= initialize();
+    runtime = await runtimePromise;
+  } catch {
+    runtimePromise = null;
+    send('load-error', { text: 'Could not load Python. Check your connection and run again to retry.' });
+    return;
+  }
+
+  const { py, version } = runtime;
+  send('ready', { version });
+
+  const makeDict = py.globals.get('dict');
+  const globals = makeDict([['__name__', '__main__']]);
+  makeDict.destroy();
+  try {
+    const result = await py.runPythonAsync(code, { globals, filename: 'main.py' });
+    try {
+      if (result !== undefined && result !== null) write('=> ' + String(result), 'pg-res');
+    } finally {
+      if (result instanceof py.ffi.PyProxy) result.destroy();
+    }
+
+    let passed = 0;
+    for (const [label, test] of cases) {
+      let success;
+      try {
+        success = py.runPython('True if (' + test + ') else False', { globals, filename: 'challenge.py' });
+      } catch (error) {
+        send('output', { text: 'FAIL · ' + label + '\n' + String(error.message || error).slice(0, 4000), kind: 'pg-err' });
+        continue;
+      }
+      if (success) passed++;
+      send('output', { text: (success ? 'PASS · ' : 'FAIL · ') + label, kind: success ? 'pg-res' : 'pg-err' });
+    }
+    send('complete', { passed, total: cases.length });
+  } catch (error) {
+    send('error', { text: String(error.message || error).slice(0, 4000) });
+  } finally {
+    globals.destroy();
+  }
+};
+</script>
+  <script id="playground-controls">
+(() => {
+  'use strict';
+
+  const get = (id) => document.getElementById(id);
+  const editor = get('pgEditor');
+  const output = get('pgOut');
+  const status = get('pgStatus');
+  const select = get('pgChallenge');
+  const runButton = get('pgRun');
+  const checkButton = get('pgCheck');
+  const stopButton = get('pgStop');
+  const resetButton = get('pgReset');
+  const initialOutput = output.textContent;
+  const workerSource = get('python-worker-source').textContent;
+  const workerUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+  const storageKey = 'plh-workspaces-v1';
+
+  const workspaces = {
+    sandbox: { starter: editor.defaultValue },
+    even: {
+      level: 'Beginner',
+      prompt: 'Implement sum_even(numbers) to return the sum of only the even integers. An empty list should return 0.',
+      hint: 'Use number % 2 == 0 to decide which values to add.',
+      starter: 'def sum_even(numbers):\n    # Add only the even numbers.\n    return 0\n',
+      cases: [
+        ['Mixed numbers', 'sum_even([1, 2, 3, 4]) == 6'],
+        ['Negative numbers and zero', 'sum_even([-6, -3, 0, 2]) == -4'],
+        ['Empty list', 'sum_even([]) == 0'],
+      ],
+    },
+    frequency: {
+      level: 'Intermediate',
+      prompt: 'Implement word_counts(text) to count whitespace-separated words, treating uppercase and lowercase as the same. Punctuation stays part of each word.',
+      hint: 'Use text.lower().split() and counts.get(word, 0) to update a dictionary.',
+      starter: 'def word_counts(text):\n    # Return a dictionary of word counts.\n    return {}\n',
+      cases: [
+        ['Repeated words in mixed case', 'word_counts("Red blue RED") == {"red": 2, "blue": 1}'],
+        ['Whitespace and punctuation', 'word_counts(" hi!\\tHi!  hi ") == {"hi!": 2, "hi": 1}'],
+        ['Empty string', 'word_counts("") == {}'],
+      ],
+    },
+    dedupe: {
+      level: 'Intermediate',
+      prompt: 'Implement unique_in_order(items) to return a list that keeps the first occurrence of each string and preserves the original order.',
+      hint: 'Keep a set of seen strings and a list of strings to return.',
+      starter: 'def unique_in_order(items):\n    # Keep only the first occurrence of each string.\n    return []\n',
+      cases: [
+        ['Preserves first occurrence', 'unique_in_order(["b", "a", "b", "c", "a"]) == ["b", "a", "c"]'],
+        ['Keeps distinct casing', 'unique_in_order(["A", "a", "A", ""]) == ["A", "a", ""]'],
+        ['Empty list', 'unique_in_order([]) == []'],
+      ],
+    },
+    intervals: {
+      level: 'Advanced',
+      prompt: 'Implement merge_intervals(intervals) to combine overlapping or touching intervals. Return a list of [start, end] lists ordered by start. Inputs may be unsorted.',
+      hint: 'Sort by start, then compare each interval with the end of the last merged interval. When they overlap, keep the larger end.',
+      starter: 'def merge_intervals(intervals):\n    # Return merged intervals in order.\n    return []\n',
+      cases: [
+        ['Unsorted and touching intervals', 'merge_intervals([[8, 10], [2, 6], [1, 3], [10, 12]]) == [[1, 6], [8, 12]]'],
+        ['Nested intervals and single points', 'merge_intervals([[-5, 2], [0, 1], [4, 4]]) == [[-5, 2], [4, 4]]'],
+        ['Empty list', 'merge_intervals([]) == []'],
+      ],
+    },
+  };
+
+  const challengeIds = Object.keys(workspaces).filter((id) => id !== 'sandbox');
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
+  const drafts = saved?.drafts && typeof saved.drafts === 'object' ? saved.drafts : {};
+  const solved = new Set(challengeIds.filter((id) => Array.isArray(saved?.solved) && saved.solved.includes(id)));
+  let workspace = 'sandbox';
+  let worker = null;
+  let activeRun = null;
+  let timeout;
+  let version = '';
+
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify({ drafts, solved: [...solved] })); } catch {}
+  }
+
+  function saveDraft() {
+    drafts[workspace] = editor.value;
+    save();
+  }
+
+  function updateChallengeProgress() {
+    get('hubChallenges').textContent = solved.size + ' of ' + challengeIds.length + ' challenges solved';
+    for (const id of challengeIds) {
+      const option = [...select.options].find((item) => item.value === id);
+      option.dataset.label ||= option.textContent;
+      option.textContent = option.dataset.label + (solved.has(id) ? ' (solved)' : '');
+    }
+  }
+
+  function setStatus(text, variant = '') {
+    status.className = 'pg-status' + (variant ? ' ' + variant : '');
+    status.textContent = text;
+  }
+
+  function write(text, kind = 'pg-line') {
+    const line = document.createElement('span');
+    line.className = kind;
+    line.textContent = text;
+    output.append(line);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function updateControls() {
+    const busy = Boolean(activeRun);
+    runButton.disabled = busy;
+    checkButton.disabled = busy;
+    resetButton.disabled = busy;
+    editor.readOnly = busy;
+    select.disabled = busy;
+    const restoreFocus = !busy && document.activeElement === stopButton;
+    stopButton.hidden = !busy;
+    if (restoreFocus) runButton.focus();
+  }
+
+  function showWorkspace(id) {
+    workspace = id;
+    select.value = id;
+    const task = workspaces[id];
+    editor.value = typeof drafts[id] === 'string' ? drafts[id] : task.starter;
+    get('pgTask').hidden = !task.cases;
+    checkButton.hidden = !task.cases;
+    get('pgLevel').textContent = task.level || '';
+    get('pgPrompt').textContent = task.prompt || '';
+    get('pgHintText').textContent = task.hint || '';
+    get('pgHint').open = false;
+    output.textContent = '';
+    write(initialOutput);
+    setStatus(version ? 'Python ' + version + ' ready' : 'Python loads on Run', version ? 'ready' : '');
+  }
+
+  function finishRun(text, variant = 'ready') {
+    clearTimeout(timeout);
+    activeRun = null;
+    setStatus(text, variant);
+    updateControls();
+  }
+
+  function stopRun(reason) {
+    worker?.terminate();
+    worker = null;
+    version = '';
+    write(reason, 'pg-err');
+    finishRun('Run stopped', '');
+  }
+
+  function handleMessage({ data }) {
+    if (!activeRun || data?.id !== activeRun.id) return;
+    if (data.type === 'ready') {
+      version = data.version;
+      clearTimeout(timeout);
+      setStatus(activeRun.check ? 'Checking solution…' : 'Running…');
+      timeout = setTimeout(() => stopRun('Execution stopped after 15 seconds.'), 15000);
+    } else if (data.type === 'output') {
+      write(data.text, data.kind);
+    } else if (data.type === 'load-error') {
+      worker.terminate();
+      worker = null;
+      version = '';
+      write(data.text, 'pg-err');
+      finishRun('Runtime unavailable', 'error');
+    } else if (data.type === 'error') {
+      write(data.text, 'pg-err');
+      finishRun('Error shown in output', 'error');
+    } else if (data.type === 'complete') {
+      if (activeRun.check && data.passed === data.total) {
+        solved.add(activeRun.workspace);
+        save();
+        updateChallengeProgress();
+      }
+      if (!output.childElementCount) write('Finished with no output.');
+      finishRun(activeRun.check ? data.passed + ' of ' + data.total + ' tests passed' : 'Finished');
+    }
+  }
+
+  let nextRunId = 0;
+  function run(check = false) {
+    if (activeRun) return;
+    const task = workspaces[workspace];
+    const id = ++nextRunId;
+    activeRun = { id, check: check && Boolean(task.cases), workspace };
+    output.textContent = '';
+    setStatus(version ? (activeRun.check ? 'Checking solution…' : 'Running…') : 'Loading Python runtime…');
+    updateControls();
+
+    const workerFailed = () => {
+      write('Could not start Python. Check your connection and run again to retry.', 'pg-err');
+      worker?.terminate();
+      worker = null;
+      version = '';
+      finishRun('Runtime unavailable', 'error');
+    };
+
+    try {
+      if (!worker) {
+        worker = new Worker(workerUrl);
+        worker.onmessage = handleMessage;
+        worker.onerror = (event) => {
+          event.preventDefault();
+          workerFailed();
+        };
+      }
+      const input = get('pgStdin').value;
+      worker.postMessage({ id, code: editor.value, input, cases: activeRun.check ? task.cases : [] });
+      timeout = setTimeout(() => stopRun('Python took too long to load. Run again to retry.'), 90000);
+    } catch {
+      workerFailed();
+    }
+  }
+
+  function openChallengeLink() {
+    if (location.hash === '#challenges' && workspace === 'sandbox' && !activeRun) {
+      showWorkspace(challengeIds.find((id) => !solved.has(id)) || challengeIds[0]);
+    }
+  }
+
+  select.addEventListener('change', () => showWorkspace(select.value));
+  editor.addEventListener('input', saveDraft);
+  let allowTab = false;
+  editor.addEventListener('blur', () => { allowTab = false; });
+  editor.addEventListener('keydown', (event) => {
+    if (event.isComposing) return;
+    const leaveEditor = allowTab;
+    allowTab = event.key === 'Escape';
+    if (event.key === 'Tab' && !event.shiftKey && !leaveEditor && !editor.readOnly) {
+      event.preventDefault();
+      editor.setRangeText('    ', editor.selectionStart, editor.selectionEnd, 'end');
+      saveDraft();
+      return;
+    }
+    if (event.key !== 'Enter') return;
+    if (event.ctrlKey || event.metaKey) {
+      event.preventDefault();
+      run();
+    } else if (!editor.readOnly) {
+      const start = editor.selectionStart;
+      const currentLine = editor.value.slice(0, start).split('\n').at(-1);
+      const indentation = currentLine.match(/^\s*/)[0];
+      const extraIndent = currentLine.trimEnd().endsWith(':') ? '    ' : '';
+      if (indentation || extraIndent) {
+        event.preventDefault();
+        editor.setRangeText('\n' + indentation + extraIndent, start, editor.selectionEnd, 'end');
+        saveDraft();
+      }
+    }
+  });
+  runButton.addEventListener('click', () => run());
+  checkButton.addEventListener('click', () => run(true));
+  stopButton.addEventListener('click', () => stopRun('Execution stopped.'));
+  get('pgClear').addEventListener('click', () => { output.textContent = ''; });
+  resetButton.addEventListener('click', () => {
+    editor.value = workspaces[workspace].starter;
+    saveDraft();
+    editor.focus();
+  });
+  get('hubChallenges').closest('a').addEventListener('click', openChallengeLink);
+  window.addEventListener('hashchange', openChallengeLink);
+  showWorkspace(workspace);
+  updateChallengeProgress();
+  openChallengeLink();
+})();
+</script>
 <!-- BEGIN LEARNER NOTE: 🎮 GAME RULES
      This script creates the cells, moves the player and sentinels, tracks hearts and runes, and handles wins, losses, and restarts.
      END LEARNER NOTE -->
@@ -3293,6 +3914,8 @@ if __name__ == '__main__':
   if (!section) return;
   const board = section.querySelector('#runeBoard');
   const message = section.querySelector('#runeMessage');
+  const nearby = section.querySelector('#runeNearby');
+  const summary = section.querySelector('#runeBoardSummary');
   const controls = [...section.querySelectorAll('[data-rune-move]')];
   const size = 7, start = '3,6', exit = '6,0';
   const walls = new Set(['2,2', '4,2', '2,4', '4,4', '3,3']);
@@ -3318,6 +3941,11 @@ if __name__ == '__main__':
     return path[Math.min(step, 2 * last - step)];
   }));
 
+  function describePosition(pos) {
+    const [x, y] = pos.split(',').map(Number);
+    return 'row ' + (y + 1) + ', column ' + (x + 1);
+  }
+
   function draw(note) {
     const danger = sentinels();
     const marks = {player:'▲', threat:'×', gem:'◆', exit:'◎', wall:'', empty:''};
@@ -3338,7 +3966,19 @@ if __name__ == '__main__':
     }
     controls.forEach(button => {button.disabled = ended;});
     const [x,y] = player.split(',').map(Number);
-    message.textContent = note + ' Position: row ' + (y + 1) + ', column ' + (x + 1) + '.';
+    message.textContent = note + ' Position: ' + describePosition(player) + '.';
+    const neighbors = Object.entries(directions).map(([name, [dx, dy]]) => {
+      const nx = x + dx, ny = y + dy, pos = nx + ',' + ny;
+      const kind = nx < 0 || nx >= size || ny < 0 || ny >= size ? 'edge' :
+        walls.has(pos) ? 'wall' : danger.has(pos) ? 'sentinel' :
+        runes.has(pos) ? 'rune' : pos === exit ? 'gate' : 'empty';
+      return name + ' ' + kind;
+    });
+    nearby.textContent = ended ? '' : ' Nearby: ' + neighbors.join(', ') + '.';
+    const positions = points => [...points].map(describePosition).join('; ') || 'none';
+    summary.textContent = 'Board: 7 rows, 7 columns. You: ' + describePosition(player) +
+      '. Hearts: ' + hearts + '. Remaining runes: ' + positions(runes) + '. Sentinels: ' +
+      positions(danger) + '. Gate: ' + describePosition(exit) + '. Walls: ' + positions(walls) + '.';
   }
 
   function reset() {
