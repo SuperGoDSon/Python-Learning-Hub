@@ -1941,18 +1941,32 @@ body>nav.hub-masthead .nav-cta:hover{background:#89c4c42c;border-color:#a7e7e1ab
   document.documentElement.dataset.hubView = view;
   if(view !== 'home') document.title = titles[view] + ' | Python Learning Hub';
   document.addEventListener('DOMContentLoaded', () => {
-    const root = new URL(location.pathname, location.origin);
+    const root = new URL(location.href);
+    root.search = '';
+    root.hash = '';
     const primary = {home:'top',playground:'playground',roadmap:'roadmap',examples:'example',quiz:'quiz',game:'rune-dash',resources:'resources',privacy:'privacy',policies:'site-use',help:'help'};
+    function destinationURL(target) {
+      const destination = aliases[target];
+      const url = new URL(root);
+      if (destination !== 'home') url.searchParams.set('page', destination);
+      if (target !== primary[destination]) url.hash = target;
+      return url;
+    }
+    window.addEventListener('hashchange', () => {
+      const target = location.hash.slice(1);
+      if (Object.hasOwn(aliases, target) && aliases[target] !== view) {
+        location.replace(destinationURL(target));
+      } else if (!target && !valid && view !== 'home') {
+        location.replace(root);
+      }
+    });
     // CODE EXAMPLE: 🔗 WHY A SIMPLE LINK OPENS A VIEW
     // The code reads #playground from a link, removes the #, then looks up the name in aliases. It builds a URL using ?page=playground. A link to #challenges keeps the extra anchor to jump to that spot.
     for(const link of document.querySelectorAll('a[href^="#"]')){
       const target = link.getAttribute('href').slice(1);
       if(!Object.prototype.hasOwnProperty.call(aliases,target)) continue;
       const destination = aliases[target];
-      const url = new URL(root);
-      if(destination !== 'home') url.searchParams.set('page',destination);
-      if(target !== primary[destination]) url.hash = target;
-      link.href = url.href;
+      link.href = destinationURL(target).href;
       link.classList.remove('active');
       if(link.closest('.hub-menu-links,.footer-links') && destination === view && target === primary[destination]) link.setAttribute('aria-current','page');
     }
@@ -2245,24 +2259,24 @@ for step, skill in enumerate(skills, start=1):
           <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
           <span class="filename">examples.py</span>
           <div class="tabs" role="tablist" aria-label="Python examples">
-            <button class="tab active" data-tab="hello" role="tab" aria-selected="true">Hello World</button>
-            <button class="tab" data-tab="loop" role="tab" aria-selected="false">Loops</button>
-            <button class="tab" data-tab="function" role="tab" aria-selected="false">Functions</button>
-            <button class="tab" data-tab="list" role="tab" aria-selected="false">Lists</button>
-            <button class="tab" data-tab="fizzbuzz" role="tab" aria-selected="false">FizzBuzz</button>
-            <button class="tab" data-tab="objects" role="tab" aria-selected="false">Objects</button>
-            <button class="tab" data-tab="files" role="tab" aria-selected="false">Files</button>
+            <button class="tab active" data-tab="hello" id="example-tab-hello" role="tab" aria-controls="tab-hello" tabindex="0" aria-selected="true">Hello World</button>
+            <button class="tab" data-tab="loop" id="example-tab-loop" role="tab" aria-controls="tab-loop" tabindex="-1" aria-selected="false">Loops</button>
+            <button class="tab" data-tab="function" id="example-tab-function" role="tab" aria-controls="tab-function" tabindex="-1" aria-selected="false">Functions</button>
+            <button class="tab" data-tab="list" id="example-tab-list" role="tab" aria-controls="tab-list" tabindex="-1" aria-selected="false">Lists</button>
+            <button class="tab" data-tab="fizzbuzz" id="example-tab-fizzbuzz" role="tab" aria-controls="tab-fizzbuzz" tabindex="-1" aria-selected="false">FizzBuzz</button>
+            <button class="tab" data-tab="objects" id="example-tab-objects" role="tab" aria-controls="tab-objects" tabindex="-1" aria-selected="false">Objects</button>
+            <button class="tab" data-tab="files" id="example-tab-files" role="tab" aria-controls="tab-files" tabindex="-1" aria-selected="false">Files</button>
           </div>
         </div>
         <div class="code-body">
-          <pre class="code active" id="tab-hello"><code><span class="cm"># Store the user's name, then print a greeting</span>
+          <pre class="code active" id="tab-hello" role="tabpanel" aria-labelledby="example-tab-hello" tabindex="0"><code><span class="cm"># Store the user's name, then print a greeting</span>
 <span class="kw">name</span> = <span class="fn">input</span>(<span class="str">"What is your name? "</span>)
 <span class="fn">print</span>(<span class="str">f"Hello, {name}!"</span>)
 
 <span class="cm"># Output after entering Sam
 # Hello, Sam!</span></code></pre>
 
-          <pre class="code" id="tab-loop"><code><span class="cm"># Repeat an action over a range of values</span>
+          <pre class="code" id="tab-loop" role="tabpanel" aria-labelledby="example-tab-loop" tabindex="0"><code><span class="cm"># Repeat an action over a range of values</span>
 <span class="kw">for</span> step <span class="kw">in</span> <span class="fn">range</span>(<span class="num2">1</span>, <span class="num2">6</span>):
     <span class="fn">print</span>(<span class="str">f"Practice step {step} ✅"</span>)
 
@@ -2273,7 +2287,7 @@ for step, skill in enumerate(skills, start=1):
 # Practice step 4 ✅
 # Practice step 5 ✅</span></code></pre>
 
-          <pre class="code" id="tab-function"><code><span class="cm"># Wrap reusable logic in a function</span>
+          <pre class="code" id="tab-function" role="tabpanel" aria-labelledby="example-tab-function" tabindex="0"><code><span class="cm"># Wrap reusable logic in a function</span>
 <span class="kw">def</span> <span class="fn">welcome</span>(name):
     <span class="kw">return</span> <span class="str">f"Welcome, {name}! You are learning Python."</span>
 
@@ -2282,7 +2296,7 @@ for step, skill in enumerate(skills, start=1):
 <span class="cm"># Output
 # Welcome, Alex! You are learning Python.</span></code></pre>
 
-          <pre class="code" id="tab-list"><code><span class="cm"># Iterate over a collection of values</span>
+          <pre class="code" id="tab-list" role="tabpanel" aria-labelledby="example-tab-list" tabindex="0"><code><span class="cm"># Iterate over a collection of values</span>
 <span class="kw">topics</span> = [<span class="str">"variables"</span>, <span class="str">"loops"</span>, <span class="str">"functions"</span>]
 
 <span class="kw">for</span> topic <span class="kw">in</span> topics:
@@ -2293,7 +2307,7 @@ for step, skill in enumerate(skills, start=1):
 # I am learning loops 🐍
 # I am learning functions 🐍</span></code></pre>
 
-          <pre class="code" id="tab-fizzbuzz"><code><span class="cm"># FizzBuzz — map multiples of 3 and 5 to Fizz and Buzz</span>
+          <pre class="code" id="tab-fizzbuzz" role="tabpanel" aria-labelledby="example-tab-fizzbuzz" tabindex="0"><code><span class="cm"># FizzBuzz — map multiples of 3 and 5 to Fizz and Buzz</span>
 <span class="kw">for</span> number <span class="kw">in</span> <span class="fn">range</span>(<span class="num2">1</span>, <span class="num2">101</span>):
     <span class="kw">if</span> number <span class="fn">%</span> <span class="num2">15</span> <span class="kw">==</span> <span class="num2">0</span>:
         <span class="fn">print</span>(<span class="str">"FizzBuzz"</span>)
@@ -2321,7 +2335,7 @@ for step, skill in enumerate(skills, start=1):
 # 14
 # FizzBuzz</span></code></pre>
 
-          <pre class="code" id="tab-objects"><code><span class="cm"># Object-oriented style: bundle state and behaviour</span>
+          <pre class="code" id="tab-objects" role="tabpanel" aria-labelledby="example-tab-objects" tabindex="0"><code><span class="cm"># Object-oriented style: bundle state and behaviour</span>
 <span class="kw">class</span> <span class="fn">Task</span>:
     <span class="kw">def</span> <span class="fn">__init__</span>(self, title, priority=<span class="num2">1</span>):
         <span class="fn">self</span>.<span class="fn">title</span> = title
@@ -2335,7 +2349,7 @@ task = <span class="fn">Task</span>(<span class="str">"Ship the release"</span>,
 task.<span class="fn">complete</span>()
 <span class="fn">assert</span> task.<span class="fn">done</span></code></pre>
 
-          <pre class="code" id="tab-files"><code><span class="cm"># Read and persist structured task data with the json module</span>
+          <pre class="code" id="tab-files" role="tabpanel" aria-labelledby="example-tab-files" tabindex="0"><code><span class="cm"># Read and persist structured task data with the json module</span>
 <span class="kw">import</span> <span class="fn">json</span>
 
 tasks = [
@@ -2932,7 +2946,7 @@ if __name__ == '__main__':
       const open = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(open));
     });
-    navLinks?.addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && navLinks.classList.contains('open')) {
         navLinks.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
@@ -3040,12 +3054,26 @@ if __name__ == '__main__':
     // Code tabs
     const tabs = document.querySelectorAll('.tab');
     const codePanels = document.querySelectorAll('pre.code');
-    tabs.forEach(tab => {
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('keydown', event => {
+        const next = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (!Number.isInteger(next) || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      });
       tab.addEventListener('click', () => {
         tabs.forEach(t => {
+          t.tabIndex = -1;
           t.classList.remove('active');
           t.setAttribute('aria-selected', 'false');
         });
+        tab.tabIndex = 0;
         tab.classList.add('active');
         tab.setAttribute('aria-selected', 'true');
         codePanels.forEach(p => p.classList.remove('active'));
@@ -3467,20 +3495,31 @@ if __name__ == '__main__':
       rpPct.textContent = pct + '% complete';
     };
 
+    const displayRoadmap = values => {
+      rpChecks.forEach((check, index) => {
+        check.checked = Boolean(values[index]);
+        check.closest('.tl-item')?.classList.toggle('done', check.checked);
+      });
+      updateRP();
+    };
     if (rpChecks.length && rpBar) {
-      const savedRP = readPending()?.values || loadRP();
+      displayRoadmap(readPending()?.values || loadRP());
+      window.addEventListener('storage', event => {
+        if (event.key === RP_KEY || event.key === null) {
+          rpEdits++;
+          displayRoadmap(readPending()?.values || loadRP());
+        }
+      });
       rpChecks.forEach((c, i) => {
-        c.checked = Boolean(savedRP[i]);
-        c.closest('.tl-item')?.classList.toggle('done', c.checked);
         c.addEventListener('change', () => {
-          c.closest('.tl-item')?.classList.toggle('done', c.checked);
-          const values = rpChecks.map(x => x.checked);
+          const stored = readPending()?.values || loadRP();
+          const values = rpChecks.map((check, index) =>
+            index === i || stored[index] === undefined ? check.checked : Boolean(stored[index]));
           markPending(values);
-          updateRP();
+          displayRoadmap(values);
           pushRP();
         });
       });
-      updateRP();
       document.getElementById('rpReset')?.addEventListener('click', () => {
         rpChecks.forEach(c => {
           c.checked = false;
@@ -3511,12 +3550,8 @@ if __name__ == '__main__':
           return;
         } else if (remote && remote.updated_at) {
           const values = Array.isArray(remote.completed) ? remote.completed : [];
-          rpChecks.forEach((check, index) => {
-            check.checked = Boolean(values[index]);
-            check.closest('.tl-item')?.classList.toggle('done', check.checked);
-          });
+          displayRoadmap(values);
           saveRP(rpChecks.map(check => check.checked));
-          updateRP();
           setRpSync('Synced with SQLite', true);
         } else if (loadRP().some(Boolean)) {
           markPending(rpChecks.map(check => check.checked));
@@ -3715,13 +3750,25 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
   let timeout;
   let version = '';
 
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ drafts, solved: [...solved] })); } catch {}
+  // Each workspace has its own key. Keep reading older combined saves as a fallback.
+  const draftKey = id => storageKey + ':draft:' + id;
+  const solvedKey = id => storageKey + ':solved:' + id;
+  function readStored(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-
+  for (const id of challengeIds) {
+    if (readStored(solvedKey(id)) === '1') solved.add(id);
+  }
+  window.addEventListener('storage', event => {
+    const id = challengeIds.find(id => event.key === solvedKey(id));
+    if (id && event.newValue === '1') {
+      solved.add(id);
+      updateChallengeProgress();
+    }
+  });
   function saveDraft() {
     drafts[workspace] = editor.value;
-    save();
+    try { localStorage.setItem(draftKey(workspace), editor.value); } catch {}
   }
 
   function updateChallengeProgress() {
@@ -3762,7 +3809,7 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
     workspace = id;
     select.value = id;
     const task = workspaces[id];
-    editor.value = typeof drafts[id] === 'string' ? drafts[id] : task.starter;
+    editor.value = readStored(draftKey(id)) ?? (typeof drafts[id] === 'string' ? drafts[id] : task.starter);
     get('pgTask').hidden = !task.cases;
     checkButton.hidden = !task.cases;
     get('pgLevel').textContent = task.level || '';
@@ -3810,7 +3857,7 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
     } else if (data.type === 'complete') {
       if (activeRun.check && data.passed === data.total) {
         solved.add(activeRun.workspace);
-        save();
+        try { localStorage.setItem(solvedKey(activeRun.workspace), '1'); } catch {}
         updateChallengeProgress();
       }
       if (!output.childElementCount) write('Finished with no output.');

@@ -73,13 +73,25 @@
   let timeout;
   let version = '';
 
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ drafts, solved: [...solved] })); } catch {}
+  // Each workspace has its own key. Keep reading older combined saves as a fallback.
+  const draftKey = id => storageKey + ':draft:' + id;
+  const solvedKey = id => storageKey + ':solved:' + id;
+  function readStored(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-
+  for (const id of challengeIds) {
+    if (readStored(solvedKey(id)) === '1') solved.add(id);
+  }
+  window.addEventListener('storage', event => {
+    const id = challengeIds.find(id => event.key === solvedKey(id));
+    if (id && event.newValue === '1') {
+      solved.add(id);
+      updateChallengeProgress();
+    }
+  });
   function saveDraft() {
     drafts[workspace] = editor.value;
-    save();
+    try { localStorage.setItem(draftKey(workspace), editor.value); } catch {}
   }
 
   function updateChallengeProgress() {
@@ -120,7 +132,7 @@
     workspace = id;
     select.value = id;
     const task = workspaces[id];
-    editor.value = typeof drafts[id] === 'string' ? drafts[id] : task.starter;
+    editor.value = readStored(draftKey(id)) ?? (typeof drafts[id] === 'string' ? drafts[id] : task.starter);
     get('pgTask').hidden = !task.cases;
     checkButton.hidden = !task.cases;
     get('pgLevel').textContent = task.level || '';
@@ -168,7 +180,7 @@
     } else if (data.type === 'complete') {
       if (activeRun.check && data.passed === data.total) {
         solved.add(activeRun.workspace);
-        save();
+        try { localStorage.setItem(solvedKey(activeRun.workspace), '1'); } catch {}
         updateChallengeProgress();
       }
       if (!output.childElementCount) write('Finished with no output.');
