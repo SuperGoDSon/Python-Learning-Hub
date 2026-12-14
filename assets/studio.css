@@ -1,0 +1,149 @@
+/* Studio layer. Layout first, followed by controls and optional motion. */
+:root {
+  --studio-ink: #f3f8fb;
+  --studio-mist: #a9bdc7;
+  --studio-accent: #a4ead9;
+  --studio-line: #a9d7e431;
+  --hub-type: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --hub-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body { background: #091116; color: var(--studio-ink); }
+body > nav.hub-masthead, body > nav.hub-masthead.scrolled {
+  background: #0d1820f5;
+  border: 1px solid var(--studio-line);
+  box-shadow: 0 8px 28px #0003;
+}
+@supports (backdrop-filter: blur(14px)) {
+  body > nav.hub-masthead, body > nav.hub-masthead.scrolled {
+    background: #0d1820d8;
+    backdrop-filter: blur(14px) saturate(125%);
+  }
+}
+.hub-masthead .brand { color: var(--studio-ink); }
+.hub-masthead .brand .logo { overflow: hidden; border-radius: 30%; }
+.hub-masthead .brand .logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hub-masthead a[aria-current="page"] { color: #ddfff6; }
+body > nav.hub-masthead .nav-cta { color: var(--studio-accent) !important; background: #153333; }
+
+body > .hero.studio-hero {
+  isolation: isolate;
+  width: min(1400px, calc(100% - 2rem));
+  margin: .6rem auto 0;
+  min-height: 0;
+  padding: clamp(1.4rem, 5.5vw, 4.7rem) 0;
+  border-radius: clamp(18px, 3.3vw, 38px);
+  background: radial-gradient(ellipse at 76% 30%, #1a3846, #0b1720 61%, #0a141c 100%);
+  border: 1px solid var(--studio-line);
+}
+body > .hero.studio-hero::before, body > .hero.studio-hero::after { display: none; }
+html[data-hub-view] .studio-hero .hero-grid {
+  width: min(1220px, calc(100% - clamp(2rem, 8vw, 7.6rem)));
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  gap: clamp(1rem, 3.8vw, 3.8rem);
+}
+.studio-hero .hero-grid > :first-child > * { animation: none; }
+.studio-copy .eyebrow, .studio-lesson .eyebrow {
+  color: var(--studio-accent);
+  font: 650 .72rem/1.4 var(--hub-mono);
+  letter-spacing: .09em;
+}
+.studio-copy .eyebrow span, .studio-lesson .eyebrow span { margin-inline: .22em; opacity: .63; }
+.studio-hero .studio-copy h1 {
+  font-size: clamp(2.5rem, 6.25vw, 5.55rem);
+  font-weight: 725;
+  line-height: .98;
+  letter-spacing: -.072em;
+  margin: .63rem 0 1.05rem;
+  text-wrap: balance;
+  color: var(--studio-ink);
+}
+.studio-hero .hero-accent { color: var(--studio-accent); -webkit-text-fill-color: currentColor; background: none; }
+.studio-hero .studio-copy .lead { color: #c3d3db; max-width: 35ch; font-size: clamp(.98rem, 1.5vw, 1.23rem); margin-block: 0 1.2rem; }
+.studio-hero .hero-actions { gap: .65rem; flex-wrap: wrap; }
+.studio-hero .hero-actions .btn { min-height: 46px; text-align: center; font-size: .86rem; font-weight: 700; padding: .68rem .95rem; }
+.studio-hero .hero-actions .btn-primary { background: #b4f0e3; color: #092425; }
+.studio-hero .hero-actions .btn-secondary { color: #eef8f8; background: #182b387c; border-color: #b2d7e34a; }
+.studio-hero .hero-actions .btn:hover { transform: translateY(-2px); }
+.studio-meta { color: var(--studio-mist); font-size: .78rem; margin-top: .85rem; }
+.studio-meta span { margin-inline: .23em; }
+.studio-art {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 6 / 4.6;
+  border-radius: clamp(14px, 2.4vw, 27px);
+  border: 1px solid #b0e9ef30;
+  background: #0d242d;
+  box-shadow: 0 22px 52px #0005;
+}
+.studio-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 56% 49%; }
+.studio-art figcaption {
+  position: absolute;
+  inset: auto .65rem .65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem .6rem;
+  padding: .57rem .77rem;
+  border: 1px solid #a5e6eb38;
+  border-radius: 12px;
+  background: #101e27ed;
+  color: #b9ced7;
+  font: 650 clamp(.60rem, 1vw, .76rem)/1.25 var(--hub-mono);
+}
+.studio-art figcaption code { color: #e7f6fa; font-size: 1.03em; overflow-wrap: anywhere; }
+.studio-art figcaption code span { color: var(--studio-accent); }
+
+body>main .learning-hub { padding-block: clamp(1.4rem, 4vw, 3.8rem) 1rem; }
+body>main .learning-hub .section-head h2 { color: var(--studio-ink); }
+body>main .learning-hub .section-head p { color: var(--studio-mist); }
+body>main .learning-hub .learning-card { min-height: 0; border-radius: clamp(15px, 2vw, 24px); border-color: var(--studio-line); background: #111e26; }
+.learning-hub .lc-preview { border-bottom: 1px solid #829fac37; }
+.learning-hub .lc-road { background: #193235; }
+.learning-hub .lc-challenge { text-wrap: pretty; }
+.learning-hub .lc-content { padding-bottom: 1.05rem; }
+
+.studio-lesson {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 2.9vw, 1.65rem);
+  background: linear-gradient(145deg, #173239, #111f29);
+  border: 1px solid var(--studio-line);
+  border-radius: 21px;
+  color: #e7f2f5;
+}
+.studio-lesson[hidden] { display: none !important; }
+.studio-lesson h3 { margin: .28rem 0 .58rem; font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -.04em; }
+.studio-lesson ol { padding-left: 1.4rem; margin: 0 0 .65rem; }
+.studio-lesson li { padding-block: .18rem; }
+.studio-lesson code { color: var(--studio-accent); }
+.studio-lesson details { margin: .7rem 0; }
+.studio-lesson summary { cursor: pointer; }
+.studio-lesson pre { margin: .35rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.studio-lesson a { color: #bcf8e8; text-underline-offset: .22em; }
+
+@media (max-width: 840px) {
+  html[data-hub-view] .studio-hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .studio-hero .studio-copy h1 { font-size: clamp(2.45rem, 10.8vw, 4.8rem); }
+  .studio-art { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 470px) {
+  body > .hero.studio-hero { width: calc(100% - .85rem); }
+  html[data-hub-view] .studio-hero .hero-grid { width: calc(100% - 1.65rem); }
+  .studio-hero .hero-actions { gap: .45rem; }
+  .studio-hero .hero-actions .btn { width: 100%; }
+  .studio-hero .studio-copy .lead { margin-bottom: .86rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-copy { animation: studio-in .58s ease-out both; }
+  .studio-art { animation: studio-in .72s .07s ease-out both; }
+  .studio-art img { transition: transform .55s cubic-bezier(.22,.75,.28,1); }
+  @media (hover: hover) { .studio-art:hover img { transform: scale(1.04); } }
+  @keyframes studio-in { from { opacity: .25; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-copy, .studio-art, .studio-art img { animation: none !important; transition: none !important; transform: none !important; }
+}
