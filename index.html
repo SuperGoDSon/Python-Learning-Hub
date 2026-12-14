@@ -17,27 +17,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Learn Python with a real browser playground, interactive coding challenges, a knowledge quiz, and a step-by-step roadmap." />
+  <meta name="description" content="Write and run your first Python program in the browser, then try four coding challenges, a quiz, and the Rune Dash game." />
   <link rel="canonical" href="https://supergodson.github.io/Python-Learning-Hub/" />
   <meta name="theme-color" content="#0d1016" />
   <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22%230b151e%22%2F%3E%3Cpath%20fill%3D%22%2399e4df%22%20d%3D%22M10%209h25c10.7%200%2018.5%207.1%2018.5%2016.5S45.7%2042%2035%2042h-6l-7-8h12.7c6.2%200%2010.3-3.4%2010.3-8.5S40.9%2017%2034.7%2017H18v32l-8%206V9Z%22%2F%3E%3Cpath%20fill%3D%22%23f4fbf9%22%20d%3D%22M36%2046h17v7H30z%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/webp" href="assets/studio-mark.webp" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Python-Learning-Hub" />
-  <meta property="og:title" content="Python-Learning-Hub — Learn Programming the Professional Way" />
-  <meta property="og:description" content="Real Python running in your browser, interactive examples, a step-by-step roadmap, a knowledge quiz, and verified free learning resources." />
+  <meta property="og:title" content="Python Learning Hub | Run your first Python program" />
+  <meta property="og:description" content="Start with a five-minute lesson. Then run your own Python, solve challenges, or play Rune Dash." />
   <meta property="og:url" content="https://supergodson.github.io/Python-Learning-Hub/" />
   <meta property="og:image" content="https://supergodson.github.io/Python-Learning-Hub/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Python-Learning-Hub — learn programming the professional way" />
+  <meta property="og:image:alt" content="Python Learning Hub with its glass serpent mark" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Python-Learning-Hub" />
-  <meta name="twitter:description" content="Real Python in your browser, interactive examples, a learning roadmap, a quiz, and verified free resources." />
+  <meta name="twitter:description" content="Start with a five-minute lesson. Then run your own Python, solve challenges, or play Rune Dash." />
   <meta name="twitter:image" content="https://supergodson.github.io/Python-Learning-Hub/assets/og-card.png" />
   <title>Python Learning Hub · Learn by writing code</title>
   <!-- BEGIN LEARNER NOTE: 🎨 BASE DESIGN
@@ -824,70 +823,6 @@
     .quiz-score { text-align: center; padding: .8rem 0 .3rem; }
     .quiz-score b { font-size: 2.6rem; letter-spacing: -.03em; }
     .quiz-score p { color: var(--muted); margin-top: .45rem; }
-
-    /* ---------- SQLite leaderboard ---------- */
-    .lb-card {
-      max-width: 760px;
-      margin-top: 1rem;
-      padding: 1.3rem 1.4rem 1.4rem;
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .lb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
-    .lb-head h3 { font-size: 1.05rem; letter-spacing: -.01em; }
-    .lb-badge {
-      font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-      color: #6ee7b7; border: 1px solid rgba(52, 211, 153, .35);
-      border-radius: 999px; padding: .18rem .55rem;
-    }
-    .lb-form {
-      display: grid; gap: .5rem;
-      padding: .9rem;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .025);
-      margin-bottom: 1rem;
-    }
-    .lb-form label { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .lb-row { display: flex; gap: .55rem; flex-wrap: wrap; }
-    .lb-row input {
-      flex: 1; min-width: 160px;
-      font: inherit; color: var(--text);
-      background: rgba(2, 6, 23, .55);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .55rem .75rem;
-      transition: border-color .2s ease;
-    }
-    .lb-row input:hover { border-color: var(--border-strong); }
-    .lb-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
-    .lb-msg { min-height: 1.2rem; font-size: .8rem; color: var(--muted); }
-    .lb-msg.good { color: #6ee7b7; }
-    .lb-msg.badf { color: #fda4af; }
-    .lb-list { list-style: none; display: grid; gap: .4rem; }
-    .lb-item {
-      display: flex; align-items: center; gap: .7rem;
-      padding: .55rem .7rem;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, .025);
-    }
-    .lb-item.top { border-color: rgba(250, 204, 21, .35); background: rgba(250, 204, 21, .06); }
-    .lb-rank { min-width: 1.8rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .lb-item.top .lb-rank { color: var(--warning); }
-    .lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lb-score { font-weight: 800; font-variant-numeric: tabular-nums; }
-    .lb-empty { color: var(--muted); font-size: .85rem; }
-    @media (max-width: 560px) {
-      .lb-row { flex-direction: column; }
-      .lb-row .btn { width: 100%; justify-content: center; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .quiz-option, .quiz-dots span { transition: none; }
-    }
 
     /* ---------- Roadmap tracker ---------- */
     .roadmap-progress {
@@ -1862,9 +1797,6 @@ body>main .pg-workspace,body>main .pg-editor,body>main .terminal,#rune-dash .run
 @keyframes screen-line{from{transform:scaleX(.04);opacity:0}to{transform:scaleX(1);opacity:1}}
 @media (hover:hover){body>main :is(.learning-card,.card,.resource,.mini-card):hover{transform:translate3d(0,-2px,0);border-color:#57717b;box-shadow:0 14px 32px #0005}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400..800&amp;display=swap">
 <!-- BEGIN LEARNER NOTE: 📱 TYPE AND SMALL SCREENS
      Media queries apply different layout rules at different screen sizes. Text and controls are still the same HTML on a phone.
      END LEARNER NOTE -->
@@ -2004,12 +1936,12 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
 @media(max-width:680px){body>main .hub-destinations{grid-template-columns:1fr;gap:.56rem}.lc-preview{min-height:0;padding:.68rem .8rem}.lc-preview ol{gap:.16rem}.hero .hero-sample .mini-code{padding:.74rem}.hero .hero-sample .mini-code,.hero .hero-sample .mini-code code{font-size:.72rem;line-height:1.59}.hero .hero-sample .hero-output{padding:.55rem .74rem .67rem}.hero .sample-caption{padding:.55rem .72rem}.hero .sample-file-icon{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){.lc-arrow{transition:none}}
 </style>
+  <link rel="stylesheet" href="assets/studio.css" />
 </head>
 <!-- BEGIN LEARNER NOTE: 🧱 VISIBLE PAGE
      The body contains the navigation, content, footer, and scripts. Start here if you are learning HTML before CSS or JavaScript.
      END LEARNER NOTE -->
 <body>
-  <div class="hub-intro" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg><span class="hub-intro-name">Python Learning Hub</span><span class="hub-intro-line"></span></div>
 
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- BEGIN LEARNER NOTE: 🧭 NAVIGATION
@@ -2018,7 +1950,7 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
        END LEARNER NOTE -->
   <nav class="hub-masthead" aria-label="Main navigation">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" focusable="false" aria-hidden="true" data-mark="folded-p"><path fill="#99e4df" d="M10 9h25c10.7 0 18.5 7.1 18.5 16.5S45.7 42 35 42h-6l-7-8h12.7c6.2 0 10.3-3.4 10.3-8.5S40.9 17 34.7 17H18v32l-8 6V9Z"/><path fill="#f4fbf9" d="M36 46h17v7H30z"/></svg></span><span>Python Learning Hub</span></a>
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><img src="assets/studio-mark.webp" width="40" height="40" alt="" /></span><span>Python Learning Hub</span></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span aria-hidden="true"></span></button>
       <div class="nav-links" id="navLinks">
         <div class="hub-menu-links">
@@ -2029,37 +1961,22 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
     </div>
   </nav>
 
-  <!-- BEGIN LEARNER NOTE: 👋 HOME INTRO AND CODE PREVIEW
-       The h1 introduces the Hub. The figure pairs the starter example with its output. A pre element preserves code spacing and line breaks.
-       END LEARNER NOTE -->
-  <header class="hero" id="top">
+  <!-- 🐍 Home: the headline, two ways to start, and the pictorial mark. -->
+  <header class="hero studio-hero" id="top">
     <div class="container hero-grid">
-      <div>
-        <p class="eyebrow"><span aria-hidden="true">›_</span> Interactive Python course</p>
-        <h1>Learn Python.<br><span class="hero-accent">Build by doing.</span></h1>
-        <p class="lead">Write your first line, tackle real coding challenges, and build toward your own projects. All in your browser.</p>
+      <div class="studio-copy">
+        <p class="eyebrow">PYTHON LEARNING HUB <span aria-hidden="true">/</span> START HERE</p>
+        <h1>Your first line<br> <span class="hero-accent">of Python.</span></h1>
+        <p class="lead">Change a line, run it, and see what happens. When you’re ready, try a challenge or open the playground and write something of your own.</p>
         <div class="hero-actions">
-          <!-- BEGIN CODE EXAMPLE: 🔗 READ A LINK, PART BY PART
-               The a tag makes a link, class supplies the styling, and href supplies the destination. Open playground is the visible label. Keep the closing a tag at the end of the label.
-               END CODE EXAMPLE -->
-          <a class="btn btn-primary" href="#playground">Open playground</a>
-          <a class="btn btn-secondary" href="#roadmap">Explore roadmap</a>
+          <a class="btn btn-primary" href="?page=playground&amp;lesson=first">Start the five-minute lesson <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-secondary" href="#playground">Open playground</a>
         </div>
+        <p class="studio-meta">Runs in your browser <span aria-hidden="true">·</span> No account needed</p>
       </div>
-
-      <figure class="hero-panel hero-sample" aria-label="Example Python program and output">
-        <figcaption class="panel-label sample-caption"><span class="sample-file-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5m6-10 5 5-5 5m-2-12-2 14"/></svg></span><span class="sample-file">first_steps.py<small>Starter example</small></span><span class="hero-language">Python</span></figcaption>
-        <pre class="mini-code"><code><span class="cm"># Small steps add up.</span>
-skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>, <span class="str">"functions"</span>]
-
-<span class="kw">for</span> step, skill <span class="kw">in</span> <span class="fn">enumerate</span>(skills, start=<span class="num2">1</span>):
-    <span class="fn">print</span>(<span class="str">f"{step}. Practice {skill}"</span>)</code></pre>
-        <div class="hero-output">
-          <span class="hero-output-label"><span aria-hidden="true">›_</span> Output</span>
-          <pre>1. Practice variables
-2. Practice loops
-3. Practice functions</pre>
-        </div>
+      <figure class="studio-art">
+        <img src="assets/studio-hero.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+        <figcaption><span>01 / FIRST PROGRAM</span><code><span>print</span>("Hello, Python!")</code></figcaption>
       </figure>
     </div>
   </header>
@@ -2073,9 +1990,10 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
          END LEARNER NOTE -->
     <section class="learning-hub" aria-labelledby="learning-heading">
       <div class="section-head">
-        <h2 id="learning-heading">Your learning space</h2>
-        <p>Review your progress and choose what to practice next.</p>
+        <h2 id="learning-heading">What do you want to try?</h2>
+        <p>Pick a starting point. Your checkmarks and solved challenges stay in this browser.</p>
       </div>
+      <!-- 🧭 These three cards preview real work from each section. -->
       <div class="learning-grid hub-destinations">
         <a class="learning-card hub-destination" href="#roadmap">
           <div class="lc-preview lc-road" aria-hidden="true"><span class="lc-label">01  /  YOUR PATH</span><ol><li>Fundamentals</li><li>Control flow and collections</li><li>Mini projects</li></ol></div>
@@ -2100,12 +2018,28 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
         <h2>Python playground</h2>
         <p>Experiment with real Python or test your solution to a challenge. The runtime downloads on your first run.</p>
       </div>
+      <!-- 🧪 The first lesson has its own draft; it never overwrites free practice. -->
+      <aside class="studio-lesson" id="firstLesson" aria-labelledby="firstLessonTitle" hidden>
+        <p class="eyebrow">FIRST LESSON <span aria-hidden="true">/</span> ABOUT FIVE MINUTES</p>
+        <h3 id="firstLessonTitle">Say hello with Python</h3>
+        <ol>
+          <li>Click <strong>Run code</strong>. Look for <code>Hello, Python!</code> in Output.</li>
+          <li>Change the words inside the quotes. Run it again and compare the result.</li>
+          <li>Add a second <code>print()</code> line. What order do the two messages appear in?</li>
+        </ol>
+        <details><summary>See the hint and a sample answer</summary>
+          <p>Python runs these lines from top to bottom.</p><pre><code>print("Hello, Python!")
+print("This is my second line.")</code></pre>
+        </details>
+        <a href="#challenges">Next: try the even numbers challenge <span aria-hidden="true">↗</span></a>
+      </aside>
       <div class="pg-window">
         <div class="pg-challenge" id="challenges">
           <div class="pg-select">
             <label for="pgChallenge">Workspace</label>
             <select id="pgChallenge">
               <option value="sandbox">Free practice</option>
+              <option value="first">First lesson: Say hello</option>
               <option value="even">Sum the even numbers</option>
               <option value="frequency">Count word frequencies</option>
               <option value="dedupe">Remove duplicates in order</option>
@@ -2136,7 +2070,7 @@ skills = [<span class="str">"variables"</span>, <span class="str">"loops"</span>
             <!-- BEGIN CODE EXAMPLE: ⌨️ AN EDITABLE TEXT BOX
                  A textarea can hold multiple lines. The text between the tags is the starter program. Its spacing is part of Python syntax, so avoid reindenting that text with the surrounding HTML.
                  END CODE EXAMPLE -->
-            <textarea id="pgEditor" class="pg-editor" aria-keyshortcuts="Control+Enter Meta+Enter" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="pgKeys" wrap="off"># Edit this program, then run it.
+            <textarea id="pgEditor" class="pg-editor" maxlength="65536" aria-keyshortcuts="Control+Enter Meta+Enter" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="pgKeys" wrap="off"># Edit this program, then run it.
 skills = ["variables", "loops", "functions"]
 
 for step, skill in enumerate(skills, start=1):
@@ -2150,7 +2084,7 @@ for step, skill in enumerate(skills, start=1):
         <details class="pg-input">
           <summary>Program input</summary>
           <label for="pgStdin">Enter one line for each call to <code>input()</code>.</label>
-          <textarea id="pgStdin" rows="2" spellcheck="false"></textarea>
+          <textarea id="pgStdin" rows="2" maxlength="32768" spellcheck="false"></textarea>
         </details>
       </div>
       <p class="pg-note" id="pgKeys"><kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd> to run · <kbd>Tab</kbd> indents · <kbd>Esc</kbd> then <kbd>Tab</kbd> moves focus · Drafts and solved challenges are saved in this browser.</p>
@@ -2515,22 +2449,6 @@ if __name__ == '__main__':
           <button class="btn btn-primary" id="quizNext" type="button" disabled>Next</button>
         </div>
       </div>
-      <div class="lb-card reveal" id="lbCard" hidden>
-        <div class="lb-head">
-          <h3>Top scores</h3>
-          <span class="lb-badge">SQLite</span>
-        </div>
-        <form class="lb-form" id="lbForm" hidden>
-          <label for="lbName">Save this result to the local leaderboard</label>
-          <div class="lb-row">
-            <input id="lbName" name="name" type="text" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Your name" required />
-            <button class="btn btn-primary" type="submit">Submit score</button>
-          </div>
-          <p class="lb-msg" id="lbMsg" role="status"></p>
-        </form>
-        <p class="lb-empty" id="lbEmpty">No scores yet. Finish the quiz to be first.</p>
-        <ol class="lb-list" id="lbList" aria-label="Top quiz scores"></ol>
-      </div>
     </section>
 
     <!-- BEGIN LEARNER NOTE: ✅ ROADMAP
@@ -2859,15 +2777,15 @@ if __name__ == '__main__':
     <section id="privacy" class="hub-info" aria-labelledby="privacy-title">
       <span class="kicker">Site information</span>
       <h1 id="privacy-title">Privacy</h1>
-      <p class="hub-info-note">Updated 10 December 2026 · Applies to the public Python Learning Hub.</p>
+      <p class="hub-info-note">Updated 14 December 2026 · Applies to the public Python Learning Hub.</p>
       <h2>What stays in your browser</h2>
       <p>No account is needed. The site saves your playground drafts, completed challenges, and roadmap checkmarks in this browser. The built-in learning tools don’t upload those records to the Hub. Changes don’t sync across devices or browser profiles.</p>
       <h2>What outside services receive</h2>
-      <p>GitHub Pages hosts the site. Google Fonts supplies fonts, and jsDelivr supplies Pyodide for the playground. Your browser contacts these services as needed, and they may process request information such as your IP address. External resources and GitHub links are governed by their own privacy policies.</p>
+      <p>GitHub Pages hosts the site and can receive basic web request information, such as your IP address. The playground loads its Python runtime from jsDelivr when you click Run or Check solution. jsDelivr receives the request for those files; the Hub does not send your code or progress to it. Links that take you elsewhere are covered by those sites’ own policies.</p>
       <h2>How to remove saved work</h2>
       <p>Copy anything you want to keep, then clear the site data for this website in your browser settings. This removes local drafts, challenge progress, and roadmap checkmarks. On a shared device, use a private window or clear site data when you finish.</p>
       <h2>What not to enter</h2>
-      <p>Never put passwords, API keys, student IDs, private records, or payment details into the editor. Run only code you understand. If you write or run code that makes network requests, that code may send information outside your browser.</p>
+      <p>Never put passwords, API keys, student IDs, private records, or payment details into the editor. Run only code you understand. Python runs in a background worker to keep the page responsive, but that worker is not a security sandbox. Code that makes network requests can send information outside your browser.</p>
     </section>
 
     <!-- BEGIN LEARNER NOTE: 📋 SITE USE
@@ -3158,80 +3076,6 @@ if __name__ == '__main__':
       nameInput.focus();
     });
 
-    // Optional SQLite API, available when the site is served by the Rust server.
-    const CLIENT_KEY = 'plh-client-v1';
-
-    async function hasBackend() {
-      try {
-        const response = await fetch('./', { method: 'HEAD', cache: 'no-store' });
-        return response.ok && response.headers.get('x-plh-backend') === 'sqlite';
-      } catch {
-        return false;
-      }
-    }
-
-    async function apiFetch(path, options = {}) {
-      const headers = { Accept: 'application/json', ...(options.headers || {}) };
-      if (options.body) headers['Content-Type'] = 'application/json';
-      const response = await fetch(path, { ...options, headers });
-      if (!response.ok) {
-        let message = 'Request failed';
-        try {
-          const body = await response.json();
-          if (body && body.error) message = body.error;
-        } catch {}
-        throw new Error(message);
-      }
-      if (response.status === 204) return null;
-      return response.json();
-    }
-
-    function getClientId() {
-      try {
-        let id = localStorage.getItem(CLIENT_KEY);
-        if (!id) {
-          id = (window.crypto && typeof crypto.randomUUID === 'function')
-            ? crypto.randomUUID()
-            : 'client-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-          localStorage.setItem(CLIENT_KEY, id);
-        }
-        return id;
-      } catch {
-        return 'client-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-      }
-    }
-
-    function renderLeaderboard(entries) {
-      if (!lbList || !lbEmpty) return;
-      lbList.innerHTML = '';
-      entries.forEach((entry) => {
-        const item = document.createElement('li');
-        item.className = 'lb-item' + (entry.rank === 1 ? ' top' : '');
-        item.setAttribute('aria-label', 'Rank ' + entry.rank + ', ' + entry.name + ', ' + entry.score + ' out of ' + entry.total);
-        const rank = document.createElement('span');
-        rank.className = 'lb-rank';
-        rank.textContent = '#' + entry.rank;
-        const name = document.createElement('span');
-        name.className = 'lb-name';
-        name.textContent = entry.name;
-        const score = document.createElement('span');
-        score.className = 'lb-score';
-        score.textContent = entry.score + ' / ' + entry.total;
-        item.append(rank, name, score);
-        lbList.appendChild(item);
-      });
-      lbEmpty.hidden = entries.length > 0;
-      lbList.hidden = entries.length === 0;
-    }
-
-    async function loadLeaderboard() {
-      if (!lbAvailable) return;
-      try {
-        const data = await apiFetch('api/leaderboard?limit=10');
-        renderLeaderboard(Array.isArray(data.entries) ? data.entries : []);
-      } catch {}
-    }
-
     // Quiz
     // CODE EXAMPLE: ❓ READ AN ANSWER KEY
     // Each item stores a question, choices, the correct choice number, and an explanation. JavaScript counts choices from zero: answer: 1 points to the second option.
@@ -3256,26 +3100,7 @@ if __name__ == '__main__':
     let quizIndex = 0;
     let quizScore = 0;
     let quizDone = [];
-    const lbCard = document.getElementById('lbCard');
-    const lbForm = document.getElementById('lbForm');
-    const lbName = document.getElementById('lbName');
-    const lbMsg = document.getElementById('lbMsg');
-    const lbList = document.getElementById('lbList');
-    const lbEmpty = document.getElementById('lbEmpty');
-    const lbSubmit = lbForm ? lbForm.querySelector('button[type="submit"]') : null;
-    const LB_NAME_KEY = 'plh-name-v1';
-    let lbAvailable = false;
     let quizComplete = false;
-
-    const showScoreForm = () => {
-      if (!lbAvailable || !lbCard || !lbForm || !lbName || !lbMsg) return;
-      lbCard.hidden = false;
-      lbForm.hidden = false;
-      lbMsg.textContent = '';
-      lbMsg.className = 'lb-msg';
-      try { lbName.value = localStorage.getItem(LB_NAME_KEY) || ''; } catch { lbName.value = ''; }
-      if (lbSubmit) lbSubmit.disabled = false;
-    };
 
     const buildDots = () => {
       quizDots.innerHTML = '';
@@ -3361,7 +3186,6 @@ if __name__ == '__main__':
       quizNext.textContent = 'Restart quiz';
       quizNext.disabled = false;
       quizComplete = true;
-      showScoreForm();
       updateDots();
       updateBar();
     };
@@ -3371,9 +3195,6 @@ if __name__ == '__main__':
       quizScore = 0;
       quizDone = [];
       quizComplete = false;
-      if (lbForm) lbForm.hidden = true;
-      if (lbMsg) { lbMsg.textContent = ''; lbMsg.className = 'lb-msg'; }
-      if (lbSubmit) lbSubmit.disabled = false;
       document.getElementById('quizFeedbackView')?.replaceWith(quizFeedback);
       buildDots();
       renderQuestion();
@@ -3390,190 +3211,63 @@ if __name__ == '__main__':
       });
     }
 
-    if (lbForm && lbName && lbMsg && lbSubmit) {
-      lbForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        if (!lbAvailable || !quizComplete || lbSubmit.disabled) return;
-        const nameChars = Array.from(lbName.value.trim().replace(/\s+/g, ' '));
-        if (nameChars.length < 2) {
-          lbMsg.textContent = 'Enter a name with at least 2 characters.';
-          lbMsg.className = 'lb-msg badf';
-          lbName.focus();
-          return;
-        }
-        const name = nameChars.slice(0, 20).join('');
-        lbSubmit.disabled = true;
-        lbMsg.textContent = 'Saving…';
-        lbMsg.className = 'lb-msg';
-        try {
-          const data = await apiFetch('api/quiz-attempts', {
-            method: 'POST',
-            body: JSON.stringify({ name, score: quizScore, total: QUIZ.length })
-          });
-          try { localStorage.setItem(LB_NAME_KEY, name); } catch {}
-          lbMsg.textContent = 'Saved — personal best ' + data.best + ' / ' + data.attempt.total + ', rank #' + data.rank + '.';
-          lbMsg.className = 'lb-msg good';
-          loadLeaderboard();
-        } catch (error) {
-          lbMsg.textContent = error.message || 'Could not save the score.';
-          lbMsg.className = 'lb-msg badf';
-          lbSubmit.disabled = false;
-        }
-      });
-    }
-
-    // Roadmap tracker (saved in the browser and, when available, SQLite)
+    // ✅ Roadmap progress stays in the browser. Keep the original key for existing learners.
     const RP_KEY = 'plh-roadmap-v1';
+    const pendingKey = RP_KEY + '-pending';
     const rpChecks = [...document.querySelectorAll('.tl-check input')];
     const rpBar = document.getElementById('rpBar');
     const rpCount = document.getElementById('rpCount');
     const rpPct = document.getElementById('rpPct');
     const rpSync = document.getElementById('rpSync');
-    const RP_PENDING_KEY = RP_KEY + '-pending';
-    let rpClientId = null;
-    let rpEdits = 0;
-    let memoryPending = null;
-    let rpSaveQueue = Promise.resolve();
 
-    const loadRP = () => {
+    function loadRoadmap() {
       try {
-        const saved = JSON.parse(localStorage.getItem(RP_KEY));
-        return Array.isArray(saved) ? saved : [];
-      } catch { return []; }
-    };
-    const saveRP = values => {
-      try { localStorage.setItem(RP_KEY, JSON.stringify(values)); } catch {}
-    };
-    const readPending = () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(RP_PENDING_KEY));
-        return saved && Array.isArray(saved.values) ? saved : memoryPending;
-      } catch { return memoryPending; }
-    };
-    const markPending = values => {
-      const edit = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2), values };
-      rpEdits++;
-      memoryPending = edit;
-      try {
-        localStorage.setItem(RP_PENDING_KEY, JSON.stringify(edit));
-        memoryPending = null;
-      } catch {}
-      saveRP(values);
-    };
-    const setRpSync = (text, synced) => {
-      if (!rpSync) return;
-      rpSync.textContent = text;
-      rpSync.classList.toggle('on', Boolean(synced));
-    };
-    const pushRP = () => {
-      if (!rpClientId) return Promise.resolve();
-      const send = async () => {
-        const edit = readPending();
-        if (!edit) return;
-        setRpSync('Saving…', false);
-        await apiFetch('api/progress/' + encodeURIComponent(rpClientId), {
-          method: 'PUT', body: JSON.stringify({ completed: edit.values })
-        });
-        if (readPending()?.id === edit.id) {
-          try { localStorage.removeItem(RP_PENDING_KEY); } catch {}
-          memoryPending = null;
-          setRpSync('Synced with SQLite', true);
+        // The former local-server version could leave a newer pending edit.
+        const pending = JSON.parse(localStorage.getItem(pendingKey));
+        if (Array.isArray(pending?.values)) {
+          localStorage.setItem(RP_KEY, JSON.stringify(pending.values));
+          localStorage.removeItem(pendingKey);
         }
-      };
-      // Serialize writes from multiple tabs when the browser supports Web Locks.
-      rpSaveQueue = rpSaveQueue.then(() => navigator.locks
-        ? navigator.locks.request(RP_PENDING_KEY, send)
-        : send()).catch(() => setRpSync('Browser storage', false));
-      return rpSaveQueue;
-    };
-    const updateRP = () => {
-      const done = rpChecks.filter(c => c.checked).length;
+        const values = JSON.parse(localStorage.getItem(RP_KEY));
+        return Array.isArray(values) ? values : [];
+      } catch { return []; }
+    }
+
+    function displayRoadmap(values) {
+      rpChecks.forEach((check, index) => {
+        check.checked = Boolean(values[index]);
+        check.closest('.tl-item')?.classList.toggle('done', check.checked);
+      });
+      const done = rpChecks.filter(check => check.checked).length;
       const pct = Math.round(done / rpChecks.length * 100);
       rpBar.style.width = pct + '%';
       document.getElementById('hubRoadmap').textContent = done + ' of ' + rpChecks.length + ' milestones complete';
       rpCount.textContent = done + ' of ' + rpChecks.length + ' milestones';
       rpPct.textContent = pct + '% complete';
-    };
-
-    const displayRoadmap = values => {
-      rpChecks.forEach((check, index) => {
-        check.checked = Boolean(values[index]);
-        check.closest('.tl-item')?.classList.toggle('done', check.checked);
-      });
-      updateRP();
-    };
-    if (rpChecks.length && rpBar) {
-      displayRoadmap(readPending()?.values || loadRP());
-      window.addEventListener('storage', event => {
-        if (event.key === RP_KEY || event.key === null) {
-          rpEdits++;
-          displayRoadmap(readPending()?.values || loadRP());
-        }
-      });
-      rpChecks.forEach((c, i) => {
-        c.addEventListener('change', () => {
-          const stored = readPending()?.values || loadRP();
-          const values = rpChecks.map((check, index) =>
-            index === i || stored[index] === undefined ? check.checked : Boolean(stored[index]));
-          markPending(values);
-          displayRoadmap(values);
-          pushRP();
-        });
-      });
-      document.getElementById('rpReset')?.addEventListener('click', () => {
-        rpChecks.forEach(c => {
-          c.checked = false;
-          c.closest('.tl-item')?.classList.remove('done');
-        });
-        markPending(rpChecks.map(() => false));
-        updateRP();
-        pushRP();
-      });
     }
 
-    // A pending browser edit takes priority until SQLite acknowledges that edit.
-    const syncRoadmap = async () => {
-      if (!rpChecks.length || !rpBar) return;
-      rpClientId = getClientId();
-      if (readPending()) {
-        await pushRP();
-        return;
-      }
-      const editsAtStart = rpEdits;
-      setRpSync('Syncing with SQLite…', false);
+    function saveRoadmap(values) {
+      displayRoadmap(values);
       try {
-        const remote = await apiFetch('api/progress/' + encodeURIComponent(rpClientId));
-        if (readPending()) {
-          await pushRP();
-        } else if (rpEdits !== editsAtStart) {
-          // A newer edit was already sent while the GET was in flight.
-          return;
-        } else if (remote && remote.updated_at) {
-          const values = Array.isArray(remote.completed) ? remote.completed : [];
-          displayRoadmap(values);
-          saveRP(rpChecks.map(check => check.checked));
-          setRpSync('Synced with SQLite', true);
-        } else if (loadRP().some(Boolean)) {
-          markPending(rpChecks.map(check => check.checked));
-          await pushRP();
-        } else {
-          setRpSync('Synced with SQLite', true);
-        }
+        localStorage.setItem(RP_KEY, JSON.stringify(values));
+        rpSync.textContent = 'Saved in this browser';
       } catch {
-        setRpSync('Browser storage', false);
+        rpSync.textContent = 'Browser storage unavailable';
       }
-    };
+    }
 
-    const connectBackend = async () => {
-      if (!(await hasBackend())) return;
-      lbAvailable = true;
-      if (lbCard) lbCard.hidden = false;
-      if (quizComplete) showScoreForm();
-      loadLeaderboard();
-      await syncRoadmap();
-    };
-    connectBackend();
-    window.addEventListener('online', connectBackend);
+    if (rpChecks.length && rpBar) {
+      displayRoadmap(loadRoadmap());
+      window.addEventListener('storage', event => {
+        if (event.key === RP_KEY || event.key === null) displayRoadmap(loadRoadmap());
+      });
+      rpChecks.forEach(check => check.addEventListener('change', () => {
+        saveRoadmap(rpChecks.map(item => item.checked));
+      }));
+      document.getElementById('rpReset')?.addEventListener('click', () => {
+        saveRoadmap(rpChecks.map(() => false));
+      });
+    }
 
     // Footer year
     const yearEl = document.getElementById('year');
@@ -3688,11 +3382,12 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
   const resetButton = get('pgReset');
   const initialOutput = output.textContent;
   const workerSource = get('python-worker-source').textContent;
-  const workerUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+
   const storageKey = 'plh-workspaces-v1';
 
   const workspaces = {
     sandbox: { starter: editor.defaultValue },
+    first: { starter: 'print("Hello, Python!")\n' },
     even: {
       level: 'Beginner',
       prompt: 'Implement sum_even(numbers) to return the sum of only the even integers. An empty list should return 0.',
@@ -3739,12 +3434,12 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
     },
   };
 
-  const challengeIds = Object.keys(workspaces).filter((id) => id !== 'sandbox');
+  const challengeIds = Object.keys(workspaces).filter((id) => Boolean(workspaces[id].cases));
   let saved;
   try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
   const drafts = saved?.drafts && typeof saved.drafts === 'object' ? saved.drafts : {};
   const solved = new Set(challengeIds.filter((id) => Array.isArray(saved?.solved) && saved.solved.includes(id)));
-  let workspace = 'sandbox';
+  let workspace = new URLSearchParams(location.search).get('lesson') === 'first' ? 'first' : 'sandbox';
   let worker = null;
   let activeRun = null;
   let timeout;
@@ -3787,8 +3482,9 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
 
   function write(text, kind = 'pg-line') {
     const line = document.createElement('span');
-    line.className = kind;
-    line.textContent = text;
+    if (output.childElementCount >= 135 || typeof text !== 'string') return;
+    line.className = ['pg-line','pg-err','pg-res'].includes(kind) ? kind : 'pg-line';
+    line.textContent = text.length > 4096 ? text.slice(0, 4096) + '…' : text;
     output.append(line);
     output.scrollTop = output.scrollHeight;
   }
@@ -3810,6 +3506,7 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
     select.value = id;
     const task = workspaces[id];
     editor.value = readStored(draftKey(id)) ?? (typeof drafts[id] === 'string' ? drafts[id] : task.starter);
+    get('firstLesson').hidden = id !== 'first';
     get('pgTask').hidden = !task.cases;
     checkButton.hidden = !task.cases;
     get('pgLevel').textContent = task.level || '';
@@ -3869,6 +3566,13 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
   function run(check = false) {
     if (activeRun) return;
     const task = workspaces[workspace];
+    const input = get('pgStdin').value;
+    if (editor.value.length > 65536 || input.length > 32768) {
+      output.textContent = '';
+      write('This run is too large. Try a shorter program or less input.', 'pg-err');
+      setStatus('Run too large', 'error');
+      return;
+    }
     const id = ++nextRunId;
     activeRun = { id, check: check && Boolean(task.cases), workspace };
     output.textContent = '';
@@ -3885,14 +3589,15 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
 
     try {
       if (!worker) {
-        worker = new Worker(workerUrl);
+        const workerUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
+        try { worker = new Worker(workerUrl); }
+        finally { URL.revokeObjectURL(workerUrl); }
         worker.onmessage = handleMessage;
         worker.onerror = (event) => {
           event.preventDefault();
           workerFailed();
         };
       }
-      const input = get('pgStdin').value;
       worker.postMessage({ id, code: editor.value, input, cases: activeRun.check ? task.cases : [] });
       timeout = setTimeout(() => stopRun('Python took too long to load. Run again to retry.'), 90000);
     } catch {
@@ -3901,7 +3606,7 @@ self.onmessage = async ({ data: { id, code, input, cases } }) => {
   }
 
   function openChallengeLink() {
-    if (location.hash === '#challenges' && workspace === 'sandbox' && !activeRun) {
+    if (location.hash === '#challenges' && (workspace === 'sandbox' || workspace === 'first') && !activeRun) {
       showWorkspace(challengeIds.find((id) => !solved.has(id)) || challengeIds[0]);
     }
   }
