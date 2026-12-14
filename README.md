@@ -1,6 +1,6 @@
 # Python Learning Hub
 
-Learn Python in your browser with runnable code, short challenges, and a five-step roadmap. No installation or account needed for the live site.
+Step through a loop on the Field Lab rover, then run the same code in the playground. Work through the roadmap, check your answers, or play Rune Dash. No account needed.
 
 **[Open Python Learning Hub](https://supergodson.github.io/Python-Learning-Hub/)** · [Try the five-minute lesson](https://supergodson.github.io/Python-Learning-Hub/?page=playground&lesson=first)
 
@@ -17,7 +17,7 @@ Drafts and progress stay in this browser. The first lesson has its own draft and
 
 ## Technology
 
-The static site uses **HTML, CSS, and JavaScript**. The playground downloads the pinned Pyodide runtime on first run and executes code in a background worker. This needs a network connection and is not a security sandbox. The homepage artwork is an original AI-assisted render; the site does not load fonts from an external service.
+The static site uses **HTML, CSS, and JavaScript**. The playground downloads the pinned Pyodide runtime on first run and executes code in a background worker. This needs a network connection and is not a security sandbox. The homepage rover and navigation mark are drawn with SVG. The screen uses local system fonts.
 
 ## Run locally
 
@@ -29,13 +29,13 @@ python -m http.server 8090
 
 Open [localhost:8090](http://localhost:8090). No backend or database is required.
 
-**Contribution credit:** Ace (OpenAI) helped with the design, glass-serpent artwork, first lesson, Rune Dash fixes, and documentation.
+**Contribution credit:** Ace (OpenAI) helped with the Field Lab design and rover, first lesson, Rune Dash fixes, and documentation.
 
 
 ## Source map
 
 - `index.html`: the labeled page sections, route map, learning content and existing interactive tools.
 - `assets/studio.css`: the hero, navigation, new lesson, responsive layouts and motion preferences.
-- `assets/studio-*.webp`: optimized studio artwork and its small navigation mark.
+- `assets/field.js`: the loop walkthrough, rover movement and reset controls.
 
 When checking a change, open Home, Playground, Roadmap, Examples, Quiz, Game and Resources through the header on a phone and desktop. Run a Python example, switch between First lesson and Free practice to verify both drafts are saved separately, and check that keyboard navigation and reduced-motion preferences still work.
