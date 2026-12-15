@@ -29,6 +29,10 @@ Drafts, solved challenges, and roadmap progress stay in the browser you use on C
 
 The playground uses Pyodide to run Python in a browser worker. It isn't a security sandbox. Run code you understand, and keep passwords, API keys, and private data out of the editor. [Read the privacy page](https://python-learning-hub.pages.dev/?page=privacy).
 
+## Verified on Cloudflare
+
+Checked on December 15, 2026: the first lesson, free practice, all four coding challenges, and stopping and rerunning code. The eight-question quiz completed and restarted, roadmap progress survived a reload, and Rune Dash’s keyboard and touch controls and reset worked. The playground layout passed at four widths, from 320 to 1366 pixels.
+
 ## Run it locally
 
 From the repo folder, run:
