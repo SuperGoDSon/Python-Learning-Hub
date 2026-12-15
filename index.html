@@ -23,21 +23,14 @@
   <meta name="color-scheme" content="dark" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'" />
-
-  <link rel="icon" type="image/webp" href="assets/studio-mark.webp" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Python-Learning-Hub" />
   <meta property="og:title" content="Python Learning Hub | Run your first Python program" />
   <meta property="og:description" content="Start with a five-minute lesson. Then run your own Python, solve challenges, or play Rune Dash." />
   <meta property="og:url" content="https://supergodson.github.io/Python-Learning-Hub/" />
-  <meta property="og:image" content="https://supergodson.github.io/Python-Learning-Hub/assets/og-card.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Python Learning Hub with its glass serpent mark" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Python-Learning-Hub" />
   <meta name="twitter:description" content="Start with a five-minute lesson. Then run your own Python, solve challenges, or play Rune Dash." />
-  <meta name="twitter:image" content="https://supergodson.github.io/Python-Learning-Hub/assets/og-card.png" />
   <title>Python Learning Hub · Learn by writing code</title>
   <!-- BEGIN LEARNER NOTE: 🎨 BASE DESIGN
        CSS rules use selectors to find elements and set colours, sizes, spacing, and layout. For example, a rule starting with .hero styles elements with class="hero".
@@ -1950,7 +1943,7 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
        END LEARNER NOTE -->
   <nav class="hub-masthead" aria-label="Main navigation">
     <div class="container nav-inner">
-      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><img src="assets/studio-mark.webp" width="40" height="40" alt="" /></span><span>Python Learning Hub</span></a>
+      <a class="brand" href="#top"><span>Python Learning Hub</span></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span aria-hidden="true"></span></button>
       <div class="nav-links" id="navLinks">
         <div class="hub-menu-links">
@@ -1967,16 +1960,18 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
       <div class="studio-copy">
         <p class="eyebrow">PYTHON LEARNING HUB <span aria-hidden="true">/</span> START HERE</p>
         <h1>Your first line<br> <span class="hero-accent">of Python.</span></h1>
-        <p class="lead">Change a line, run it, and see what happens. When you’re ready, try a challenge or open the playground and write something of your own.</p>
+        <p class="lead">Start with one line of Python. Change what it prints, then try a small challenge.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="?page=playground&amp;lesson=first">Start the five-minute lesson <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-secondary" href="#playground">Open playground</a>
         </div>
         <p class="studio-meta">Runs in your browser <span aria-hidden="true">·</span> No account needed</p>
       </div>
-      <figure class="studio-art">
-        <img src="assets/studio-hero.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-        <figcaption><span>01 / FIRST PROGRAM</span><code><span>print</span>("Hello, Python!")</code></figcaption>
+      <figure class="studio-notebook" aria-label="Your first Python program">
+        <figcaption class="plh-file"><span aria-hidden="true"></span><strong>hello.py</strong><small>Lesson 01</small></figcaption>
+        <div class="plh-code"><span aria-hidden="true">1</span><code><b>print</b>(<em>"Hello, Python!"</em>)</code></div>
+        <div class="plh-result"><span>Output</span><code>Hello, Python!</code></div>
+        <p class="plh-note">Try changing the words inside the quotes.</p>
       </figure>
     </div>
   </header>
@@ -1993,8 +1988,8 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
         <h2 id="learning-heading">What do you want to try?</h2>
         <p>Pick a starting point. Your checkmarks and solved challenges stay in this browser.</p>
       </div>
-      <!-- 🧭 These three cards preview real work from each section. -->
-      <div class="learning-grid hub-destinations">
+      <!-- 🧭 These cards preview real work from each section. -->
+      <div class="learning-grid hub-destinations field-grid">
         <a class="learning-card hub-destination" href="#roadmap">
           <div class="lc-preview lc-road" aria-hidden="true"><span class="lc-label">01  /  YOUR PATH</span><ol><li>Fundamentals</li><li>Control flow and collections</li><li>Mini projects</li></ol></div>
           <div class="lc-content"><h3>Follow the roadmap</h3><p>Build a foundation in five milestones.</p><span class="learning-meta" id="hubRoadmap">0 of 5 milestones complete</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
@@ -2006,6 +2001,10 @@ body>main .hub-destination .lc-content{position:relative;padding:.88rem 2.35rem 
         <a class="learning-card hub-destination" href="#quiz">
           <div class="lc-preview lc-quiz" aria-hidden="true"><span class="lc-label">01  /  QUICK CHECK</span><div class="lc-challenge">Which keyword starts a named function definition in Python?</div><div class="lc-options"><code>func</code><code>def</code><code>function</code><code>lambda</code></div></div>
           <div class="lc-content"><h3>Take the Python quiz</h3><p>Check your understanding as you go.</p><span class="learning-meta">8 questions</span><span class="lc-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 10h11m-5-5 5 5-5 5"/></svg></span></div>
+        </a>
+        <a class="learning-card hub-destination" href="#rune-dash">
+          <div class="lc-preview lc-rune" aria-hidden="true"><span class="lc-label">04 / RUNE DASH</span><span class="plh-rune-tile"><i class="plh-rune-player"></i><i></i><i class="plh-rune-wall"></i><i></i><i></i><i></i><i class="plh-rune-token"></i><i></i></span></div>
+          <div class="lc-content"><h3>Play Rune Dash</h3><p>Pick up runes, dodge sentinels, and try the matching Python code.</p><span class="learning-meta">Grid game</span></div>
         </a>
       </div>
     </section>
