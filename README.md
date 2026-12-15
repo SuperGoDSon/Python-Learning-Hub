@@ -1,41 +1,44 @@
 # Python Learning Hub
 
-Learn Python in your browser with runnable code, short challenges, and a five-step roadmap. No installation or account needed for the live site.
+I built this so you can try Python without installing anything. Start with a line of code, change it, and see what happens.
 
-**[Open Python Learning Hub](https://supergodson.github.io/Python-Learning-Hub/)** · [Try the five-minute lesson](https://supergodson.github.io/Python-Learning-Hub/?page=playground&lesson=first)
+**[Start the five-minute lesson](https://supergodson.github.io/Python-Learning-Hub/?page=playground&lesson=first)** · [Open the Hub](https://supergodson.github.io/Python-Learning-Hub/)
 
-| Where to start | What you can do |
+## Start here
+
+1. Open the first lesson and press **Run code**. Change the message inside `print()` and run it again. Python downloads the first time you run it, so you'll need an internet connection.
+2. Switch to **Free practice** to try your own code. It has a separate draft, so your first lesson stays where you left it.
+3. Try **Sum the even numbers** when you’re ready. Use the hint if you get stuck, then press **Check solution** to see which tests passed.
+
+## What to try next
+
+| Go to | What you’ll do |
 | --- | --- |
-| [Playground](https://supergodson.github.io/Python-Learning-Hub/?page=playground) | Run real Python and try four coding challenges with hints and tests. |
-| [Roadmap](https://supergodson.github.io/Python-Learning-Hub/?page=roadmap) | Follow five milestones and check off your progress. |
-| [Examples](https://supergodson.github.io/Python-Learning-Hub/?page=examples) | Explore seven annotated Python examples. |
-| [Quiz](https://supergodson.github.io/Python-Learning-Hub/?page=quiz) | Answer eight questions with feedback. |
-| [Rune Dash](https://supergodson.github.io/Python-Learning-Hub/?page=game) | Collect runes, dodge sentinels, and copy the matching Python game. |
-| [Resources](https://supergodson.github.io/Python-Learning-Hub/?page=resources) | Find free learning resources and answers to common questions. |
+| [Playground](https://supergodson.github.io/Python-Learning-Hub/?page=playground) | Run your own code or try four challenges with hints and tests. |
+| [Roadmap](https://supergodson.github.io/Python-Learning-Hub/?page=roadmap) | Work through five milestones and check off what you finish. |
+| [Examples](https://supergodson.github.io/Python-Learning-Hub/?page=examples) | Read seven short examples and see how they work. |
+| [Quiz](https://supergodson.github.io/Python-Learning-Hub/?page=quiz) | Answer eight questions and read the explanation for each one. |
+| [Rune Dash](https://supergodson.github.io/Python-Learning-Hub/?page=game) | Pick up runes, dodge sentinels, and try the matching Python code. |
+| [Resources](https://supergodson.github.io/Python-Learning-Hub/?page=resources) | Find free material for your next step. |
 
-Drafts and progress stay in this browser. The first lesson has its own draft and does not overwrite free practice. There is no account, leaderboard submission, or cross-device sync.
+## Where your work goes
 
-## Technology
+Drafts, solved challenges, and roadmap progress stay in this browser. There's no account or cross-device sync. Copy anything you want to keep before clearing site data.
 
-The static site uses **HTML, CSS, and JavaScript**. The playground downloads the pinned Pyodide runtime on first run and executes code in a background worker. This needs a network connection and is not a security sandbox. The homepage artwork is an original AI-assisted render; the site does not load fonts from an external service.
+The playground uses Pyodide to run Python in a browser worker. It isn't a security sandbox. Run code you understand, and keep passwords, API keys, and private data out of the editor. [Read the privacy page](https://supergodson.github.io/Python-Learning-Hub/?page=privacy).
 
-## Run locally
+## Run it locally
 
-From the project folder:
+From the repo folder, run:
 
 ```sh
-python -m http.server 8090
+python -m http.server 8090 --bind 127.0.0.1
 ```
 
-Open [localhost:8090](http://localhost:8090). No backend or database is required.
+Open [localhost:8090](http://localhost:8090/). No backend or database is needed. The playground still needs internet access for the first Python download.
 
-**Contribution credit:** Ace (OpenAI) helped with the design, glass-serpent artwork, first lesson, Rune Dash fixes, and documentation.
+- `index.html` contains the learning pages, playground, quiz, and game.
+- `assets/studio.css` holds the layout, styling, and motion rules.
+- `assets/studio-*.webp` contains the homepage art and navigation mark.
 
-
-## Source map
-
-- `index.html`: the labeled page sections, route map, learning content and existing interactive tools.
-- `assets/studio.css`: the hero, navigation, new lesson, responsive layouts and motion preferences.
-- `assets/studio-*.webp`: optimized studio artwork and its small navigation mark.
-
-When checking a change, open Home, Playground, Roadmap, Examples, Quiz, Game and Resources through the header on a phone and desktop. Run a Python example, switch between First lesson and Free practice to verify both drafts are saved separately, and check that keyboard navigation and reduced-motion preferences still work.
+**Credits:** Ace (OpenAI) helped with the design, first lesson, Rune Dash fixes, and docs. The serpent artwork was AI-assisted.
