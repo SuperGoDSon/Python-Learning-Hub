@@ -193,3 +193,13 @@ body > main .field-grid .lc-rune { position:relative; overflow:hidden; }
   body > main .field-grid.hub-destinations { grid-template-columns:minmax(0,1fr); }
   body > main .field-grid .lc-preview { min-height:0; }
 }
+
+/* Keep watch-width progress and comparison content inside the viewport. */
+@media (max-width: 260px) {
+  #roadmap .roadmap-progress { flex-direction: column; align-items: stretch; }
+  #roadmap .roadmap-progress > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  #roadmap .rp-bar { flex: none; width: 100%; }
+  main .panel, main .table-wrap { min-width: 0; max-width: 100%; }
+  table.glance { width: 100%; table-layout: fixed; }
+  table.glance :is(th, td) { overflow-wrap: anywhere; }
+}
