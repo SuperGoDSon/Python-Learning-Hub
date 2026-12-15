@@ -147,3 +147,49 @@ body>main .learning-hub .learning-card { min-height: 0; border-radius: clamp(15p
 @media (prefers-reduced-motion: reduce) {
   .studio-copy, .studio-art, .studio-art img { animation: none !important; transition: none !important; transform: none !important; }
 }
+
+/* Homepage: a real lesson example in place of the decorative hero. */
+body > .hero.studio-hero { background: radial-gradient(ellipse at 73% 40%, #15343b, #0d1d25 61%, #0a141c); }
+.studio-notebook { box-sizing:border-box; min-width:0; margin:0; overflow:hidden; border:1px solid #789a9c70; border-radius:clamp(16px,2.4vw,24px); background:#111d25; color:#e9f5f2; box-shadow:0 25px 60px #0005; text-align:left; }
+.studio-notebook .plh-file { display:flex; align-items:center; gap:.65rem; padding:.8rem clamp(1rem,3vw,1.5rem); border-bottom:1px solid #36505a; font:650 .83rem/1.5 var(--hub-mono); color:#e2eeeb; background:#182a32; }
+.plh-file > span { width:.56rem; height:.56rem; border-radius:50%; background:#f0c68b; flex:none; }
+.plh-file small { margin-inline-start:auto; color:#c1d4d2; font-size:.78rem; }
+.plh-code { display:grid; grid-template-columns:1.15rem minmax(0,1fr); gap:.8rem; align-items:baseline; padding:clamp(1.4rem,5vw,3rem) clamp(1rem,3vw,1.5rem); }
+.plh-code > span { color:#a6b8bd; font:500 .86rem/1.45 var(--hub-mono); }
+.plh-code code,.plh-result code { padding:0; border:0; background:transparent; overflow-wrap:anywhere; font:500 clamp(.94rem,2.2vw,1.45rem)/1.45 var(--hub-mono); color:#edf3f2; }
+.plh-code b { color:#a4ead9; font-weight:700; }
+.plh-code em { color:#f0c68b; font-style:normal; }
+.plh-result { display:grid; gap:.4rem; padding:.9rem clamp(1rem,3vw,1.5rem); border-top:1px solid #36505a; background:#0a151d; }
+.plh-result > span { font:650 .76rem/1.4 var(--hub-mono); color:#b5d1cd; }
+.plh-result code { font-size:1rem; color:#b4f0e3; }
+.plh-note { padding:.75rem clamp(1rem,3vw,1.5rem); margin:0; border-top:1px solid #36505a; color:#c3d3db; font-size:.88rem; }
+
+/* Field notebook: keep the writing surface and its result in one view. */
+#playground .pg-window { border-color:#3d6063; background:#111e27; box-shadow:0 16px 40px #0004; }
+#playground .pg-top { background:#172a33; }
+#playground .pg-grid { grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); }
+#playground .pg-pane { background:#0e1922; }
+#playground .pg-pane:nth-child(2) { background:#0b171c; border-color:#3a535b; }
+#playground .pg-pane-head { color:#dbecea; background:#172a30; border-color:#35515b; }
+#playground .pg-pane:first-child .pg-pane-head::before { content:""; display:inline-block; width:.42rem; height:.42rem; margin-inline-end:.55rem; vertical-align:middle; border-radius:50%; background:#f0c68b; }
+#playground .pg-editor { font-size:1rem; line-height:1.65; }
+#playground .pg-out { font-size:.91rem; line-height:1.65; }
+#playground .pg-top .filename { color:#f0c68b; }
+body > main .field-grid.hub-destinations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body > main .field-grid .lc-preview { min-height:108px; background:#172c34; }
+body > main .field-grid .lc-rune { position:relative; overflow:hidden; }
+.plh-rune-tile { display:grid; grid-template-columns:repeat(4,1.06rem); gap:.22rem; width:max-content; }
+.plh-rune-tile i { box-sizing:border-box; width:1.06rem; height:1.06rem; border:1px solid #54757c; border-radius:.17rem; background:#101e26; }
+.plh-rune-tile .plh-rune-player { background:#a4ead9; border-color:#a4ead9; }
+.plh-rune-tile .plh-rune-token { background:#e8bd79; border-color:#e8bd79; }
+.plh-rune-tile .plh-rune-wall { background:#385059; }
+@media (max-width:780px) {
+  #playground .pg-grid { grid-template-columns:minmax(0,1fr); }
+  #playground .pg-pane + .pg-pane { border-left:0; border-top:1px solid #3a535b; }
+  #playground .pg-editor { min-height:12.5rem; }
+  #playground .pg-out { min-height:6.5rem; max-height:15rem; }
+}
+@media (max-width:610px) {
+  body > main .field-grid.hub-destinations { grid-template-columns:minmax(0,1fr); }
+  body > main .field-grid .lc-preview { min-height:0; }
+}
