@@ -1,16 +1,16 @@
 # Python Learning Hub
 
-I built this so you can try Python without installing anything. Start with a line of code, change it, and see what happens.
+**[Try the five-minute lesson](https://python-learning-hub.pages.dev/?page=playground&lesson=first)**
 
-**[Start the five-minute lesson](https://python-learning-hub.pages.dev/?page=playground&lesson=first)** · [Open the live Hub on Cloudflare](https://python-learning-hub.pages.dev/)
+I built this so you can try Python without installing anything. Run a line, change it, and see what happens.
 
-The current site source is on [`cloudflare-live`](https://github.com/SuperGoDSon/Python-Learning-Hub/tree/cloudflare-live). The [older GitHub Pages site](https://supergodson.github.io/Python-Learning-Hub/) is still available if you need to return to a saved draft.
+![The first lesson in Python Learning Hub: the editor shows print("Hello, Python!") and the output pane shows Hello, Python!](docs/first-python-run.png)
 
-## Start here
+## Run it → Change it → Try a challenge
 
-1. Open the first lesson and press **Run code**. Change the message inside `print()` and run it again. Python downloads the first time you run it, so you'll need an internet connection.
-2. Switch to **Free practice** to try your own code. It has a separate draft, so your first lesson stays where you left it.
-3. Try **Sum the even numbers** when you’re ready. Use the hint if you get stuck, then press **Check solution** to see which tests passed.
+1. **Run it.** Open the lesson and press **Run code**. The first run needs internet to load Python.
+2. **Change it.** Swap `Hello, Python!` for your own message and run it again. When you’re ready, switch to **Free practice** to start a separate draft.
+3. **Try a challenge.** Open [Sum the even numbers](https://python-learning-hub.pages.dev/?page=playground#challenges). Use the hint if you get stuck, then press **Check solution**.
 
 ## What to try next
 
@@ -23,15 +23,15 @@ The current site source is on [`cloudflare-live`](https://github.com/SuperGoDSon
 | [Rune Dash](https://python-learning-hub.pages.dev/?page=game) | Pick up runes, dodge sentinels, and try the matching Python code. |
 | [Resources](https://python-learning-hub.pages.dev/?page=resources) | Find free material for your next step. |
 
-## Where your work goes
+## Where your work is saved
 
-Drafts, solved challenges, and roadmap progress stay in this browser. There’s no account or sync between site addresses. Drafts and progress from the older GitHub Pages site do not move to Cloudflare. Copy the code you want to keep before clearing site data.
+Drafts, solved challenges, and roadmap progress stay in the browser you use on Cloudflare. There’s no account or cross-device sync. Copy any code you want to keep before clearing site data.
 
 The playground uses Pyodide to run Python in a browser worker. It isn't a security sandbox. Run code you understand, and keep passwords, API keys, and private data out of the editor. [Read the privacy page](https://python-learning-hub.pages.dev/?page=privacy).
 
 ## Run it locally
 
-Check out the `cloudflare-live` branch for the current design. From the repo folder, run:
+From the repo folder, run:
 
 ```sh
 python -m http.server 8090 --bind 127.0.0.1
@@ -42,4 +42,4 @@ Open [localhost:8090](http://localhost:8090/). No backend or database is needed.
 - `index.html` contains the learning pages, playground, quiz, and game.
 - `assets/studio.css` holds the layout, styling, and motion rules.
 
-**Credits:** Ace (OpenAI) helped with the design, first lesson, Rune Dash fixes, and docs. The serpent artwork on the older site was AI-assisted.
+**Credits:** Ace (OpenAI) helped with the design, first lesson, Rune Dash fixes, and docs.
